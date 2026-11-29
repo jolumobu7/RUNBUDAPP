@@ -13,7 +13,7 @@ IMG = {
     'strength': 'strength', 'stretch': 'stretch', 'meets': 'meets', 'checkin': 'checkin', 'readiness': 'readiness',
     'injuries': 'injuries', 'sleep': 'sleep', 'hydration': 'hydration', 'widgets': 'hydration', 'fueling': 'fueling',
     'mental': 'mental', 'insights': 'insights', 'review': 'review', 'results': 'results', 'tests': 'tests',
-    'tables': 'tables', 'watch': 'watch', 'join': 'join', 'sharing': 'join', 'post': 'post', 'groups': 'web-athletes', 'roster': 'web-athletes',
+    'tables': 'tables', 'watch': 'watch', 'join': 'join', 'sharing': 'join', 'post': 'post', 'groups': 'web-athletes', 'insights': 'web-dashboard', 'roster': 'web-athletes',
     'hub': 'web-dashboard', 'selfcoached': 'join', 'goals': 'goals', 'chats': 'web-messages', 'safety': 'chats',
     'report': 'web-messages', 'school-create': 'school-create', 'school-review': 'school-review', 'guide': 'guide',
     'email': 'email', 'schools-match': 'schools-match', 'scholarships': 'scholarships', 'forum': 'forum',
@@ -96,9 +96,9 @@ def athletes_body(src):
 
 def coaches_body(src):
     return convert(src, 'For coaches and schools', {
-        'setup': 'web-dashboard', 'roles': 'join', 'see': 'web-athletes', 'groups': 'web-athletes', 'post': 'web-plan', 'hub': 'web-dashboard',
+        'setup': 'web-dashboard', 'roles': 'join', 'see': 'web-athletes', 'insights': 'web-dashboard', 'groups': 'web-athletes', 'post': 'web-plan', 'hub': 'web-dashboard',
         'messages': 'web-messages', 'admins': 'school-review', 'coach-faq': 'post',
     }, {
-        'setup': 'Set up a team', 'roles': 'Roles', 'see': 'What you see', 'groups': 'Groups', 'post': 'Posting workouts', 'hub': 'The hub on the web',
+        'setup': 'Set up a team', 'roles': 'Roles', 'see': 'What you see', 'insights': 'Insights', 'groups': 'Groups', 'post': 'Posting workouts', 'hub': 'The hub on the web',
         'messages': 'Messages and safety', 'admins': 'Administrators', 'coach-faq': 'Questions',
     })
