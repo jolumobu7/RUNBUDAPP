@@ -1,7 +1,8 @@
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
-import { socialButtonsHTML, wireSocial } from './social.js?v={V}';
+import { socialButtonsHTML, wireSocial, revokeApple } from './social.js?v={V}';
+let appleToken = null;
 
 const app = initializeApp({ apiKey: 'AIzaSyA5tnGMullOJazaZsh-1EL_Ws0S4M42R7A', authDomain: 'runbud-26fe3.firebaseapp.com', projectId: 'runbud-26fe3', appId: '1:141537625664:web:12fec0edc253c8211001a5' });
 const auth = getAuth(app);
@@ -12,7 +13,8 @@ let ageCheck = false;
 $('social').innerHTML = socialButtonsHTML('Continue');
 wireSocial($('social'), auth, {
   error: (m) => { $('social-err').textContent = m; },
-  after: ({ isNew }) => {
+  after: ({ isNew, appleToken: tok }) => {
+    appleToken = tok;
     $('social-err').textContent = '';
     // A new Google or Apple account confirms age and terms (already done if both boxes are checked).
     if (isNew && !(mode === 'up' && $('age').checked && $('terms').checked)) {
@@ -25,7 +27,7 @@ wireSocial($('social'), auth, {
 $('age-yes').onclick = () => { ageCheck = false; show(); $('in-title').focus(); };
 $('age-no').onclick = async () => {
   ageCheck = false;
-  try { await deleteUser(auth.currentUser); } catch { await signOut(auth); }
+  try { await revokeApple(auth, appleToken); await deleteUser(auth.currentUser); } catch { await signOut(auth); }
   show();
   $('social-err').textContent = 'RunBud is for people 13 and older, so we didn’t create an account.';
 };

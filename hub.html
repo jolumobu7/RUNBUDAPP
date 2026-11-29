@@ -199,7 +199,7 @@ const firebaseConfig = {
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
-import { socialButtonsHTML, wireSocial } from './social.js?v=20261129a';
+import { socialButtonsHTML, wireSocial, revokeApple } from './social.js?v=20261129b';
 import { getFirestore, collection, collectionGroup, doc, getDoc, getDocs, onSnapshot, query, where, setDoc, deleteDoc, addDoc, updateDoc, orderBy, limit, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
 const app = initializeApp(firebaseConfig);
@@ -221,9 +221,9 @@ $('signInBtn').onclick = async () => {
 };
 $('signOut').onclick = () => signOut(auth);
 $('social').innerHTML = socialButtonsHTML('Sign in');
-wireSocial($('social'), auth, { error: (m) => { $('authErr').textContent = m; }, after: async ({ user, isNew }) => {
+wireSocial($('social'), auth, { error: (m) => { $('authErr').textContent = m; }, after: async ({ user, isNew, appleToken }) => {
   // The hub doesn't create accounts: send new people to the account page, which checks age and terms.
-  if (isNew) { await deleteUser(user).catch(() => signOut(auth)); $('authErr').innerHTML = 'There’s no RunBud account for that Google account yet. <a href="account.html?new=1">Create one</a> first.'; }
+  if (isNew) { await revokeApple(auth, appleToken); await deleteUser(user).catch(() => signOut(auth)); $('authErr').innerHTML = 'There’s no RunBud account for that Google or Apple account yet. <a href="account.html?new=1">Create one</a> first.'; }
 } });
 
 onAuthStateChanged(auth, async (user) => {
