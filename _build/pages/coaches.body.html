@@ -40,6 +40,7 @@
           <li><a href="#hub">Hub on the web</a></li>
           <li><a href="#messages">Messages</a></li>
           <li><a href="#board">Athlete boards</a></li>
+          <li><a href="#encryption">Encryption</a></li>
           <li><a href="#admins">Administrators</a></li>
           <li><a href="#coach-faq">Questions</a></li>
         </ul>
@@ -180,6 +181,23 @@
           <li><b>Who wrote it:</b> every item shows who added it, so the athlete knows whether it's from the trainer or the coach</li>
           <li>Open an athlete from the roster to see and add to their board</li>
         </ul>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="encryption" aria-labelledby="encryption-title">
+      <div class="wrap">
+        <h2 id="encryption-title">Your workouts stay yours: end-to-end encryption</h2>
+        <p class="intro-p">Your program is your work. Turn on encryption and the workouts you post and your athlete board notes are locked on your team's devices. RunBud stores them locked and doesn't have the keys.</p>
+        <ol class="steps">
+          <li><b>Turn it on</b><span>Head coach: open your team, then Workouts, then Turn on encryption.</span></li>
+          <li><b>Save the recovery code</b><span>You get a 32-character code. Keep it in a password manager. It's the only way back in if you lose every device you use RunBud on.</span></li>
+          <li><b>Everyone else unlocks automatically</b><span>When an athlete joins or a coach gets a new phone, the next coach to open RunBud unlocks their device in the background. Nobody types a code.</span></li>
+        </ol>
+        <div class="cols2">
+          <article class="card"><h3>What's locked</h3><ul><li>Workout titles, parts, times, effort and notes</li><li>Every to-do and note on athlete boards</li><li>Staff-only notes use a second key that only staff devices get, so athletes can't open them even on their own phone</li></ul></article>
+          <article class="card"><h3>What isn't</h3><ul><li>A workout's day, who it's for, when it shows and who posted it, so the app can deliver it</li><li>Team messages, so reports can be reviewed for athlete safety</li><li>Workouts posted before you turned encryption on</li></ul></article>
+        </div>
+        <p class="intro-p">How it works: each device has its own key pair, kept in the iPhone Keychain or Android Keystore (on the web, in that browser). The team's keys are stored only sealed to each device's public key. Encryption is XSalsa20-Poly1305 and Curve25519 from the TweetNaCl library. You can make a new recovery code any time from the same card.</p>
       </div>
     </section>
 
