@@ -13,7 +13,10 @@
       <h2>On this page</h2>
       <div class="form-card" id="signin">
         <form id="signin-form" novalidate>
-          <h3 style="margin-bottom:1rem">Sign in to delete</h3>
+          <h3 style="margin-bottom:0.25rem">Sign in to delete</h3>
+          <p class="small">Use the same way you sign in to the app.</p>
+          <div id="social"></div>
+          <p id="social-err" class="form-error" role="alert"></p>
           <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
           <p id="err" class="form-error" role="alert"></p>

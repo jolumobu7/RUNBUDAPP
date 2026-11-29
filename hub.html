@@ -48,6 +48,14 @@
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
   @media (max-width:800px) { .grid2 { grid-template-columns:1fr; } main { padding:16px; } .hide-sm { display:none; } }
   @media print { header, .tabs, button, .noprint { display:none !important; } body { background:#fff; color:#000; } .card { padding:0; } }
+  .social-btns { display:grid; gap:10px; margin:16px 0 0; }
+  button.btn-social { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; min-height:46px; background:var(--card); color:var(--ink); border:1px solid var(--border); font-size:15px; }
+  button.btn-social:hover { background:var(--ground); }
+  button.btn-social:disabled { opacity:.5; cursor:progress; }
+  button.btn-apple { background:#000; color:#fff; border-color:#000; }
+  @media (prefers-color-scheme: dark) { button.btn-apple { background:#fff; color:#000; border-color:#fff; } }
+  .or-line { display:flex; align-items:center; gap:12px; margin:14px 0 0; color:var(--muted); font-size:13px; }
+  .or-line::before, .or-line::after { content:""; flex:1; height:1px; background:var(--border); }
 </style>
 </head>
 <body>
@@ -62,6 +70,7 @@
   <section id="signIn" class="card" style="max-width:420px;margin:48px auto">
     <h2 style="font:700 28px 'Big Shoulders';margin:0 0 6px">Sign in</h2>
     <p class="muted">Use the same account as the RunBud app.</p>
+    <div id="social"></div>
     <label for="email">Email</label><input id="email" type="email" autocomplete="email">
     <label for="password">Password</label><input id="password" type="password" autocomplete="current-password">
     <p id="authErr" class="flag" role="alert"></p>
@@ -189,7 +198,8 @@ const firebaseConfig = {
 };
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
-import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { socialButtonsHTML, wireSocial } from './social.js?v=20261129a';
 import { getFirestore, collection, collectionGroup, doc, getDoc, getDocs, onSnapshot, query, where, setDoc, deleteDoc, addDoc, updateDoc, orderBy, limit, serverTimestamp, Timestamp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
 const app = initializeApp(firebaseConfig);
@@ -210,6 +220,11 @@ $('signInBtn').onclick = async () => {
   catch (e) { $('authErr').textContent = 'That email and password didn’t match.'; }
 };
 $('signOut').onclick = () => signOut(auth);
+$('social').innerHTML = socialButtonsHTML('Sign in');
+wireSocial($('social'), auth, { error: (m) => { $('authErr').textContent = m; }, after: async ({ user, isNew }) => {
+  // The hub doesn't create accounts: send new people to the account page, which checks age and terms.
+  if (isNew) { await deleteUser(user).catch(() => signOut(auth)); $('authErr').innerHTML = 'There’s no RunBud account for that Google account yet. <a href="account.html?new=1">Create one</a> first.'; }
+} });
 
 onAuthStateChanged(auth, async (user) => {
   state.unsub.forEach((f) => f()); state.unsub = [];

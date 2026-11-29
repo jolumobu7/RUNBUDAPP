@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
   <link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261127b">
-  <script src="site.js?v=20261127b" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261129a">
+  <script src="site.js?v=20261129a" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -74,7 +74,7 @@
             <button role="tab" id="tab-up" aria-controls="panel" aria-selected="true" type="button">Create account</button>
             <button role="tab" id="tab-in" aria-controls="panel" aria-selected="false" type="button" tabindex="-1">Sign in</button>
           </div>
-          <div id="panel" role="tabpanel" aria-labelledby="tab-up"><form id="panel-form" novalidate>
+          <div id="panel" role="tabpanel" aria-labelledby="tab-up"><div id="social"></div><p class="form-error" id="social-err" role="alert"></p><form id="panel-form" novalidate>
             <div class="field">
               <label for="email">Email</label>
               <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
@@ -97,12 +97,22 @@
           </form></div>
         </div>
 
+        <!-- New Google or Apple account: confirm age first -->
+        <div id="age-step" hidden>
+          <h2 style="font-size:2rem" tabindex="-1" id="age-title">One more thing</h2>
+          <p style="margin-top:0.5rem">RunBud is for people 13 and older. By continuing you agree to the <a href="terms.html">terms of use</a> and <a href="privacy.html">privacy policy</a>.</p>
+          <div class="btn-row" style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem">
+            <button class="btn" id="age-yes" type="button">I'm 13 or older</button>
+            <button class="btn btn-quiet" id="age-no" type="button">I'm under 13</button>
+          </div>
+        </div>
+
         <!-- Signed in -->
         <div id="signed-in" hidden>
           <h2 style="font-size:2rem" tabindex="-1" id="in-title">You're in</h2>
           <p style="margin-top:0.5rem">Signed in as <b id="who"></b>.</p>
           <ul class="next-steps">
-            <li><a href="https://apps.apple.com/us/app/runbudapp/id6748336230"><b>Get the app</b><span>Sign in on your iPhone with this email and password.</span></a></li>
+            <li><a href="https://apps.apple.com/us/app/runbudapp/id6748336230"><b>Get the app</b><span>Sign in on your phone the same way you did here.</span></a></li>
             <li><a href="hub.html"><b>My progress and coach hub</b><span>Your training on a bigger screen, and your teams if you coach.</span></a></li>
           </ul>
           <p style="margin-top:1.25rem"><button class="linkish" id="signout" type="button">Sign out</button></p>
@@ -160,12 +170,35 @@
   </footer>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
-import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, signOut, deleteUser } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
+import { socialButtonsHTML, wireSocial } from './social.js?v=20261129a';
 
 const app = initializeApp({ apiKey: 'AIzaSyA5tnGMullOJazaZsh-1EL_Ws0S4M42R7A', authDomain: 'runbud-26fe3.firebaseapp.com', projectId: 'runbud-26fe3', appId: '1:141537625664:web:12fec0edc253c8211001a5' });
 const auth = getAuth(app);
 const $ = (id) => document.getElementById(id);
 let mode = new URLSearchParams(location.search).has('new') ? 'up' : 'in';
+let ageCheck = false;
+
+$('social').innerHTML = socialButtonsHTML('Continue');
+wireSocial($('social'), auth, {
+  error: (m) => { $('social-err').textContent = m; },
+  after: ({ isNew }) => {
+    $('social-err').textContent = '';
+    // A new Google or Apple account confirms age and terms (already done if both boxes are checked).
+    if (isNew && !(mode === 'up' && $('age').checked && $('terms').checked)) {
+      ageCheck = true;
+      show();
+      $('age-title').focus();
+    }
+  },
+});
+$('age-yes').onclick = () => { ageCheck = false; show(); $('in-title').focus(); };
+$('age-no').onclick = async () => {
+  ageCheck = false;
+  try { await deleteUser(auth.currentUser); } catch { await signOut(auth); }
+  show();
+  $('social-err').textContent = 'RunBud is for people 13 and older, so we didn’t create an account.';
+};
 
 const MESSAGES = {
   'auth/email-already-in-use': 'There is already an account with that email. Sign in instead.',
@@ -193,6 +226,7 @@ function setMode(next, focus) {
   $('password').autocomplete = up ? 'new-password' : 'current-password';
   $('submit').textContent = up ? 'Create account' : 'Sign in';
   $('err').textContent = '';
+  $('social-err').textContent = '';
   $('ok').textContent = '';
   document.title = (up ? 'Create an account' : 'Sign in') + ' | RunBud';
   if (focus) $(up ? 'tab-up' : 'tab-in').focus();
@@ -256,13 +290,20 @@ $('forgot').onclick = async () => {
 $('signout').onclick = () => signOut(auth);
 
 let first = true;
-onAuthStateChanged(auth, (user) => {
+function show() {
+  const user = auth.currentUser;
+  $('age-step').hidden = !(user && ageCheck);
   $('signed-out').hidden = !!user;
-  $('signed-in').hidden = !user;
+  $('signed-in').hidden = !user || ageCheck;
+  if (user) $('who').textContent = user.email || 'your account';
+}
+
+onAuthStateChanged(auth, (user) => {
+  show();
   if (user) {
     $('who').textContent = user.email || 'your account';
     $('ok').textContent = '';
-    if (!first) $('in-title').focus();
+    if (!first && !ageCheck) $('in-title').focus();
   } else {
     setMode(mode);
   }

@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
   <link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261127b">
-  <script src="site.js?v=20261127b" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261129a">
+  <script src="site.js?v=20261129a" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -69,7 +69,10 @@
       <h2>On this page</h2>
       <div class="form-card" id="signin">
         <form id="signin-form" novalidate>
-          <h3 style="margin-bottom:1rem">Sign in to delete</h3>
+          <h3 style="margin-bottom:0.25rem">Sign in to delete</h3>
+          <p class="small">Use the same way you sign in to the app.</p>
+          <div id="social"></div>
+          <p id="social-err" class="form-error" role="alert"></p>
           <div class="field"><label for="email">Email</label><input id="email" type="email" autocomplete="email" required></div>
           <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
           <p id="err" class="form-error" role="alert"></p>
@@ -163,15 +166,26 @@ const app = initializeApp({ apiKey: 'AIzaSyA5tnGMullOJazaZsh-1EL_Ws0S4M42R7A', a
 const auth = getAuth(app);
 const db = getFirestore(app);
 const $ = (id) => document.getElementById(id);
+import { socialButtonsHTML, wireSocial } from './social.js?v=20261129a';
+
+const signedIn = (user) => {
+  $('who').textContent = user.email || 'your account';
+  $('signin').hidden = true;
+  $('confirm').hidden = false; $('typed').focus();
+};
+$('social').innerHTML = socialButtonsHTML('Sign in');
+wireSocial($('social'), auth, { error: (m) => { $('social-err').textContent = m; }, after: async ({ user, isNew }) => {
+  // No RunBud account used this Google or Apple account, so there's nothing to delete.
+  if (isNew) { await deleteUser(user).catch(() => {}); $('social-err').textContent = 'There’s no RunBud account for that Google or Apple account.'; return; }
+  signedIn(user);
+} });
 
 $('signin-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('err').textContent = '';
   try {
     const c = await signInWithEmailAndPassword(auth, $('email').value.trim(), $('password').value);
-    $('who').textContent = c.user.email;
-    $('signin').hidden = true;
-    $('confirm').hidden = false; $('typed').focus();
+    signedIn(c.user);
   } catch { $('err').textContent = 'That email and password don’t match. Check them and try again.'; }
 });
 

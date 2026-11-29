@@ -1,11 +1,11 @@
 import pathlib
-from chrome import page, APP_STORE
+from chrome import page, APP_STORE, V
 from explorer import SCRIPT as EX_SCRIPT
 import pages_ex
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 P = pathlib.Path(__file__).parent / 'pages'
-r = lambda n: (P / n).read_text().replace('{APP_STORE}', APP_STORE).replace('{RADAR}', (P / 'radar.svg.html').read_text())
+r = lambda n: (P / n).read_text().replace('{APP_STORE}', APP_STORE).replace('{RADAR}', (P / 'radar.svg.html').read_text()).replace('{V}', V)
 
 
 def policy(name, current=None):

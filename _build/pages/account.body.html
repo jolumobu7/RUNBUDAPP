@@ -18,7 +18,7 @@
             <button role="tab" id="tab-up" aria-controls="panel" aria-selected="true" type="button">Create account</button>
             <button role="tab" id="tab-in" aria-controls="panel" aria-selected="false" type="button" tabindex="-1">Sign in</button>
           </div>
-          <div id="panel" role="tabpanel" aria-labelledby="tab-up"><form id="panel-form" novalidate>
+          <div id="panel" role="tabpanel" aria-labelledby="tab-up"><div id="social"></div><p class="form-error" id="social-err" role="alert"></p><form id="panel-form" novalidate>
             <div class="field">
               <label for="email">Email</label>
               <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
@@ -41,12 +41,22 @@
           </form></div>
         </div>
 
+        <!-- New Google or Apple account: confirm age first -->
+        <div id="age-step" hidden>
+          <h2 style="font-size:2rem" tabindex="-1" id="age-title">One more thing</h2>
+          <p style="margin-top:0.5rem">RunBud is for people 13 and older. By continuing you agree to the <a href="terms.html">terms of use</a> and <a href="privacy.html">privacy policy</a>.</p>
+          <div class="btn-row" style="margin-top:1.25rem;display:flex;flex-wrap:wrap;gap:0.75rem">
+            <button class="btn" id="age-yes" type="button">I'm 13 or older</button>
+            <button class="btn btn-quiet" id="age-no" type="button">I'm under 13</button>
+          </div>
+        </div>
+
         <!-- Signed in -->
         <div id="signed-in" hidden>
           <h2 style="font-size:2rem" tabindex="-1" id="in-title">You're in</h2>
           <p style="margin-top:0.5rem">Signed in as <b id="who"></b>.</p>
           <ul class="next-steps">
-            <li><a href="{APP_STORE}"><b>Get the app</b><span>Sign in on your iPhone with this email and password.</span></a></li>
+            <li><a href="{APP_STORE}"><b>Get the app</b><span>Sign in on your phone the same way you did here.</span></a></li>
             <li><a href="hub.html"><b>My progress and coach hub</b><span>Your training on a bigger screen, and your teams if you coach.</span></a></li>
           </ul>
           <p style="margin-top:1.25rem"><button class="linkish" id="signout" type="button">Sign out</button></p>

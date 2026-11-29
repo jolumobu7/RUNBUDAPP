@@ -6,15 +6,26 @@ const app = initializeApp({ apiKey: 'AIzaSyA5tnGMullOJazaZsh-1EL_Ws0S4M42R7A', a
 const auth = getAuth(app);
 const db = getFirestore(app);
 const $ = (id) => document.getElementById(id);
+import { socialButtonsHTML, wireSocial } from './social.js?v={V}';
+
+const signedIn = (user) => {
+  $('who').textContent = user.email || 'your account';
+  $('signin').hidden = true;
+  $('confirm').hidden = false; $('typed').focus();
+};
+$('social').innerHTML = socialButtonsHTML('Sign in');
+wireSocial($('social'), auth, { error: (m) => { $('social-err').textContent = m; }, after: async ({ user, isNew }) => {
+  // No RunBud account used this Google or Apple account, so there's nothing to delete.
+  if (isNew) { await deleteUser(user).catch(() => {}); $('social-err').textContent = 'There’s no RunBud account for that Google or Apple account.'; return; }
+  signedIn(user);
+} });
 
 $('signin-form').addEventListener('submit', async (e) => {
   e.preventDefault();
   $('err').textContent = '';
   try {
     const c = await signInWithEmailAndPassword(auth, $('email').value.trim(), $('password').value);
-    $('who').textContent = c.user.email;
-    $('signin').hidden = true;
-    $('confirm').hidden = false; $('typed').focus();
+    signedIn(c.user);
   } catch { $('err').textContent = 'That email and password don’t match. Check them and try again.'; }
 });
 
