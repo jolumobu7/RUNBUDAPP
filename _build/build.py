@@ -30,6 +30,19 @@ pages = {
                          r('support.body.html'), 'support'),
     'about.html': policy('about', 'about'),
 }
+pages['404.html'] = page('Page not found | RunBud', 'This page doesn’t exist.',
+    '''  <main id="main" class="policy">
+    <div class="wrap">
+      <h1>Page not found</h1>
+      <p class="lede">That page doesn’t exist, or it moved.</p>
+      <p><a class="btn" href="/">Go to the home page</a></p>
+      <p style="margin-top:1rem">Looking for the app? <a href="/app/">Open RunBud in your browser</a>.</p>
+    </div>
+  </main>
+''',
+    # Served for any unknown path, so links must start from the site root.
+    # Deep links into the web app (/app/...) go back to the app with the path kept.
+    extra_head='<base href="/">\n<script>if(location.pathname.indexOf("/app/")===0)location.replace("/app/?route="+encodeURIComponent(location.pathname+location.search+location.hash));</script>')
 for n in ['community', 'data', 'privacy', 'terms', 'child-safety']:
     pages[f'{n}.html'] = policy(n)
 
