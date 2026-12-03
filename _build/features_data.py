@@ -26,7 +26,7 @@ G = [
   ("mental","Mental training","Learn › Mental training","Meditation, visualization, flow state and pre-race routines.",[]),
  ]),
  ("progress","Progress","See your training add up.",[
-  ("insights","Insights and graphs","Today › Insights","Readiness, load, progress and patterns.",["Load with fitness (six weeks), fatigue (one week) and form","Progress on marks, tests and lifts: every lift you finish, from any plan, with an estimated max (or reps for bodyweight lifts) and how much it has gone up","Sleep and HRV over the last three weeks","Patterns in how you feel"]),
+  ("insights","Insights and graphs","Today › Insights","Readiness, load, progress and patterns.",["Load with fitness (six weeks), fatigue (one week) and form","Plan check flags hard days back to back: workouts, sprints and meets, plus tempo only when it is planned or felt at 7+ effort out of 10","Progress on marks, tests and lifts: every lift you finish, from any plan, with an estimated max (or reps for bodyweight lifts) and how much it has gone up","Sleep and HRV over the last three weeks","Patterns in how you feel"]),
   ("review","Weekly review","Insights › Weekly review","This week next to last week.",[]),
   ("results","Results and PRs","Today › Result","Races, time trials and personal bests, which also set RunBud Coach's paces.",["Mark the track: outdoor, banked 200m, oversized, flat 200m or undersized","Flat and undersized indoor marks are converted to their banked equivalent before they set paces"]),
   ("tests","Tests","See everything › Tests","Flying 30s, jumps and lift tests.",[]),
