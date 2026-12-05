@@ -76,7 +76,7 @@ G = [
  ("you","You and settings","Your account, your look, your data.",[
   ("profile","Profile and settings","Profile tab","Name, units, light or dark look, and the tutorial, which you can skip and replay.",[]),
   ("reminders","Reminders","Profile › Reminders","A daily check-in reminder at the time you choose, and optional water reminders late morning and mid-afternoon.",[]),
-  ("backup","Backup and restore","Profile › Backup","While you're signed in, your log backs up to your own account. Restore it on a new phone.",[]),
+  ("backup","Backup and restore","Profile › Backup","While you're signed in, everything backs up to your own account a few seconds after each change, and a new phone or browser gets it all back when you sign in.",["Backed up: sessions, lifts, results, check-ins, RunBud Coach setup and goals, meets, profile, injuries, tests, shoes, water and settings","Profile shows when the last backup happened, or the exact reason it didn't","Back up now, and Restore from backup to pull in anything this device is missing without touching what's already here","Watch and Health data stays on your device"]),
   ("shoes","Shoes","See everything › Shoes","Mileage on each pair and when to replace them.",[]),
   ("shop","Shop","Profile › Shop","Running gear from a coach's store, which helps keep RunBud free.",[]),
   ("delete","Delete your account","Profile › Delete account","Deletes your account, your backup, your team memberships and your forum posts. Also available on the web.",[]),
