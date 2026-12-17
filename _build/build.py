@@ -28,6 +28,7 @@ pages = {
     'features.html': page('Every feature | RunBud', 'Documentation for every feature in RunBud 2.0: where to find it and what it does.', pages_ex.features_body(APP_STORE), 'features', scripts=EX_SCRIPT),
     'support.html': page('Support | RunBud', 'Get help with RunBud: report a bug, report a message, reset your password or delete your account.',
                          r('support.body.html'), 'support'),
+    'pricing.html': page('Plans and pricing | RunBud', 'RunBud is free. RunBud Pro adds RunBud Coach, full race predictions, goal checks and Insights for $7.99 a month or $59.99 a year with a free week.', r('pricing.body.html'), 'pricing'),
     'about.html': policy('about', 'about'),
 }
 pages['404.html'] = page('Page not found | RunBud', 'This page doesn’t exist.',

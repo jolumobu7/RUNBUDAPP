@@ -38,6 +38,7 @@ NAV = [
     ("athletes.html", "Athletes", "athletes"),
     ("coaches.html", "Coaches and schools", "coaches"),
     ("features.html", "Features", "features"),
+    ("pricing.html", "Pricing", "pricing"),
     ("about.html", "About", "about"),
     ("support.html", "Support", "support"),
     ("account.html", "Sign in", "signin"),
@@ -90,6 +91,7 @@ FOOTER = """  <footer class="site-footer">
         <div>
           <h2>Company</h2>
           <ul>
+            <li><a href="pricing.html">Plans and pricing</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="support.html">Support</a></li>
             <li><a href="mailto:support@myrunbud.com">support@myrunbud.com</a></li>

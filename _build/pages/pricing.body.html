@@ -1,0 +1,96 @@
+  <main id="main" class="policy pricing">
+    <style>
+      .pricing .wrap { max-width: 60rem; }
+      .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 1.5rem 0 1rem; }
+      .plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; display: flex; flex-direction: column; gap: .35rem; }
+      .plan.best { border: 2px solid var(--track); }
+      .plan h2 { border: 0; padding: 0; margin: 0; font-size: 1.35rem; }
+      .plan .price { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; }
+      .plan .price small { font-family: var(--font-body); font-size: .95rem; color: var(--ink-2); }
+      .plan .note { color: var(--ink-2); font-size: .95rem; }
+      .plan ul { margin: .5rem 0 0; }
+      .compare { width: 100%; border-collapse: collapse; margin: 1rem 0 0; font-size: .97rem; }
+      .compare th, .compare td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .compare thead th { border-bottom: 2px solid var(--ink); }
+      .compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; width: 7rem; }
+    </style>
+    <div class="wrap">
+      <h1>Plans and pricing</h1>
+      <p class="meta">RunBud is free to use. RunBud Pro is an optional subscription for athletes who want more direction. Prices below are US prices; the App Store shows your local price before you pay.</p>
+
+      <div class="plans">
+        <section class="plan" aria-labelledby="p-free">
+          <h2 id="p-free">Free</h2>
+          <p class="price">$0</p>
+          <p class="note">For every athlete, coach and school.</p>
+          <ul>
+            <li>Log sessions, the rep and lap timer, results and PRs</li>
+            <li>Teams, messages, meets, calendars and attendance</li>
+            <li>Your current race prediction and its confidence</li>
+            <li>A realism check on your first race goal</li>
+          </ul>
+        </section>
+        <section class="plan" aria-labelledby="p-month">
+          <h2 id="p-month">Pro monthly</h2>
+          <p class="price">$7.99 <small>a month</small></p>
+          <p class="note">Every Pro feature, month to month.</p>
+          <ul>
+            <li>Everything in Free</li>
+            <li>RunBud Coach, full predictions, every goal checked, Insights, strength by event and recruiting tools</li>
+            <li>Cancel any time</li>
+          </ul>
+        </section>
+        <section class="plan best" aria-labelledby="p-year">
+          <h2 id="p-year">Pro yearly</h2>
+          <p class="price">$59.99 <small>a year</small></p>
+          <p class="note">About $5 a month. Starts with a free week.</p>
+          <ul>
+            <li>Everything in Pro monthly</li>
+            <li>7 days free for new subscribers</li>
+            <li>Cancel before the week ends and you pay nothing</li>
+          </ul>
+        </section>
+      </div>
+
+      <h2>What each plan includes</h2>
+      <table class="compare">
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Training log, timer, results and PRs</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Teams, messages, meets and calendars</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Recovery check-in and readiness</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Race prediction with confidence</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Prediction range, history and how it was worked out</th><td>No</td><td>Yes</td></tr>
+          <tr><th scope="row">Race goal realism check</th><td>First goal</td><td>Every goal</td></tr>
+          <tr><th scope="row">Goal paces and what to train</th><td>No</td><td>Yes</td></tr>
+          <tr><th scope="row">RunBud Coach season plan, adjusted weekly</th><td>No</td><td>Yes</td></tr>
+          <tr><th scope="row">Insights: load, rep ratings, weekly review, sleep</th><td>Readiness</td><td>All tabs</td></tr>
+          <tr><th scope="row">Strength by event</th><td>No</td><td>Yes</td></tr>
+          <tr><th scope="row">Recruiting school matching and coach email maker</th><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Pro monthly in detail</h2>
+      <p>$7.99 a month in the US, billed through your Apple Account. It renews each month until you cancel. If you cancel, Pro stays on until the end of the month you paid for, then RunBud goes back to Free. Nothing you logged is deleted or locked.</p>
+
+      <h2>Pro yearly in detail</h2>
+      <p>$59.99 a year in the US, which works out to about $5 a month and saves about 37% compared with paying monthly. New subscribers get the first 7 days free. You can cancel during the free week in your Apple Account subscriptions and you won't be charged. After that it renews once a year until you cancel.</p>
+
+      <h2>Founding athletes</h2>
+      <ul>
+        <li><strong>Early accounts:</strong> if you made your RunBud account before Pro launched, you get every Pro feature free through January 31, 2027. You don't need to do anything.</li>
+        <li><strong>Founder code:</strong> the first 100 athletes to redeem a RunBud founder code get a free month of Pro. Redeem it on the Pro screen in the app (Have a founder code?). Codes are shared on our Instagram and TikTok.</li>
+        <li><strong>Founding price:</strong> early athletes will be offered a lower price for their first year of Pro.</li>
+      </ul>
+
+      <h2>Questions</h2>
+      <details><summary>Will I lose my training history if I don't subscribe?</summary><p>No. Your sessions, results, PRs and team data are never locked, on any plan.</p></details>
+      <details><summary>How do I cancel?</summary><p>On iPhone, open Settings, tap your name, then Subscriptions, then RunBud. Or in the app, open Profile, then RunBud Pro, then Manage.</p></details>
+      <details><summary>I got a new phone. How do I get Pro back?</summary><p>Sign in to the same RunBud account and tap Restore purchases on the Pro screen.</p></details>
+      <details><summary>What happens if my payment fails?</summary><p>Apple retries the charge, and Pro stays on for up to 16 days while it does. Update your payment method in your Apple Account to keep it going.</p></details>
+      <details><summary>Do coaches or teams need to pay?</summary><p>No. Team tools are free. Pro is a personal subscription for athletes.</p></details>
+      <details><summary>Is Family Sharing supported?</summary><p>Not yet. Each athlete has their own subscription.</p></details>
+
+      <p style="margin-top:2rem"><a class="btn" href="{APP_STORE}">Get RunBud on the App Store</a></p>
+    </div>
+  </main>
