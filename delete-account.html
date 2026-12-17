@@ -22,8 +22,8 @@
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
   <link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261217a">
-  <script src="site.js?v=20261217a" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261217b">
+  <script src="site.js?v=20261217b" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -167,7 +167,7 @@ const app = initializeApp({ apiKey: 'AIzaSyA5tnGMullOJazaZsh-1EL_Ws0S4M42R7A', a
 const auth = getAuth(app);
 const db = getFirestore(app);
 const $ = (id) => document.getElementById(id);
-import { socialButtonsHTML, wireSocial, revokeApple } from './social.js?v=20261217a';
+import { socialButtonsHTML, wireSocial, revokeApple } from './social.js?v=20261217b';
 let appleToken = null;
 
 const signedIn = (user) => {
