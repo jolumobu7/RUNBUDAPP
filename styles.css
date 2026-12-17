@@ -828,3 +828,14 @@ details p { color: var(--ink-2); }
 .or-line { display: flex; align-items: center; gap: 0.75rem; margin: 1rem 0 0.25rem; color: var(--ink-2); font-size: 0.875rem; }
 .or-line::before, .or-line::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 #social-err:empty { display: none; }
+
+/* Theme switch: circular wipe from the toggle (View Transitions). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { animation: theme-wipe .55s cubic-bezier(.2,.7,.2,1); }
+@keyframes theme-wipe { from { clip-path: circle(0 at var(--wipe-x, 50%) var(--wipe-y, 0)); } to { clip-path: circle(150vmax at var(--wipe-x, 50%) var(--wipe-y, 0)); } }
+/* Odometer digits for stat tiles. */
+.odo { display: inline-block; height: 1em; line-height: 1em; overflow: hidden; vertical-align: top; }
+.odo-reel { display: inline-block; white-space: pre; line-height: 1em; transition: transform .9s cubic-bezier(.16,1,.3,1); }
+@media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: none; } .odo-reel { transition: none; } }
+.tile-stat dd[aria-label] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tile-stat dd[aria-label] .odo-reel { font-variant-numeric: tabular-nums; }

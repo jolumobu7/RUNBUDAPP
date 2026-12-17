@@ -19,11 +19,18 @@
   var current = root.getAttribute("data-theme") === "light" ? "light" : "dark";
   setTheme(current);
 
+  var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var button = document.getElementById("theme-toggle");
   if (button) {
     button.addEventListener("click", function () {
       var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      setTheme(next);
+      /* New theme spreads out from the button as a circle (browsers with View Transitions only). */
+      if (document.startViewTransition && !still) {
+        var r = button.getBoundingClientRect();
+        root.style.setProperty("--wipe-x", r.left + r.width / 2 + "px");
+        root.style.setProperty("--wipe-y", r.top + r.height / 2 + "px");
+        document.startViewTransition(function () { setTheme(next); });
+      } else setTheme(next);
       try {
         localStorage.setItem(KEY, next);
       } catch (e) {}
@@ -118,4 +125,39 @@
   items.forEach(function (el) {
     if (el.getBoundingClientRect().top > window.innerHeight) { el.classList.add("pending"); io.observe(el); }
   });
+})();
+
+/* Stat numbers roll into place like an odometer when they scroll into view (screen readers get the plain text). */
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var els = document.querySelectorAll(".tile-stat dd:not(.t-note)");
+  els.forEach(function (el) {
+    var text = el.textContent;
+    if (!/^[\d:.]+$/.test(text.trim())) return; /* plain times only, e.g. 47.92 or 16:26 */
+    el.setAttribute("aria-label", text);
+    el.textContent = "";
+    for (var i = 0; i < text.length; i++) {
+      var c = text[i];
+      if (/\d/.test(c)) {
+        var col = document.createElement("span"); col.className = "odo"; col.setAttribute("aria-hidden", "true");
+        var reel = document.createElement("span"); reel.className = "odo-reel"; reel.dataset.d = c;
+        reel.textContent = "0123456789".split("").join("\n");
+        col.appendChild(reel); el.appendChild(col);
+      } else {
+        var s = document.createElement("span"); s.setAttribute("aria-hidden", "true"); s.textContent = c; el.appendChild(s);
+      }
+    }
+  });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll(".odo-reel").forEach(function (reel, i) {
+        reel.style.transitionDelay = i * 60 + "ms";
+        reel.style.transform = "translateY(-" + reel.dataset.d + "em)";
+      });
+      io.unobserve(e.target);
+    });
+  }, { threshold: 0.4 });
+  els.forEach(function (el) { io.observe(el); });
 })();
