@@ -1,6 +1,6 @@
 """Shared head, header and footer for every page of myrunbud.com."""
 
-V = "20261217e"
+V = "20261217f"
 APP_STORE = "https://apps.apple.com/us/app/runbudapp/id6748336230"
 
 HEAD = """<!doctype html>
@@ -22,7 +22,7 @@ HEAD = """<!doctype html>
   <meta name="description" content="{desc}">
   <meta property="og:title" content="{title}">
   <meta property="og:description" content="{desc}">
-  <meta property="og:image" content="https://www.myrunbud.com/RunBudAppLogo.png">
+  <meta property="og:image" content="https://www.myrunbud.com/img/brand/og.png">
   <link rel="icon" href="RunBudAppLogo.png">
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
   <link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
@@ -47,8 +47,8 @@ NAV = [
 HEADER = """  <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html">
-        <img src="RunBudAppLogo.png" alt="" width="34" height="34">
-        <span class="brand-word">RunBud</span>
+        <img class="logo-light" src="img/brand/logo-ink.webp" alt="RunBud" width="88" height="34">
+        <img class="logo-dark" src="img/brand/logo-white.webp" alt="" width="88" height="34">
       </a>
       <nav class="site-nav" aria-label="Main">
         <div class="nav-links" id="nav-links">
@@ -71,7 +71,7 @@ HEADER = """  <header class="site-header">
 FOOTER = """  <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top">
-        <a class="brand" href="index.html"><img src="RunBudAppLogo.png" alt="" width="34" height="34">RunBud</a>
+        <a class="brand" href="index.html"><img src="img/brand/logo-white.webp" alt="RunBud" width="104" height="40"></a>
         <a class="btn btn-lane" href="account.html?new=1">Create a free account</a>
       </div>
       <div class="footer-cols">
@@ -93,8 +93,18 @@ FOOTER = """  <footer class="site-footer">
           <ul>
             <li><a href="pricing.html">Plans and pricing</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="brand.html">Mission and brand</a></li>
             <li><a href="support.html">Support</a></li>
             <li><a href="mailto:support@myrunbud.com">support@myrunbud.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Follow RunBud</h2>
+          <ul>
+            <li><a href="https://www.instagram.com/myrunbud" rel="me">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@myrunbud" rel="me">TikTok</a></li>
+            <li><a href="https://www.youtube.com/@myrunbud" rel="me">YouTube</a></li>
+            <li><a href="links.html">Every RunBud link</a></li>
           </ul>
         </div>
         <div>

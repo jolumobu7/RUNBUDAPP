@@ -30,6 +30,7 @@ pages = {
                          r('support.body.html'), 'support'),
     'pricing.html': page('Plans and pricing | RunBud', 'RunBud is free. RunBud Pro adds RunBud Coach, full race predictions, goal checks and Insights for $7.99 a month or $59.99 a year with a free week.', r('pricing.body.html'), 'pricing'),
     'about.html': policy('about', 'about'),
+    'brand.html': page('Mission and brand | RunBud', 'RunBud\'s mission, logo, colors and type, with logo files to download.', r('brand.body.html')),
 }
 pages['404.html'] = page('Page not found | RunBud', 'This page doesn’t exist.',
     '''  <main id="main" class="policy">

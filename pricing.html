@@ -17,21 +17,21 @@
   <meta name="description" content="RunBud is free. RunBud Pro adds RunBud Coach, full race predictions, goal checks and Insights for $7.99 a month or $59.99 a year with a free week.">
   <meta property="og:title" content="Plans and pricing | RunBud">
   <meta property="og:description" content="RunBud is free. RunBud Pro adds RunBud Coach, full race predictions, goal checks and Insights for $7.99 a month or $59.99 a year with a free week.">
-  <meta property="og:image" content="https://www.myrunbud.com/RunBudAppLogo.png">
+  <meta property="og:image" content="https://www.myrunbud.com/img/brand/og.png">
   <link rel="icon" href="RunBudAppLogo.png">
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
   <link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261217e">
-  <script src="site.js?v=20261217e" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261217f">
+  <script src="site.js?v=20261217f" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="index.html">
-        <img src="RunBudAppLogo.png" alt="" width="34" height="34">
-        <span class="brand-word">RunBud</span>
+        <img class="logo-light" src="img/brand/logo-ink.webp" alt="RunBud" width="88" height="34">
+        <img class="logo-dark" src="img/brand/logo-white.webp" alt="" width="88" height="34">
       </a>
       <nav class="site-nav" aria-label="Main">
         <div class="nav-links" id="nav-links">
@@ -57,88 +57,131 @@
   </header>
   <main id="main" class="policy pricing">
     <style>
-      .pricing .wrap { max-width: 60rem; }
-      .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; margin: 1.5rem 0 1rem; }
-      .plan { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1.25rem 1.35rem; display: flex; flex-direction: column; gap: .35rem; }
-      .plan.best { border: 2px solid var(--track); }
-      .plan h2 { border: 0; padding: 0; margin: 0; font-size: 1.35rem; }
-      .plan .price { font-family: var(--font-display); font-size: 2rem; line-height: 1.1; }
-      .plan .price small { font-family: var(--font-body); font-size: .95rem; color: var(--ink-2); }
-      .plan .note { color: var(--ink-2); font-size: .95rem; }
-      .plan ul { margin: .5rem 0 0; }
+      .pricing .wrap { max-width: 62rem; }
+      .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .pr-head { text-align: center; max-width: 40rem; margin: 0 auto; }
+      .pr-head h1 { font-size: clamp(2.8rem, 7vw, 4.6rem); }
+      .pr-head .lede { margin-inline: auto; }
+      .bill-switch { border: 0; margin: 1.8rem auto 1.4rem; padding: 4px; display: flex; width: max-content; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+      .bill-switch input { position: absolute; opacity: 0; pointer-events: none; }
+      .bill-switch label { padding: .55rem 1.2rem; border-radius: 999px; cursor: pointer; font-weight: 600; display: inline-flex; gap: .5rem; align-items: center; }
+      .bill-switch input:checked + label { background: var(--ink); color: var(--paper); }
+      .bill-switch input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
+      .save { background: var(--orange); color: var(--orange-ink); font-size: .78rem; padding: .1rem .45rem; border-radius: 999px; }
+      .tiers { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 1rem; }
+      .tier { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.4rem, 3vw, 2.2rem); display: flex; flex-direction: column; gap: .5rem; }
+      .tier h2 { border: 0; padding: 0; margin: 0; font-size: 1.5rem; }
+      .tier-price { font: 800 clamp(2.6rem, 5vw, 3.4rem)/1 var(--font-display); margin: .2rem 0 0; }
+      .tier-price small { font: 400 1rem var(--font-body); opacity: .8; }
+      .tier-note { margin: 0 0 .6rem; color: var(--ink-2); min-height: 3em; }
+      .tier .btn { align-self: flex-start; margin-bottom: .8rem; }
+      .tier-pro { background: var(--grad); color: #fff; border-color: transparent; box-shadow: 0 24px 60px -24px rgba(0, 102, 255, .55); }
+      .tier-pro h2, .tier-pro .tier-note { color: #fff; }
+      .tier-pro .tier-note { opacity: .85; }
+      .tier-pro .btn { background: #fff; color: #0b0b0f; }
+      .tier-pro .ticks li { border-top-color: rgba(255,255,255,.2); }
+      .tier-pro .ticks li::before { border-color: #fff; }
+      .tier-pro :focus-visible { outline-color: #fff; }
+      .when-month { display: none; }
+      .pricing:has(#bill-month:checked) .when-month { display: inline; }
+      .pricing:has(#bill-month:checked) .when-year { display: none; }
+      .pr-fine { text-align: center; color: var(--ink-2); font-size: .92rem; margin-top: 1rem; }
+      .founders { margin-top: 2.5rem; background: var(--orange); color: var(--orange-ink); border-radius: var(--r-lg); padding: clamp(1.4rem, 3vw, 2rem); }
+      .founders h2 { border: 0; margin: 0 0 .6rem; padding: 0; color: var(--orange-ink); }
+      .founders ul { margin: 0; padding-left: 1.1rem; }
+      .founders li { margin-bottom: .4rem; }
+      .founders a { color: inherit; }
+      .cmp-wrap { overflow-x: auto; }
       .compare { width: 100%; border-collapse: collapse; margin: 1rem 0 0; font-size: .97rem; }
-      .compare th, .compare td { text-align: left; padding: .6rem .5rem; border-bottom: 1px solid var(--line); vertical-align: top; }
-      .compare thead th { border-bottom: 2px solid var(--ink); }
-      .compare td:not(:first-child), .compare th:not(:first-child) { text-align: center; width: 7rem; }
+      .compare th, .compare td { text-align: left; padding: .7rem .6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
+      .compare thead th { font: 800 1.2rem var(--font-display); border-bottom: 2px solid var(--ink); }
+      .compare td, .compare thead th:not(:first-child) { text-align: center; width: 8rem; }
+      .compare th[scope=row] { font-weight: 500; }
+      .compare .pro-col { background: color-mix(in srgb, var(--track) 7%, transparent); }
+      .compare tr.grp th { font: 800 1.05rem var(--font-display); padding-top: 1.4rem; color: var(--ink-2); border-bottom: 0; }
+      .ck { width: 20px; height: 20px; color: var(--track); vertical-align: middle; }
+      .nope { color: var(--ink-2); font-weight: 600; }
+      @media (max-width: 760px) { .tiers { grid-template-columns: 1fr; } .compare td, .compare thead th:not(:first-child) { width: 5.5rem; } }
     </style>
     <div class="wrap">
-      <h1>Plans and pricing</h1>
-      <p class="meta">RunBud is free to use. RunBud Pro is an optional subscription for athletes who want more direction. Prices below are US prices; the App Store shows your local price before you pay.</p>
+      <header class="pr-head">
+        <h1>Plans and pricing</h1>
+        <p class="lede">Train, log and run your team for free. Go Pro when you want RunBud Coach to build your season and check every goal.</p>
+      </header>
 
-      <div class="plans">
-        <section class="plan" aria-labelledby="p-free">
+      <fieldset class="bill-switch">
+        <legend class="sr">Billing</legend>
+        <input type="radio" name="bill" id="bill-month" value="month"><label for="bill-month">Monthly</label>
+        <input type="radio" name="bill" id="bill-year" value="year" checked><label for="bill-year">Yearly <span class="save">Save 37%</span></label>
+      </fieldset>
+
+      <div class="tiers">
+        <section class="tier" aria-labelledby="p-free">
           <h2 id="p-free">Free</h2>
-          <p class="price">$0</p>
-          <p class="note">For every athlete, coach and school.</p>
-          <ul>
+          <p class="tier-price">$0</p>
+          <p class="tier-note">For every athlete, coach and school. No card, no trial clock.</p>
+          <a class="btn btn-quiet" href="account.html?new=1">Create a free account</a>
+          <ul class="ticks">
             <li>Log sessions, the rep and lap timer, results and PRs</li>
             <li>Teams, messages, meets, calendars and attendance</li>
-            <li>Your current race prediction and its confidence</li>
+            <li>Your current race prediction and how sure it is</li>
             <li>A realism check on your first race goal</li>
           </ul>
         </section>
-        <section class="plan" aria-labelledby="p-month">
-          <h2 id="p-month">Pro monthly</h2>
-          <p class="price">$7.99 <small>a month</small></p>
-          <p class="note">Every Pro feature, month to month.</p>
-          <ul>
+        <section class="tier tier-pro" aria-labelledby="p-pro">
+          <span class="plan-tag when-year">First week free</span>
+          <h2 id="p-pro">RunBud Pro</h2>
+          <p class="tier-price"><span class="when-year">$59.99<small> a year</small></span><span class="when-month">$7.99<small> a month</small></span></p>
+          <p class="tier-note"><span class="when-year">About $5 a month, billed once a year. New subscribers get 7 days free.</span><span class="when-month">Month to month. Cancel any time.</span></p>
+          <a class="btn" href="https://apps.apple.com/us/app/runbudapp/id6748336230">Start Pro in the app</a>
+          <ul class="ticks">
             <li>Everything in Free</li>
-            <li>RunBud Coach, full predictions, every goal checked, Insights, strength by event and recruiting tools</li>
-            <li>Cancel any time</li>
-          </ul>
-        </section>
-        <section class="plan best" aria-labelledby="p-year">
-          <h2 id="p-year">Pro yearly</h2>
-          <p class="price">$59.99 <small>a year</small></p>
-          <p class="note">About $5 a month. Starts with a free week.</p>
-          <ul>
-            <li>Everything in Pro monthly</li>
-            <li>7 days free for new subscribers</li>
-            <li>Cancel before the week ends and you pay nothing</li>
+            <li>RunBud Coach builds your season and adjusts it every week</li>
+            <li>Full predictions with range and history, every goal checked, goal paces</li>
+            <li>Every Insights tab, strength by event and recruiting tools</li>
           </ul>
         </section>
       </div>
+      <p class="pr-fine">US prices. The App Store shows your local price before you pay. Billed through your Apple Account.</p>
 
-      <h2>What each plan includes</h2>
+      <aside class="founders" aria-labelledby="founders-title">
+        <h2 id="founders-title">Founding athletes</h2>
+        <ul>
+          <li><strong>Had an account before Pro?</strong> Every Pro feature is yours free through January 31, 2027. Nothing to do.</li>
+          <li><strong>Founder code:</strong> the first 100 athletes to redeem one get a free month of Pro. Codes go out on our <a href="https://www.instagram.com/myrunbud">Instagram</a> and <a href="https://www.tiktok.com/@myrunbud">TikTok</a>; redeem on the Pro screen (Have a founder code?).</li>
+          <li><strong>Founding price:</strong> early athletes will be offered a lower price for their first year.</li>
+        </ul>
+      </aside>
+
+      <h2 class="cmp-title">What each plan includes</h2>
+      <div class="cmp-wrap">
       <table class="compare">
-        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="pro-col">Pro</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Training log, timer, results and PRs</th><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Teams, messages, meets and calendars</th><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Recovery check-in and readiness</th><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Race prediction with confidence</th><td>Yes</td><td>Yes</td></tr>
-          <tr><th scope="row">Prediction range, history and how it was worked out</th><td>No</td><td>Yes</td></tr>
-          <tr><th scope="row">Race goal realism check</th><td>First goal</td><td>Every goal</td></tr>
-          <tr><th scope="row">Goal paces and what to train</th><td>No</td><td>Yes</td></tr>
-          <tr><th scope="row">RunBud Coach season plan, adjusted weekly</th><td>No</td><td>Yes</td></tr>
-          <tr><th scope="row">Insights: load, rep ratings, weekly review, sleep</th><td>Readiness</td><td>All tabs</td></tr>
-          <tr><th scope="row">Strength by event</th><td>No</td><td>Yes</td></tr>
-          <tr><th scope="row">Recruiting school matching and coach email maker</th><td>No</td><td>Yes</td></tr>
+          <tr class="grp"><th scope="rowgroup" colspan="3">Train and log</th></tr>
+          <tr><th scope="row">Training log, rep and lap timer, results and PRs</th><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Recovery check-in and readiness</th><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Insights: load, rep ratings, weekly review, sleep</th><td>Readiness</td><td class="pro-col">All tabs</td></tr>
+          <tr class="grp"><th scope="rowgroup" colspan="3">Teams</th></tr>
+          <tr><th scope="row">Teams, messages, meets and calendars</th><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Coach, trainer and school tools</th><td>Free for staff</td><td class="pro-col">Free for staff</td></tr>
+          <tr class="grp"><th scope="rowgroup" colspan="3">Racing</th></tr>
+          <tr><th scope="row">Race prediction with confidence</th><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Prediction range, history and how it was worked out</th><td><span class="nope" aria-hidden="true">–</span><span class="sr">No</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Race goal realism check</th><td>First goal</td><td class="pro-col">Every goal</td></tr>
+          <tr><th scope="row">Goal paces and what to train</th><td><span class="nope" aria-hidden="true">–</span><span class="sr">No</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr class="grp"><th scope="rowgroup" colspan="3">Your plan</th></tr>
+          <tr><th scope="row">RunBud Coach season plan, adjusted every week</th><td><span class="nope" aria-hidden="true">–</span><span class="sr">No</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Strength by event</th><td><span class="nope" aria-hidden="true">–</span><span class="sr">No</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Recruiting school matching and coach email maker</th><td><span class="nope" aria-hidden="true">–</span><span class="sr">No</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
         </tbody>
       </table>
+      </div>
 
-      <h2>Pro monthly in detail</h2>
-      <p>$7.99 a month in the US, billed through your Apple Account. It renews each month until you cancel. If you cancel, Pro stays on until the end of the month you paid for, then RunBud goes back to Free. Nothing you logged is deleted or locked.</p>
-
-      <h2>Pro yearly in detail</h2>
-      <p>$59.99 a year in the US, which works out to about $5 a month and saves about 37% compared with paying monthly. New subscribers get the first 7 days free. You can cancel during the free week in your Apple Account subscriptions and you won't be charged. After that it renews once a year until you cancel.</p>
-
-      <h2>Founding athletes</h2>
-      <ul>
-        <li><strong>Early accounts:</strong> if you made your RunBud account before Pro launched, you get every Pro feature free through January 31, 2027. You don't need to do anything.</li>
-        <li><strong>Founder code:</strong> the first 100 athletes to redeem a RunBud founder code get a free month of Pro. Redeem it on the Pro screen in the app (Have a founder code?). Codes are shared on our Instagram and TikTok.</li>
-        <li><strong>Founding price:</strong> early athletes will be offered a lower price for their first year of Pro.</li>
-      </ul>
+      <h2>How billing works</h2>
+      <p><strong>Monthly:</strong> $7.99 a month in the US. It renews each month until you cancel. If you cancel, Pro stays on until the end of the month you paid for, then RunBud goes back to Free.</p>
+      <p><strong>Yearly:</strong> $59.99 a year in the US, about $5 a month, which saves about 37% compared with paying monthly. New subscribers get the first 7 days free; cancel during that week in your Apple Account subscriptions and you won't be charged.</p>
+      <p>On either plan, nothing you logged is ever deleted or locked.</p>
 
       <h2>Questions</h2>
       <details><summary>Will I lose my training history if I don't subscribe?</summary><p>No. Your sessions, results, PRs and team data are never locked, on any plan.</p></details>
@@ -148,13 +191,13 @@
       <details><summary>Do coaches or teams need to pay?</summary><p>No. Team tools are free. Pro is a personal subscription for athletes.</p></details>
       <details><summary>Is Family Sharing supported?</summary><p>Not yet. Each athlete has their own subscription.</p></details>
 
-      <p style="margin-top:2rem"><a class="btn" href="https://apps.apple.com/us/app/runbudapp/id6748336230">Get RunBud on the App Store</a></p>
+      <p style="margin-top:2rem"><a class="btn" href="https://apps.apple.com/us/app/runbudapp/id6748336230">Get RunBud on the App Store</a> <a class="btn btn-quiet" href="app/">Use it in your browser</a></p>
     </div>
   </main>
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top">
-        <a class="brand" href="index.html"><img src="RunBudAppLogo.png" alt="" width="34" height="34">RunBud</a>
+        <a class="brand" href="index.html"><img src="img/brand/logo-white.webp" alt="RunBud" width="104" height="40"></a>
         <a class="btn btn-lane" href="account.html?new=1">Create a free account</a>
       </div>
       <div class="footer-cols">
@@ -176,8 +219,18 @@
           <ul>
             <li><a href="pricing.html">Plans and pricing</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="brand.html">Mission and brand</a></li>
             <li><a href="support.html">Support</a></li>
             <li><a href="mailto:support@myrunbud.com">support@myrunbud.com</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Follow RunBud</h2>
+          <ul>
+            <li><a href="https://www.instagram.com/myrunbud" rel="me">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@myrunbud" rel="me">TikTok</a></li>
+            <li><a href="https://www.youtube.com/@myrunbud" rel="me">YouTube</a></li>
+            <li><a href="links.html">Every RunBud link</a></li>
           </ul>
         </div>
         <div>

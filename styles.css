@@ -874,3 +874,49 @@ details p { color: var(--ink-2); }
 .hero-card.orange .btn:not(.btn-quiet):hover { background: #000; }
 .hero-card:not(.orange) .btn:not(.btn-quiet) { background: #fff; color: #0b0b0f; }
 .hero-card:not(.orange) .btn-quiet { color: #fff; border-color: rgba(255, 255, 255, 0.5); }
+
+/* Logo (Dec 2026): "runbud" in the track oval. The period is only used when the
+   wordmark stands alone; the oval's dot is the runner, so never both together. */
+.brand img { border-radius: 0; width: auto; height: 34px; }
+.footer-top .brand img { height: 40px; }
+.logo-dark { display: none; }
+[data-theme="dark"] .logo-light { display: none; }
+[data-theme="dark"] .logo-dark { display: block; }
+
+/* Mission and brand page */
+.brand-page { padding-bottom: clamp(3rem, 8vw, 6rem); }
+.brand-hero { padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+.mission { margin-top: 1.5rem; background: var(--grad); color: #fff; border-radius: var(--r-lg); padding: clamp(1.6rem, 5vw, 3.5rem); }
+.mission h2 { color: #fff; font-size: 1rem; font-family: var(--font-body); font-weight: 600; margin: 0 0 1rem; }
+.mission-text { font: 700 clamp(1.6rem, 3.6vw, 2.6rem)/1.12 var(--font-display); max-width: 30ch; margin: 0; color: #fff; }
+.mission-by { margin: 1.4rem 0 0; color: rgba(255, 255, 255, 0.85); }
+.brand-block { margin-top: clamp(3rem, 7vw, 5rem); }
+.logo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.logo-tile { margin: 0; border-radius: var(--r-lg); padding: clamp(1.5rem, 4vw, 2.5rem); display: flex; flex-direction: column; gap: 1.5rem; }
+.logo-tile img { max-width: 100%; height: auto; max-height: 160px; object-fit: contain; align-self: center; flex: 1; }
+.tile-wide { grid-column: 1 / -1; }
+.tile-wide img { max-height: 220px; }
+.tile-dark { background: linear-gradient(135deg, #303331, #0d0e0d); color: #fff; }
+.tile-light { background: #fff; color: #1c1c1e; border: 1px solid var(--line); }
+.logo-tile figcaption b { display: block; font: 800 1.3rem/1.1 var(--font-display); }
+.logo-tile figcaption span { color: inherit; opacity: 0.8; }
+.logo-rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+.logo-rules h3 { margin: 0 0 0.3rem; }
+.logo-rules p { margin: 0; color: var(--ink-2); }
+.swatches { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.swatches li { display: flex; flex-direction: column; gap: 0.2rem; }
+.swatches .sw { display: block; aspect-ratio: 4 / 3; border-radius: var(--r-md); margin-bottom: 0.5rem; }
+.swatches .sw-line { border: 1px solid var(--line); }
+.swatches code { font-size: 0.9rem; color: var(--ink-2); }
+.swatches li > span:last-child { font-size: 0.92rem; color: var(--ink-2); }
+.type-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.type-sample { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.5rem; background: var(--surface); }
+.type-sample span { color: var(--ink-2); font-size: 0.9rem; }
+.type-display p { font: 800 clamp(2rem, 4vw, 3rem)/1 var(--font-display); margin: 0.6rem 0 0; }
+.type-body p { font-size: 1.2rem; margin: 0.6rem 0 0; }
+.file-list { columns: 2; padding-left: 1.2rem; margin-top: 1rem; }
+.file-list li { margin-bottom: 0.4rem; }
+.brand-contact { margin-top: 1.5rem; color: var(--ink-2); }
+@media (max-width: 900px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .logo-grid, .logo-rules, .type-row { grid-template-columns: 1fr; } .file-list { columns: 1; } }
+.brand-hero h1 { font-size: clamp(2.8rem, 6.5vw, 4.8rem); }
