@@ -841,86 +841,36 @@ details p { color: var(--ink-2); }
 .tile-stat dd[aria-label] .odo-reel { font-variant-numeric: tabular-nums; }
 
 /* ==========================================================================
-   v3 (Dec 2026): blue actions, orange accents.
-   RunBud blue #007AFF for every button and the track hero; orange stays as
-   the accent surface (the app's system orange). Buttons are never orange.
+   v3 (Dec 2026): keep the original look (blue gradients, orange accents,
+   the founder card as the showpiece). Only buttons are unified: blue for
+   primary actions, never orange-vs-blue side by side.
    ========================================================================== */
-:root {
-  --track: #007aff;
-  --ink-surface: #0b0b0f;
-  --paper: #f4f6f9;
-  --line: #d9dee6;
-  --btn: #007aff;
-  --btn-hover: #0066dd;
-  --grad: #007aff;
-}
-[data-theme="dark"] { --paper: #000000; --ink-surface: #16161c; }
+.intro .btn { background: var(--btn); color: #fff; }
+.intro .btn:hover { background: var(--btn-hover); }
+.intro .btn-quiet { background: transparent; color: var(--ink); }
 
-/* Hero: the headline on the track. Lanes run across the whole band. */
-.intro.track { padding: clamp(3rem, 8vw, 6rem) 0 calc(clamp(2.6rem, 6vw, 4.4rem) + 132px); }
-/* Four lanes run out from under the headline along the bottom of the band. */
-.intro.track::before {
-  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 60%, transparent 100%);
-  mask-image: linear-gradient(90deg, #000 0, #000 60%, transparent 100%);
-  top: auto; height: 132px;
-  background:
-    linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0 3px, transparent 3px) left max(var(--gutter), calc((100% - var(--wrap)) / 2)) top 0 / 100% 100% no-repeat,
-    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0 2px, transparent 2px 33px);
-}
-.intro.track h1 { color: #fff; }
-.intro.track .lede { color: rgba(255, 255, 255, 0.9); }
-.intro.track .beta { color: #fff; }
-.intro.track .beta a { color: #fff; text-underline-offset: 0.2em; }
-.intro.track .beta::before { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3); }
-.intro.track :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.btn-lane { color: #0b0b0f; }
-
-/* The athlete card follows the hero in ink, so the two big surfaces read apart. */
-.dash-card { background: var(--ink-surface); box-shadow: none; }
-.st-today { background: var(--track); color: #fff; }
-.g-bar i { background: var(--track); }
-.g-nums b { color: #64d2ff; }
-.r-shape { fill: rgba(0, 122, 255, 0.28); stroke: #64d2ff; }
-.r-dot { stroke: #64d2ff; }
-
-/* Two ways to train: coach = blue, on your own = ink. */
-.way-coach { background: var(--track); }
-
-/* Event groups panel and orange hero cards on other pages: ink. */
-.panel-orange .runner { filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.45)); }
-.opt::before { background: var(--track); }
-.policy-summary { border-left-color: var(--track); }
-.badge-soon, .tag-booked { background: color-mix(in srgb, var(--track) 16%, transparent); }
-
-/* Flat blue surfaces elsewhere (no gradient washes). */
-.finish-card, .roster-card, .tile.on-track, .card.blue { background: var(--track); }
-.finish-card .btn { background: #fff; color: #0b0b0f; }
-.finish-card .btn:hover { background: #e9edf3; }
-
-/* Free and Pro on the home page. */
+/* Free and Pro on the home page: Pro wears the brand gradient. */
 .plans-home { margin-top: clamp(4rem, 9vw, 6.5rem); }
 .plans-home h2 { max-width: 18ch; }
-.plans-row { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1rem; margin-top: 1.8rem; }
+.plans-row { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1rem; margin-top: 1.8rem; align-items: stretch; }
 .plan-col { border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.4rem, 3vw, 2rem); background: var(--surface); display: flex; flex-direction: column; gap: 0.4rem; }
 .plan-col h3 { margin: 0; }
 .plan-price { font-family: var(--font-display); font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1; margin: 0.2rem 0 0.6rem; }
 .plan-price span { display: block; font-family: var(--font-body); font-size: 0.95rem; line-height: 1.4; margin-top: 0.4rem; font-weight: 400; }
-.plan-pro { background: var(--ink-surface); border-color: var(--ink-surface); color: #fff; }
+.plan-pro { background: var(--grad); border-color: transparent; color: #fff; box-shadow: 0 24px 60px -24px rgba(0, 102, 255, 0.55); }
 .plan-pro h3, .plan-pro .plan-price { color: #fff; }
-.plan-pro .plan-price span { color: rgba(255, 255, 255, 0.75); }
+.plan-pro .plan-price span { color: rgba(255, 255, 255, 0.8); }
+.plan-pro .ticks li { border-top-color: rgba(255, 255, 255, 0.2); }
 .plan-pro .ticks li::before { border-color: #fff; }
-.plan-pro .btn { align-self: flex-start; margin-top: auto; }
+.plan-pro .btn { align-self: flex-start; margin-top: auto; background: #fff; color: #0b0b0f; }
 .plan-pro :focus-visible { outline-color: #fff; }
+.plan-tag { align-self: flex-start; background: var(--orange); color: var(--orange-ink); font-weight: 600; font-size: 0.8rem; padding: 0.2rem 0.6rem; border-radius: 999px; }
 @media (max-width: 760px) { .plans-row { grid-template-columns: 1fr; } }
-/* Buttons on the big hero cards (blue or ink): white primary, outlined secondary. */
-.hero-card .btn:not(.btn-quiet):not(.btn-ghost-lane) { background: #fff; color: #0b0b0f; }
-.hero-card .btn:not(.btn-quiet):not(.btn-ghost-lane):hover { background: #e9edf3; }
-.hero-card .btn-quiet { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
-.hero-card .btn-quiet:hover { background: rgba(255, 255, 255, 0.1); }
 
-/* Orange surfaces keep dark text; buttons on them stay blue/white, never orange. */
-.plan-pro .ticks li { border-top-color: rgba(255, 255, 255, 0.16); }
+/* Buttons on the big hero cards on other pages. */
 .hero-card.orange .btn-quiet { color: #1c1c1e; border-color: rgba(28, 28, 30, 0.55); }
 .hero-card.orange .btn-quiet:hover { background: rgba(0, 0, 0, 0.06); }
 .hero-card.orange .btn:not(.btn-quiet) { background: #1c1c1e; color: #fff; }
 .hero-card.orange .btn:not(.btn-quiet):hover { background: #000; }
+.hero-card:not(.orange) .btn:not(.btn-quiet) { background: #fff; color: #0b0b0f; }
+.hero-card:not(.orange) .btn-quiet { color: #fff; border-color: rgba(255, 255, 255, 0.5); }

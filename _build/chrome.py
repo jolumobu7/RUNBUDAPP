@@ -1,6 +1,6 @@
 """Shared head, header and footer for every page of myrunbud.com."""
 
-V = "20261217d"
+V = "20261217e"
 APP_STORE = "https://apps.apple.com/us/app/runbudapp/id6748336230"
 
 HEAD = """<!doctype html>
