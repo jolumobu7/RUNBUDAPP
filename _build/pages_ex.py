@@ -51,7 +51,7 @@ def features_body(APP_STORE):
           <div>
             <p class="eyebrow">Documentation</p>
             <h1 id="page-title">Every feature in RunBud</h1>
-            <p class="lede">All {total} features in RunBud 2.0. Pick one on the left to see the screen, where to find it and what it does.</p>
+            <p class="lede">All {total} features in RunBud 2.1. Pick one on the left to see the screen, where to find it and what it does.</p>
           </div>
         </div>
       </div>

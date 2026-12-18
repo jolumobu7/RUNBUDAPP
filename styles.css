@@ -839,3 +839,105 @@ details p { color: var(--ink-2); }
 @media (prefers-reduced-motion: reduce) { ::view-transition-new(root) { animation: none; } .odo-reel { transition: none; } }
 .tile-stat dd[aria-label] { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .tile-stat dd[aria-label] .odo-reel { font-variant-numeric: tabular-nums; }
+
+/* ==========================================================================
+   v3 (Dec 2026): one brand colour.
+   RunBud blue #007AFF for every action and the one bold surface (the track),
+   RunBud ink #0B0B0F (the logo's black) for the second surface, cool paper
+   behind. Orange is retired: what was orange is now ink. Cards are flat; the
+   lane lines are kept for the hero only, where the headline sits at the start.
+   ========================================================================== */
+:root {
+  --track: #007aff;
+  --ink-surface: #0b0b0f;
+  --paper: #f4f6f9;
+  --line: #d9dee6;
+  --btn: #007aff;
+  --btn-hover: #0066dd;
+  --grad: #007aff;
+  --orange: #0b0b0f;        /* retired: anything still asking for orange gets ink */
+  --orange-ink: #ffffff;
+  --timer: #ffffff;
+}
+[data-theme="dark"] { --paper: #000000; --ink-surface: #16161c; }
+
+/* Hero: the headline on the track. Lanes run across the whole band. */
+.intro.track { padding: clamp(3rem, 8vw, 6rem) 0 calc(clamp(2.6rem, 6vw, 4.4rem) + 132px); }
+/* Four lanes run out from under the headline along the bottom of the band. */
+.intro.track::before {
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 60%, transparent 100%);
+  mask-image: linear-gradient(90deg, #000 0, #000 60%, transparent 100%);
+  top: auto; height: 132px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0 3px, transparent 3px) left max(var(--gutter), calc((100% - var(--wrap)) / 2)) top 0 / 100% 100% no-repeat,
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.4) 0 2px, transparent 2px 33px);
+}
+.intro.track h1 { color: #fff; }
+.intro.track .lede { color: rgba(255, 255, 255, 0.9); }
+.intro.track .beta { color: #fff; }
+.intro.track .beta a { color: #fff; text-underline-offset: 0.2em; }
+.intro.track .beta::before { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.3); }
+.intro.track :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.btn-lane { color: #0b0b0f; }
+
+/* The athlete card follows the hero in ink, so the two big surfaces read apart. */
+.dash-card { background: var(--ink-surface); box-shadow: none; }
+.t-orange { background: var(--track); color: #fff; }
+.st-today { background: var(--track); color: #fff; }
+.g-bar i { background: var(--track); }
+.g-nums b { color: #64d2ff; }
+.r-shape { fill: rgba(0, 122, 255, 0.28); stroke: #64d2ff; }
+.r-dot { stroke: #64d2ff; }
+
+/* Two ways to train: coach = blue, on your own = ink. */
+.way-coach { background: var(--track); }
+.way-self { background: var(--ink-surface); color: #fff; }
+.way-self h2, .way-self h3 { color: #fff; }
+.way-self .ticks li::before { border-color: #fff; }
+.btn-ink { background: #fff; color: #0b0b0f; }
+.btn-ink:hover { background: #e9edf3; }
+
+/* Event groups panel and orange hero cards on other pages: ink. */
+.panel-orange { background: var(--ink-surface); color: #fff; }
+.panel-orange h2, .panel-orange p { color: #fff; }
+.panel-orange .runner { filter: drop-shadow(0 25px 30px rgba(0, 0, 0, 0.45)); }
+.ev-tabs [role="tab"] { border-color: rgba(255, 255, 255, 0.55); color: #fff; }
+.ev-tabs [role="tab"][aria-selected="true"] { background: #fff; color: #0b0b0f; }
+.hero-card.orange { background: var(--ink-surface); color: #fff; }
+.hero-card.orange h1 { color: #fff; }
+.hero-card.orange .lede { color: rgba(255, 255, 255, 0.85); }
+.hero-card.orange :focus-visible { outline-color: #fff; }
+.opt::before { background: var(--track); }
+.policy-summary { border-left-color: var(--track); }
+.badge-soon, .tag-booked { background: color-mix(in srgb, var(--track) 16%, transparent); }
+.skip { background: #0b0b0f; color: #fff; }
+
+/* Flat blue surfaces elsewhere (no gradient washes). */
+.finish-card, .roster-card, .tile.on-track, .card.blue { background: var(--track); }
+.finish-card .btn { background: #fff; color: #0b0b0f; }
+.finish-card .btn:hover { background: #e9edf3; }
+
+/* Free and Pro on the home page. */
+.plans-home { margin-top: clamp(4rem, 9vw, 6.5rem); }
+.plans-home h2 { max-width: 18ch; }
+.plans-row { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 1rem; margin-top: 1.8rem; }
+.plan-col { border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.4rem, 3vw, 2rem); background: var(--surface); display: flex; flex-direction: column; gap: 0.4rem; }
+.plan-col h3 { margin: 0; }
+.plan-price { font-family: var(--font-display); font-size: clamp(2.2rem, 4.5vw, 3rem); line-height: 1; margin: 0.2rem 0 0.6rem; }
+.plan-price span { display: block; font-family: var(--font-body); font-size: 0.95rem; line-height: 1.4; margin-top: 0.4rem; font-weight: 400; }
+.plan-pro { background: var(--ink-surface); border-color: var(--ink-surface); color: #fff; }
+.plan-pro h3, .plan-pro .plan-price { color: #fff; }
+.plan-pro .plan-price span { color: rgba(255, 255, 255, 0.75); }
+.plan-pro .ticks li::before { border-color: #fff; }
+.plan-pro .btn { align-self: flex-start; margin-top: auto; }
+.plan-pro :focus-visible { outline-color: #fff; }
+@media (max-width: 760px) { .plans-row { grid-template-columns: 1fr; } }
+.plan-pro .ticks li, .way-self .ticks li { border-top-color: rgba(255, 255, 255, 0.16); }
+.panel-orange .ev-panel .ev-session, .panel-orange .ev-panel .ev-why { color: #0b0b0f; }
+.panel-orange .ev-panel .ev-label { color: #48484a; }
+.ev-tabs [role="tab"]:focus-visible { outline-color: #fff; }
+/* Buttons on the big hero cards (blue or ink): white primary, outlined secondary. */
+.hero-card .btn:not(.btn-quiet):not(.btn-ghost-lane) { background: #fff; color: #0b0b0f; }
+.hero-card .btn:not(.btn-quiet):not(.btn-ghost-lane):hover { background: #e9edf3; }
+.hero-card .btn-quiet { color: #fff; border-color: rgba(255, 255, 255, 0.45); }
+.hero-card .btn-quiet:hover { background: rgba(255, 255, 255, 0.1); }

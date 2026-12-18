@@ -1,4 +1,4 @@
-# Every feature in RunBud 2.0, grouped. Source of truth: the app's src/lib/features.ts plus team, message and school code.
+# Every feature in RunBud 2.1, grouped. Source of truth: the app's src/lib/features.ts plus team, message and school code.
 G = [
  ("train","Train","Plan the day, log it, and time it.",[
   ("today","Today","Today tab","The first screen. Shows today's workout from your coach or your own plan, part by part.",["Warm-up, main set, weight room and cool-down","Done as planned in one tap, or Log details when it changed","To-dos from your coaches and trainers, ticked off right there","A week strip to jump between days","Eight shortcuts and See everything in RunBud"]),
