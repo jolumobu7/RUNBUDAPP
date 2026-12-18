@@ -85,7 +85,7 @@ G = [
   ("reminders","Reminders","Profile › Reminders","A daily check-in reminder at the time you choose, optional water reminders late morning and mid-afternoon, and tomorrow's workout the evening before.",["Tomorrow's workout: 8 PM by default, or any evening time you pick; scheduled on your phone, so it works offline","A coach's workout set to appear in the morning isn't shown the night before"]),
   ("backup","Sync and backup","Profile › Sync and backup","While you're signed in, your phone, tablet and myrunbud.com stay the same: a change on one shows up on the others within seconds, and it's all backed up to your account.",["Synced: sessions, lifts, results, check-ins, RunBud Coach setup and goals, meets, profile, injuries, tests, shoes, water and settings","Edits on two devices: the newest one wins. Deletions carry over, so a deleted session never comes back","Only what changed moves, so it's quick and light on data","A new phone or browser gets everything when you sign in","Profile shows when it last synced, or the exact reason it didn't, with Sync now","Watch and Health data stays on each device"]),
   ("shoes","Shoes","See everything › Shoes","Mileage on each pair and when to replace them.",[]),
-  ("shop","Shop","Profile › Shop","Running gear from a coach's store, which helps keep RunBud free.",[]),
+  ("follow","Follow RunBud","Profile › Follow RunBud","RunBud on Instagram, TikTok and YouTube, and the website, one tap each.",[]),
   ("delete","Delete your account","Profile › Delete account","Deletes your account, your backup, your team memberships and your forum posts. Also available on the web.",[]),
  ]),
 ]

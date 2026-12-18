@@ -28,7 +28,7 @@ WEB_ALT = {
 
 
 def alt_for(img, title):
-    return WEB_ALT.get(img, f'The {title} screen in RunBud 2.0.')
+    return WEB_ALT.get(img, f'The {title} screen in RunBud.')
 
 
 def features_body(APP_STORE):
