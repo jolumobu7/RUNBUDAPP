@@ -86,6 +86,7 @@ FOOTER = """  <footer class="site-footer">
             <li><a href="hub.html">My progress and coach hub</a></li>
             <li><a href="coach.html">Coach dashboard demo</a></li>
             <li><a href="{app_store}">RunBud on the App Store</a></li>
+            <li><a href="app/">On Android: use the web app until the Android app is out</a></li>
           </ul>
         </div>
         <div>
