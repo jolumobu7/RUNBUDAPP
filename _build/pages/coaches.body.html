@@ -33,6 +33,7 @@
         <ul>
           <li><a href="#setup">Set up a team</a></li>
           <li><a href="#roles">Roles</a></li>
+          <li><a href="#meetings">Meetings and to-dos</a></li>
           <li><a href="#see">What you see</a></li>
           <li><a href="#insights">Insights</a></li>
           <li><a href="#groups">Groups</a></li>
@@ -60,7 +61,7 @@
         <p class="intro-p">Everything starts in the app. After that, the hub works on any screen.</p>
         <ol class="steps">
           <li><b>Create a team</b><span>In the app, open Team, then Create a team. You become the head coach.</span></li>
-          <li><b>Share two codes</b><span>An athlete code for athletes and a staff code for assistant coaches, athletic trainers and nutritionists.</span></li>
+          <li><b>Share two codes</b><span>An athlete code for athletes and a staff code for coaches, athletic trainers, nutritionists, mental performance and support staff.</span></li>
           <li><b>Athletes join</b><span>Each athlete enters the code, picks their events and chooses what the team can see.</span></li>
           <li><b>Make your groups</b><span>In the team's Groups tab, start from event groups, men and women, or grades in one tap, or make your own like “60/100 guys”.</span></li>
           <li><b>Post the first workout</b><span>Pick the day, the groups and when athletes see it. It lands on their Today screen.</span></li>
@@ -72,13 +73,44 @@
     <section class="doc-sec" id="roles" aria-labelledby="roles-title">
       <div class="wrap">
         <h2 id="roles-title">Roles on a team</h2>
-        <p class="intro-p">Everyone on a team has one role and, for staff, a title like “Sprints coach” or “GA”. Head coaches set roles, titles and powers. Nobody can change their own.</p>
+        <p class="intro-p">Everyone on a team has one job and, for staff, a title like “Sprints coach” or “GA”. Head coaches set each staff member's job, title and what they can do. Nobody can change their own.</p>
         <div class="cols2">
-          <article class="card blue"><h3>Head coach</h3><p>The person who created the team, plus any coach they give head-coach powers. Changes roles and titles, removes people, sees the staff code, links the team to a school and renames it. Nobody can demote or remove the team's creator.</p></article>
-          <article class="card"><h3>Assistant and event coaches</h3><p>Post and edit workouts, make and change groups, see the roster and Insights, read what athletes share with coaches, and message the team.</p></article>
-          <article class="card"><h3>Athletic trainers</h3><p>Join with the staff code. By default they see sessions and check-ins, so pain and recovery flags reach them early. They don't post workouts.</p></article>
+          <article class="card blue"><h3>Head coach</h3><p>The person who created the team, plus any coach they give head-coach powers. Sets jobs, titles and switches, removes people, sees the staff code, links the team to a school and renames it. Sees every meeting on the team. Nobody can demote or remove the team's creator.</p></article>
+          <article class="card"><h3>Assistant, event and strength coaches</h3><p>Post and edit workouts, make and change groups, see the roster and Insights, read what athletes share with coaches, call meetings, give to-dos and message the team.</p></article>
+          <article class="card"><h3>Athletic trainers</h3><p>Join with the staff code. By default they see sessions and check-ins, so pain and recovery flags reach them early. They set Full go, Limited or Out. They don't post workouts.</p></article>
           <article class="card"><h3>Nutritionists</h3><p>Join with the staff code. They see nothing until an athlete chooses to share with them.</p></article>
+          <article class="card"><h3>Mental performance</h3><p>Join with the staff code. Athletes have a separate switch for them, and it starts off, so they see only what an athlete chooses to share.</p></article>
+          <article class="card"><h3>Support staff</h3><p>Coordinators, equipment managers, academic staff and team managers. They run the calendar, travel, forms, gear, meetings and to-dos the head coach lets them. They never see training, check-ins, health or emergency contacts.</p></article>
           <article class="card black"><h3>Athletes</h3><p>Follow the team plan, log training and decide, role by role, what the team can see. They can leave a team at any time.</p></article>
+        </div>
+        <h3>What each job can do</h3>
+        <p>Each job starts with sensible switches. A head coach opens a staff member in the roster and turns any of them on or off for that person.</p>
+        <div class="vis-wrap" tabindex="0" role="region" aria-label="What each staff job can do to start with">
+          <table class="vis">
+            <thead><tr><th scope="col">Switch</th><th scope="col">Coaches</th><th scope="col">Trainers, nutrition, mental</th><th scope="col">Coordinators</th><th scope="col">Equipment</th><th scope="col">Academic</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Post workouts</th><td><span class="yes">On</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td></tr>
+              <tr><th scope="row">Team calendar</th><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td></tr>
+              <tr><th scope="row">Call meetings</th><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="yes">On</span></td></tr>
+              <tr><th scope="row">Give to-dos</th><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="yes">On</span></td></tr>
+              <tr><th scope="row">Announcements</th><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td></tr>
+              <tr><th scope="row">Full go, Limited or Out</th><td><span class="yes">On</span></td><td><span class="yes">On</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td></tr>
+              <tr><th scope="row">Travel and forms</th><td><span class="yes">On</span></td><td><span class="no">Off</span></td><td><span class="yes">On</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td></tr>
+              <tr><th scope="row">Approve people joining</th><td><span class="yes">On</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td><td><span class="no">Off</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Team managers start with every switch off. Head coaches always have every switch.</p>
+      </div>
+    </section>
+
+    <section class="doc-sec" id="meetings" aria-labelledby="meetings-title">
+      <div class="wrap">
+        <h2 id="meetings-title">Meetings and to-dos</h2>
+        <p class="intro-p">Call a meeting and pick exactly who's in it. Give a to-do and see who's done it. Both are on every team page as Meetings and To-dos.</p>
+        <div class="cols2">
+          <article class="card"><h3>Meetings</h3><ul><li>Invite people by name, all athletes, all staff or any group</li><li>Only the people invited can see it; head coaches see every meeting</li><li>Place or a video link (Zoom, Google Meet, FaceTime, Teams), an agenda and notes</li><li>Everyone answers Going, Maybe or Can't make it; the organizer sees every answer</li><li>On high school teams, a 1:1 between a staff member and an athlete needs a second adult: another staff member or the athlete's parent</li></ul></article>
+          <article class="card"><h3>To-dos</h3><ul><li>Give one to athletes, staff or both, with no date, today, tomorrow or in a week</li><li>It shows on each person's Today next to their board to-dos</li><li>Each person ticks only their own off</li><li>You see how many are done and who still has it</li></ul></article>
         </div>
       </div>
     </section>
@@ -89,12 +121,12 @@
         <p class="intro-p">Athletes control sharing, one switch per kind of data and per role. These are the starting settings when they join.</p>
         <div class="vis-wrap" tabindex="0" role="region" aria-label="What each role sees by default">
           <table class="vis">
-            <thead><tr><th scope="col">Data</th><th scope="col">Coaches</th><th scope="col">Athletic trainers</th><th scope="col">Nutritionists</th></tr></thead>
+            <thead><tr><th scope="col">Data</th><th scope="col">Coaches</th><th scope="col">Athletic trainers</th><th scope="col">Nutritionists</th><th scope="col">Mental performance</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Sessions: workouts, minutes, effort 1–10, splits, lifts</th><td><span class="yes">Shared</span></td><td><span class="yes">Shared</span></td><td><span class="no">Not shared</span></td></tr>
-              <tr><th scope="row">Results and personal bests</th><td><span class="yes">Shared</span></td><td><span class="no">Not shared</span></td><td><span class="no">Not shared</span></td></tr>
-              <tr><th scope="row">Daily check-ins: sleep, soreness, energy, stress, pain, sickness</th><td><span class="yes">Shared</span></td><td><span class="yes">Shared</span></td><td><span class="no">Not shared</span></td></tr>
-              <tr><th scope="row">Watch data: heart rate, HRV, sleep from Health</th><td><span class="no">Not shared</span></td><td><span class="no">Not shared</span></td><td><span class="no">Not shared</span></td></tr>
+              <tr><th scope="row">Sessions: workouts, minutes, effort 1–10, splits, lifts</th><td><span class="yes">Shared</span></td><td><span class="yes">Shared</span></td><td><span class="no">Not shared</span></td><td><span class="no">Not shared</span></td></tr>
+              <tr><th scope="row">Results and personal bests</th><td><span class="yes">Shared</span></td><td><span class="no">Not shared</span></td><td><span class="no">Not shared</span></td><td><span class="no">Not shared</span></td></tr>
+              <tr><th scope="row">Daily check-ins: sleep, soreness, energy, stress, pain, sickness</th><td><span class="yes">Shared</span></td><td><span class="yes">Shared</span></td><td><span class="no">Not shared</span></td><td><span class="no">Not shared</span></td></tr>
+              <tr><th scope="row">Watch data: heart rate, HRV, sleep from Health</th><td><span class="no">Not shared</span></td><td><span class="no">Not shared</span></td><td><span class="no">Not shared</span></td><td><span class="no">Not shared</span></td></tr>
             </tbody>
           </table>
         </div>
