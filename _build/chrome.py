@@ -1,6 +1,6 @@
 """Shared head, header and footer for every page of myrunbud.com."""
 
-V = "20261217f"
+V = "20261220a"
 APP_STORE = "https://apps.apple.com/us/app/runbudapp/id6748336230"
 
 HEAD = """<!doctype html>
@@ -104,6 +104,11 @@ FOOTER = """  <footer class="site-footer">
             <li><a href="https://www.instagram.com/myrunbud" rel="me">Instagram</a></li>
             <li><a href="https://www.tiktok.com/@myrunbud" rel="me">TikTok</a></li>
             <li><a href="https://www.youtube.com/@myrunbud" rel="me">YouTube</a></li>
+            <li><a href="https://www.threads.com/@myrunbud" rel="me">Threads</a></li>
+            <li><a href="https://x.com/myRunBud" rel="me">X</a></li>
+            <li><a href="https://www.facebook.com/profile.php?id=61597832638063" rel="me">Facebook</a></li>
+            <li><a href="https://www.linkedin.com/company/runbud" rel="me">LinkedIn</a></li>
+            <li><a href="socials.html">All our socials</a></li>
             <li><a href="links.html">Every RunBud link</a></li>
           </ul>
         </div>

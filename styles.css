@@ -920,3 +920,26 @@ details p { color: var(--ink-2); }
 @media (max-width: 900px) { .swatches { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 700px) { .logo-grid, .logo-rules, .type-row { grid-template-columns: 1fr; } .file-list { columns: 1; } }
 .brand-hero h1 { font-size: clamp(2.8rem, 6.5vw, 4.8rem); }
+
+/* ---------- Socials (home section and socials page) ---------- */
+.socials-banner { display: block; width: 100%; height: auto; border-radius: var(--r-sm); margin: 1.5rem 0; }
+.social-chips { list-style: none; padding: 0; margin: 0 0 1.25rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.social-chips a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0.55rem 1.1rem;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface);
+  color: var(--ink); font-weight: 600; text-decoration: none;
+}
+.social-chips a:hover { background: var(--paper); }
+.socials-page { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.socials-hero h1 { margin-bottom: 1rem; }
+.social-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.9rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.social-grid a {
+  display: grid; gap: 0.2rem; height: 100%; padding: 1.1rem 1.2rem; border-radius: var(--r-sm);
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.social-grid a:hover { background: var(--paper); }
+.social-grid b { font-size: 1.15rem; }
+.social-grid span { color: var(--ink-2); }
+.social-grid small { color: var(--ink-2); }
+.socials-get { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.socials-get-btns { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1rem; }

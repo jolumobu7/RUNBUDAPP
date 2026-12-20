@@ -1,0 +1,13 @@
+{
+  "name": "RunBud",
+  "short_name": "RunBud",
+  "description": "The training app for track and field.",
+  "start_url": "/app/",
+  "display": "standalone",
+  "background_color": "#0a1630",
+  "theme_color": "#0a84ff",
+  "icons": [
+    { "src": "/img/brand/app-icon.png", "sizes": "1024x1024", "type": "image/png" },
+    { "src": "/RunBudAppLogo.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

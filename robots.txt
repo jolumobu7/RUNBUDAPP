@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /account.html
+Disallow: /hub.html
+
+Sitemap: https://www.myrunbud.com/sitemap.xml

@@ -1,3 +1,4 @@
+import json
 import pathlib
 from chrome import page, APP_STORE, V
 from explorer import SCRIPT as EX_SCRIPT
@@ -30,6 +31,7 @@ pages = {
                          r('support.body.html'), 'support'),
     'pricing.html': page('Plans and pricing | RunBud', 'RunBud is free. RunBud Pro adds RunBud Coach, full race predictions, goal checks and Insights for $7.99 a month or $59.99 a year with a free week.', r('pricing.body.html'), 'pricing'),
     'about.html': policy('about', 'about'),
+    'socials.html': page('Follow RunBud | RunBud', 'RunBud on Instagram, TikTok, YouTube, Threads, X, Facebook and LinkedIn, plus RunBud banners to download.', r('socials.body.html')),
     'brand.html': page('Mission and brand | RunBud', 'RunBud\'s mission, logo, colors and type, with logo files to download.', r('brand.body.html')),
 }
 pages['404.html'] = page('Page not found | RunBud', 'This page doesn’t exist.',
@@ -48,6 +50,56 @@ pages['404.html'] = page('Page not found | RunBud', 'This page doesn’t exist.'
 for n in ['community', 'data', 'privacy', 'terms', 'child-safety']:
     pages[f'{n}.html'] = policy(n)
 
+BASE = 'https://www.myrunbud.com/'
+SOCIAL_URLS = [
+    'https://www.instagram.com/myrunbud', 'https://www.tiktok.com/@myrunbud',
+    'https://www.youtube.com/@myrunbud', 'https://www.threads.com/@myrunbud',
+    'https://x.com/myRunBud', 'https://www.facebook.com/profile.php?id=61597832638063',
+    'https://www.linkedin.com/company/runbud',
+]
+ORG_LD = json.dumps({
+    '@context': 'https://schema.org', '@type': 'Organization', 'name': 'RunBud',
+    'url': BASE, 'logo': BASE + 'img/brand/app-icon.png', 'sameAs': SOCIAL_URLS,
+})
+APP_LD = json.dumps({
+    '@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'RunBud',
+    'operatingSystem': 'iOS, web', 'applicationCategory': 'HealthApplication',
+    'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'},
+    'downloadUrl': APP_STORE, 'url': BASE,
+})
+
+
+def seo(name, html):
+    """Canonical URL, share-card tags and, on the home page, structured data."""
+    url = BASE if name == 'index.html' else BASE + name
+    tags = ['<meta property="og:type" content="website">',
+            '<meta property="og:site_name" content="RunBud">',
+            '<meta name="twitter:card" content="summary_large_image">',
+            '<meta name="twitter:site" content="@myRunBud">',
+            '<link rel="manifest" href="site.webmanifest">']
+    if name == '404.html':
+        tags.append('<meta name="robots" content="noindex">')
+    else:
+        tags += [f'<link rel="canonical" href="{url}">', f'<meta property="og:url" content="{url}">']
+    if name == 'index.html':
+        tags += [f'<script type="application/ld+json">{ORG_LD}</script>',
+                 f'<script type="application/ld+json">{APP_LD}</script>']
+    anchor = '<meta property="og:image" content="https://www.myrunbud.com/img/brand/og.png">'
+    assert anchor in html, name
+    return html.replace(anchor, anchor + ''.join('\n  ' + t for t in tags), 1)
+
+
 for name, html in pages.items():
-    (SITE / name).write_text(html)
+    (SITE / name).write_text(seo(name, html))
     print('wrote', name)
+
+# Pages that search engines should list. 404 and sign-in-only pages are left out.
+SITEMAP_SKIP = {'404.html', 'account.html', 'hub.html', 'google049a2564e109ebe8.html'}
+listed = sorted(set(pages) | {'links.html', 'coach.html'}) 
+listed = [n for n in listed if n not in SITEMAP_SKIP]
+listed.sort(key=lambda n: (n != 'index.html', n))
+(SITE / 'sitemap.xml').write_text(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f'  <url><loc>{BASE if n == "index.html" else BASE + n}</loc></url>\n' for n in listed)
+    + '  <url><loc>' + BASE + 'app/</loc></url>\n</urlset>\n')
+print('wrote sitemap.xml')
