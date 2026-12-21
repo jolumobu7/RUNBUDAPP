@@ -1,12 +1,17 @@
 import json
 import pathlib
-from chrome import page, APP_STORE, V
+from chrome import page, APP_STORE, V, CF_ANALYTICS_TOKEN, ANALYTICS
 from explorer import SCRIPT as EX_SCRIPT
 import pages_ex
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
 P = pathlib.Path(__file__).parent / 'pages'
-r = lambda n: (P / n).read_text().replace('{APP_STORE}', APP_STORE).replace('{RADAR}', (P / 'radar.svg.html').read_text()).replace('{V}', V)
+ANALYTICS_SHARE = ('<li><strong>Cloudflare Web Analytics</strong>, which counts visits to myrunbud.com: which pages were opened, '
+                   'the site that sent you, and your browser, device type and country. It uses no cookies, doesn\'t track you across '
+                   'other sites and doesn\'t build a profile of you. It never sees anything in the app or your account.</li>') if CF_ANALYTICS_TOKEN else ''
+ANALYTICS_COOKIES = ('<li>myrunbud.com counts visits with Cloudflare Web Analytics, which uses no cookies and saves nothing in your browser. '
+                     'It doesn\'t run in the app.</li>') if CF_ANALYTICS_TOKEN else ''
+r = lambda n: (P / n).read_text().replace('{ANALYTICS_SHARE}', ANALYTICS_SHARE).replace('{ANALYTICS_COOKIES}', ANALYTICS_COOKIES).replace('{APP_STORE}', APP_STORE).replace('{RADAR}', (P / 'radar.svg.html').read_text()).replace('{V}', V)
 
 
 def policy(name, current=None):
@@ -103,3 +108,12 @@ listed.sort(key=lambda n: (n != 'index.html', n))
     + ''.join(f'  <url><loc>{BASE if n == "index.html" else BASE + n}</loc></url>\n' for n in listed)
     + '  <url><loc>' + BASE + 'app/</loc></url>\n</urlset>\n')
 print('wrote sitemap.xml')
+
+# Hand-edited pages get the same analytics tag (added or removed with the token).
+import re as _re
+for hand in ['links.html', 'coach.html']:
+    f = SITE / hand
+    t = _re.sub(r'\n[ ]*<script defer src="https://static.cloudflareinsights.com/beacon.min.js"[^\n]*</script>', '', f.read_text())
+    if ANALYTICS:
+        t = t.replace('</head>', '  ' + ANALYTICS.strip() + '\n</head>', 1) if '</head>' in t else t
+    f.write_text(t)

@@ -161,3 +161,28 @@
   }, { threshold: 0.4 });
   els.forEach(function (el) { io.observe(el); });
 })();
+
+/* RunBuddies counter: the number of RunBud accounts, from a small public
+   function that returns only that number. Hidden until a number arrives, and on
+   any error. Refreshes every 2 minutes while the page is open. */
+(function () {
+  var box = document.querySelector("[data-runbuddies]");
+  if (!box || !window.fetch) return;
+  var out = box.querySelector("[data-runbuddies-count]");
+  var word = box.querySelector("[data-runbuddies-word]");
+  var URL = "https://us-central1-runbud-26fe3.cloudfunctions.net/runBuddies";
+  function load() {
+    fetch(URL, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        var n = d && Number(d.accounts);
+        if (!n || n < 1) return;
+        out.textContent = n.toLocaleString();
+        if (word) word.textContent = n === 1 ? "RunBuddy" : "RunBuddies";
+        box.hidden = false;
+      })
+      .catch(function () {});
+  }
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 120000);
+})();

@@ -1,7 +1,12 @@
 """Shared head, header and footer for every page of myrunbud.com."""
 
-V = "20261220a"
+V = "20261221a"
 APP_STORE = "https://apps.apple.com/us/app/runbudapp/id6748336230"
+# Cloudflare Web Analytics (free, no cookies). Paste the site token from
+# Cloudflare › Analytics & Logs › Web Analytics › myrunbud.com › Manage site.
+# While it is empty, no analytics script is added and the privacy page says nothing about it.
+CF_ANALYTICS_TOKEN = ""
+ANALYTICS = ("\n  <script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"%s\"}'></script>" % CF_ANALYTICS_TOKEN) if CF_ANALYTICS_TOKEN else ""
 
 HEAD = """<!doctype html>
 <html lang="en">
@@ -28,7 +33,7 @@ HEAD = """<!doctype html>
   <link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v={v}">
-  <script src="site.js?v={v}" defer></script>{extra}
+  <script src="site.js?v={v}" defer></script>{analytics}{extra}
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -142,7 +147,7 @@ def page(title, desc, body, current=None, extra_head="", scripts=""):
         for href, label, key in NAV
     )
     return (
-        HEAD.format(title=title, desc=desc, v=V, extra=extra_head)
+        HEAD.format(title=title, desc=desc, v=V, extra=extra_head, analytics=ANALYTICS)
         + HEADER.format(links=links)
         + body
         + FOOTER.format(app_store=APP_STORE, scripts=scripts)
