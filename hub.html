@@ -88,6 +88,7 @@
       <button data-tab="roster" class="on">Athletes</button>
       <button data-tab="workouts">Workouts</button>
       <button data-tab="messages">Messages</button>
+      <button data-tab="schedule">Schedule</button>
       <button data-tab="invite">Invite</button>
     </div>
 
@@ -124,6 +125,15 @@
         </div>
         <h3>Training (last 60 days)</h3><table><tbody id="dSessions"></tbody></table>
       </div>
+    </div>
+
+    <div id="tab-schedule" class="hidden">
+      <div class="grid2">
+        <div class="card"><h3>Calendar, next two weeks</h3><table><tbody id="schEvents"></tbody></table></div>
+        <div class="card"><h3>Your meetings</h3><table><tbody id="schMeetings"></tbody></table></div>
+      </div>
+      <div class="card"><h3>To-dos you gave</h3><table><tbody id="schTasks"></tbody></table></div>
+      <p class="small muted">To call a meeting, give a to-do or open office hours, use <a href="/app/">RunBud on the web</a> or the app. Only meetings you're invited to show here.</p>
     </div>
 
     <div id="tab-workouts" class="hidden">
@@ -277,7 +287,7 @@ async function openTeam(id) {
   state.team = t; state.role = t.role; state.group = 'All';
   $('hub').classList.remove('hidden');
   document.querySelectorAll('.tabs button[data-tab]').forEach((x) => x.classList.toggle('on', x.dataset.tab === 'roster'));
-  ['roster', 'workouts', 'messages', 'invite'].forEach((x) => $('tab-' + x).classList.toggle('hidden', x !== 'roster'));
+  ['roster', 'workouts', 'messages', 'schedule', 'invite'].forEach((x) => $('tab-' + x).classList.toggle('hidden', x !== 'roster'));
   document.title = `${t.name} · RunBud Coach Hub`;
   const codes = await getDoc(doc(db, 'teams', id, 'private', 'codes')).catch(() => null);
   $('aCode').textContent = codes?.data()?.athleteCode ?? '';
@@ -369,10 +379,26 @@ async function openAthlete(uid) {
 }
 $('dClose').onclick = () => $('detail').classList.add('hidden');
 
+// Schedule (2.2): the team calendar, my meetings and the to-dos I gave, read-only.
+async function loadSchedule() {
+  const id = state.team.id, me = auth.currentUser.uid, now = Date.now(), until = now + 14 * 864e5;
+  const when = (ms) => new Date(ms).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+  const ev = await getDocs(query(collection(db, 'teams', id, 'events'), where('end', '>=', now))).catch(() => null);
+  const events = (ev?.docs ?? []).map((d) => d.data()).filter((e) => e.start < until).sort((a, b) => a.start - b.start);
+  $('schEvents').innerHTML = events.map((e) => `<tr><td class="small">${esc(when(e.start))}</td><td><b>${esc(e.title)}</b><div class="small muted">${esc(e.place || '')}</div></td></tr>`).join('') || '<tr><td class="muted">Nothing on the calendar</td></tr>';
+  const mt = await getDocs(query(collection(db, 'teams', id, 'meetings'), where('invitees', 'array-contains', me))).catch(() => null);
+  const meetings = (mt?.docs ?? []).map((d) => d.data()).filter((m) => m.end >= now).sort((a, b) => a.start - b.start);
+  $('schMeetings').innerHTML = meetings.map((m) => `<tr><td class="small">${esc(when(m.start))}</td><td><b>${esc(m.title)}</b><div class="small muted">${esc(m.place || '')} · ${m.invitees.length} invited</div>${/^https:\/\//.test(m.link || '') ? `<a class="small" href="${esc(m.link)}" target="_blank" rel="noopener">Join call</a>` : ''}</td></tr>`).join('') || '<tr><td class="muted">No meetings coming up</td></tr>';
+  const tk = await getDocs(query(collection(db, 'teams', id, 'tasks'), where('createdByUid', '==', me))).catch(() => null);
+  const tasks = (tk?.docs ?? []).map((d) => d.data());
+  $('schTasks').innerHTML = tasks.map((x) => `<tr><td><b>${esc(x.text)}</b>${x.due ? `<div class="small muted">Due ${esc(x.due)}</div>` : ''}</td><td class="small">${(x.doneBy || []).filter((u) => x.assignees.includes(u)).length} of ${x.assignees.length} done</td></tr>`).join('') || '<tr><td class="muted">No to-dos given</td></tr>';
+}
+
 document.querySelectorAll('.tabs button[data-tab]').forEach((b) => (b.onclick = () => {
   document.querySelectorAll('.tabs button[data-tab]').forEach((x) => x.classList.toggle('on', x === b));
-  ['roster', 'workouts', 'messages', 'invite'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab));
+  ['roster', 'workouts', 'messages', 'schedule', 'invite'].forEach((t) => $('tab-' + t).classList.toggle('hidden', t !== b.dataset.tab));
   if (b.dataset.tab === 'messages') loadChats(state.team.id, 'staff', $('chatList'), $('chatView'));
+  if (b.dataset.tab === 'schedule') loadSchedule();
 }));
 
 // Posting workouts
