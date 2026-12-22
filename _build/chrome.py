@@ -5,7 +5,7 @@ APP_STORE = "https://apps.apple.com/us/app/runbudapp/id6748336230"
 # Cloudflare Web Analytics (free, no cookies). Paste the site token from
 # Cloudflare › Analytics & Logs › Web Analytics › myrunbud.com › Manage site.
 # While it is empty, no analytics script is added and the privacy page says nothing about it.
-CF_ANALYTICS_TOKEN = ""
+CF_ANALYTICS_TOKEN = "22840dc8ac9743a88f283e2435dbbda0"
 ANALYTICS = ("\n  <script defer src=\"https://static.cloudflareinsights.com/beacon.min.js\" data-cf-beacon='{\"token\": \"%s\"}'></script>" % CF_ANALYTICS_TOKEN) if CF_ANALYTICS_TOKEN else ""
 
 HEAD = """<!doctype html>
