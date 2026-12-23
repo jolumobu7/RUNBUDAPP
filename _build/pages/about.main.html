@@ -29,50 +29,50 @@
 
     <section class="section resume" id="resume" aria-labelledby="resume-h">
       <style>
-        .resume .lanes { list-style: none; margin: 1.2rem 0 0; padding: 0; border-top: 2px solid var(--line); }
-        .resume .lane { position: relative; display: grid; grid-template-columns: 3.2rem minmax(0, 9.5rem) minmax(0, 1fr); gap: 0 1.2rem; align-items: start; padding: 1.1rem 0; border-bottom: 2px solid var(--line); }
-        .resume .lane[hidden] { display: none; }
-        .resume .lane-no { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; font: 800 1.35rem/1 var(--font-display); background: var(--track); color: #fff; }
-        .resume .split { font: 800 clamp(1.4rem, 3vw, 1.9rem)/1.05 var(--font-display); }
-        .resume .split small { display: block; font: 600 .78rem/1.3 var(--font-body); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; margin-top: .25rem; }
+        .resume .rz-lanes { list-style: none; margin: 1.2rem 0 0; padding: 0; border-top: 2px solid var(--line); }
+        .resume .rz-lane { position: relative; display: grid; grid-template-columns: 3.2rem minmax(0, 9.5rem) minmax(0, 1fr); gap: 0 1.2rem; align-items: start; padding: 1.1rem 0; border-bottom: 2px solid var(--line); }
+        .resume .rz-lane[hidden] { display: none; }
+        .resume .rz-lane-no { width: 2.6rem; height: 2.6rem; border-radius: 50%; display: grid; place-items: center; font: 800 1.35rem/1 var(--font-display); background: var(--track); color: #fff; }
+        .resume .rz-split { font: 800 clamp(1.4rem, 3vw, 1.9rem)/1.05 var(--font-display); }
+        .resume .rz-split small { display: block; font: 600 .78rem/1.3 var(--font-body); color: var(--ink-2); text-transform: uppercase; letter-spacing: .06em; margin-top: .25rem; }
         .resume details summary { list-style: none; cursor: pointer; }
         .resume details summary::-webkit-details-marker { display: none; }
-        .resume .role { display: block; font: 700 1.12rem/1.3 var(--font-body); margin: 0; }
-        .resume .org { display: block; color: var(--ink-2); margin: .15rem 0 0; }
-        .resume .more { display: inline-block; margin-top: .45rem; font-weight: 600; color: var(--track); font-size: .92rem; }
-        .resume details[open] .more::after { content: " (less)"; }
+        .resume .rz-role { display: block; font: 700 1.12rem/1.3 var(--font-body); margin: 0; }
+        .resume .rz-org { display: block; color: var(--ink-2); margin: .15rem 0 0; }
+        .resume .rz-more { display: inline-block; margin-top: .45rem; font-weight: 600; color: var(--track); font-size: .92rem; }
+        .resume details[open] .rz-more::after { content: " (less)"; }
         .resume details ul { margin: .7rem 0 0; }
-        .resume .bar { position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: var(--track); transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
-        .resume .lane.seen .bar { width: 100%; }
-        .resume .lane .runner { position: absolute; bottom: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); opacity: 0; transition: left 1.1s cubic-bezier(.2,.7,.2,1), opacity .2s; }
-        .resume .lane.seen .runner { left: calc(100% - 10px); opacity: 1; }
-        .resume .filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
-        .resume .filters button { font: 600 .95rem var(--font-body); padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
-        .resume .filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
-        .resume .filters button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
-        .resume .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 0; padding: 0; list-style: none; }
-        .resume .chips li { padding: .25rem .7rem; border-radius: 999px; background: color-mix(in srgb, var(--track) 12%, transparent); font-size: .9rem; }
-        @media (max-width: 640px) { .resume .lane { grid-template-columns: 2.8rem minmax(0, 1fr); } .resume .split { grid-column: 2; } .resume .lane > details { grid-column: 2; margin-top: .4rem; } }
-        @media (prefers-reduced-motion: reduce) { .resume .bar, .resume .lane .runner { transition: none; } }
+        .resume .rz-bar { position: absolute; left: 0; bottom: -2px; height: 2px; width: 0; background: var(--track); transition: width 1.1s cubic-bezier(.2,.7,.2,1); }
+        .resume .rz-lane.seen .rz-bar { width: 100%; }
+        .resume .rz-lane .rz-runner { position: absolute; bottom: -6px; left: 0; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); opacity: 0; transition: left 1.1s cubic-bezier(.2,.7,.2,1), opacity .2s; }
+        .resume .rz-lane.seen .rz-runner { left: calc(100% - 10px); opacity: 1; }
+        .resume .rz-filters { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+        .resume .rz-filters button { font: 600 .95rem var(--font-body); padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+        .resume .rz-filters button[aria-pressed="true"] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+        .resume .rz-filters button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+        .resume .rz-chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .7rem 0 0; padding: 0; list-style: none; }
+        .resume .rz-chips li { padding: .25rem .7rem; border-radius: 999px; background: color-mix(in srgb, var(--track) 12%, transparent); font-size: .9rem; }
+        @media (max-width: 640px) { .resume .rz-lane { grid-template-columns: 2.8rem minmax(0, 1fr); } .resume .rz-split { grid-column: 2; } .resume .rz-lane > details { grid-column: 2; margin-top: .4rem; } }
+        @media (prefers-reduced-motion: reduce) { .resume .rz-bar, .resume .rz-lane .rz-runner { transition: none; } }
       </style>
       <div class="wrap">
         <div class="section-head">
           <h2 id="resume-h">Resume</h2>
           <p class="small">Every lane is a stop on the way here. Tap one to see the details.</p>
         </div>
-        <div class="filters" role="group" aria-label="Show">
+        <div class="rz-filters" role="group" aria-label="Show">
           <button type="button" data-f="all" aria-pressed="true">Everything</button>
           <button type="button" data-f="work" aria-pressed="false">Experience</button>
           <button type="button" data-f="school" aria-pressed="false">Education</button>
           <button type="button" data-f="lead" aria-pressed="false">Leadership</button>
           <button type="button" data-f="skills" aria-pressed="false">Skills and certifications</button>
         </div>
-        <ol class="lanes">
-          <li class="lane" data-k="work">
-            <span class="lane-no" aria-hidden="true">1</span>
-            <p class="split">2023 – now<small>Founder</small></p>
+        <ol class="rz-lanes">
+          <li class="rz-lane" data-k="work">
+            <span class="rz-lane-no" aria-hidden="true">1</span>
+            <p class="rz-split">2023 – now<small>Founder</small></p>
             <details>
-              <summary><span class="role">Founder, RunBud</span><span class="org">Training app for track and field athletes, coaches and schools</span><span class="more">Details</span></summary>
+              <summary><span class="rz-role">Founder, RunBud</span><span class="rz-org">Training app for track and field athletes, coaches and schools</span><span class="rz-more">Details</span></summary>
               <ul class="ticks">
                 <li>Took RunBud from a first version to a live App Store app, through Apple's review, rejections and resubmissions</li>
                 <li>Rebuilt it for iPhone, iPad and the web, with RunBud Coach, teams, school tools and RunBud Pro subscriptions in version 2.1</li>
@@ -80,77 +80,77 @@
                 <li>Built with AI coding tools, reviewing and testing every change</li>
               </ul>
             </details>
-            <span class="bar" aria-hidden="true"></span><span class="runner" aria-hidden="true"></span>
+            <span class="rz-bar" aria-hidden="true"></span><span class="rz-runner" aria-hidden="true"></span>
           </li>
-          <li class="lane" data-k="work lead">
-            <span class="lane-no" aria-hidden="true">2</span>
-            <p class="split">Feb – May 2026<small>Team leader</small></p>
+          <li class="rz-lane" data-k="work lead">
+            <span class="rz-lane-no" aria-hidden="true">2</span>
+            <p class="rz-split">Feb – May 2026<small>Team leader</small></p>
             <details>
-              <summary><span class="role">Team leader, IBM SkillsBuild AI Experiential Learning Lab</span><span class="org">Penn State</span><span class="more">Details</span></summary>
+              <summary><span class="rz-role">Team leader, IBM SkillsBuild AI Experiential Learning Lab</span><span class="rz-org">Penn State</span><span class="rz-more">Details</span></summary>
               <ul class="ticks">
                 <li>Led a five-person team through weekly sprints on an AI prototype for a supply chain problem, using IBM watsonx</li>
                 <li>Presented the work from concept to prototype</li>
                 <li>Earned IBM digital credentials</li>
               </ul>
             </details>
-            <span class="bar" aria-hidden="true"></span><span class="runner" aria-hidden="true"></span>
+            <span class="rz-bar" aria-hidden="true"></span><span class="rz-runner" aria-hidden="true"></span>
           </li>
-          <li class="lane" data-k="work">
-            <span class="lane-no" aria-hidden="true">3</span>
-            <p class="split">Jun – Aug 2024<small>Technology intern</small></p>
+          <li class="rz-lane" data-k="work">
+            <span class="rz-lane-no" aria-hidden="true">3</span>
+            <p class="rz-split">Jun – Aug 2024<small>Technology intern</small></p>
             <details>
-              <summary><span class="role">Technology intern, Wallingford-Swarthmore School District</span><span class="org">Swarthmore, PA</span><span class="more">Details</span></summary>
+              <summary><span class="rz-role">Technology intern, Wallingford-Swarthmore School District</span><span class="rz-org">Swarthmore, PA</span><span class="rz-more">Details</span></summary>
               <ul class="ticks">
                 <li>Imaged, deployed and connected 1,000+ devices across 5 schools, with district-wide patches</li>
                 <li>Set up computer science labs on Windows 11 and rewired classrooms for Microsoft Intune enrollment</li>
                 <li>Audited and logged 10,000+ assets for a district-wide inventory</li>
               </ul>
             </details>
-            <span class="bar" aria-hidden="true"></span><span class="runner" aria-hidden="true"></span>
+            <span class="rz-bar" aria-hidden="true"></span><span class="rz-runner" aria-hidden="true"></span>
           </li>
-          <li class="lane" data-k="school">
-            <span class="lane-no" aria-hidden="true">4</span>
-            <p class="split">May 2028<small>Graduating</small></p>
+          <li class="rz-lane" data-k="school">
+            <span class="rz-lane-no" aria-hidden="true">4</span>
+            <p class="rz-split">May 2028<small>Graduating</small></p>
             <details>
-              <summary><span class="role">B.S. Cybersecurity Analytics and Operations, minor in Computer Science</span><span class="org">The Pennsylvania State University</span><span class="more">Coursework</span></summary>
-              <ul class="chips">
+              <summary><span class="rz-role">B.S. Cybersecurity Analytics and Operations, minor in Computer Science</span><span class="rz-org">The Pennsylvania State University</span><span class="rz-more">Coursework</span></summary>
+              <ul class="rz-chips">
                 <li>Security risk analysis</li><li>Network design</li><li>Database management and statistics</li><li>Programming and computing I and II</li><li>Logic and discrete math</li><li>Cyrin security labs</li>
               </ul>
             </details>
-            <span class="bar" aria-hidden="true"></span><span class="runner" aria-hidden="true"></span>
+            <span class="rz-bar" aria-hidden="true"></span><span class="rz-runner" aria-hidden="true"></span>
           </li>
-          <li class="lane" data-k="lead">
-            <span class="lane-no" aria-hidden="true">5</span>
-            <p class="split">2024 – 2025<small>Athlete</small></p>
+          <li class="rz-lane" data-k="lead">
+            <span class="rz-lane-no" aria-hidden="true">5</span>
+            <p class="rz-split">2024 – 2025<small>Athlete</small></p>
             <details>
-              <summary><span class="role">Division I track and field, Penn State</span><span class="org">200 m and 400 m</span><span class="more">Details</span></summary>
+              <summary><span class="rz-role">Division I track and field, Penn State</span><span class="rz-org">200 m and 400 m</span><span class="rz-more">Details</span></summary>
               <ul class="ticks">
                 <li>400 m 47.92, 1st at the Widener Final Qualifier (2025)</li>
                 <li>4&times;400 anchor split 46.7</li>
                 <li>The training I wanted as an athlete became RunBud</li>
               </ul>
             </details>
-            <span class="bar" aria-hidden="true"></span><span class="runner" aria-hidden="true"></span>
+            <span class="rz-bar" aria-hidden="true"></span><span class="rz-runner" aria-hidden="true"></span>
           </li>
-          <li class="lane" data-k="lead">
-            <span class="lane-no" aria-hidden="true">6</span>
-            <p class="split">2016 – now<small>Music</small></p>
+          <li class="rz-lane" data-k="lead">
+            <span class="rz-lane-no" aria-hidden="true">6</span>
+            <p class="rz-split">2016 – now<small>Music</small></p>
             <details>
-              <summary><span class="role">Instrumental choir leader</span><span class="org">Church music ministry</span><span class="more">Details</span></summary>
+              <summary><span class="rz-role">Instrumental choir leader</span><span class="rz-org">Church music ministry</span><span class="rz-more">Details</span></summary>
               <ul class="ticks"><li>Leading the instrumental side of a church choir for ten years</li></ul>
             </details>
-            <span class="bar" aria-hidden="true"></span><span class="runner" aria-hidden="true"></span>
+            <span class="rz-bar" aria-hidden="true"></span><span class="rz-runner" aria-hidden="true"></span>
           </li>
-          <li class="lane" data-k="skills">
-            <span class="lane-no" aria-hidden="true">7</span>
-            <p class="split">Toolkit<small>Skills and certifications</small></p>
+          <li class="rz-lane" data-k="skills">
+            <span class="rz-lane-no" aria-hidden="true">7</span>
+            <p class="rz-split">Toolkit<small>Skills and certifications</small></p>
             <details>
-              <summary><span class="role">Skills and certifications</span><span class="org">Security, IT and software</span><span class="more">See all</span></summary>
-              <ul class="chips">
+              <summary><span class="rz-role">Skills and certifications</span><span class="rz-org">Security, IT and software</span><span class="rz-more">See all</span></summary>
+              <ul class="rz-chips">
                 <li>Firebase Authentication and Firestore</li><li>Security rules and least-privilege access</li><li>HTML, CSS and JavaScript</li><li>GitHub and GitHub Pages</li><li>DNS, custom domains and HTTPS</li><li>Windows 11 imaging</li><li>Microsoft Intune</li><li>Microsoft 365</li><li>Studying for CompTIA Network+ and Security+</li><li>Responsive Web Design, freeCodeCamp</li><li>English (native), Yoruba (intermediate)</li>
               </ul>
             </details>
-            <span class="bar" aria-hidden="true"></span><span class="runner" aria-hidden="true"></span>
+            <span class="rz-bar" aria-hidden="true"></span><span class="rz-runner" aria-hidden="true"></span>
           </li>
         </ol>
       </div>
@@ -158,8 +158,8 @@
         (function () {
           var root = document.getElementById('resume');
           if (!root) return;
-          var lanes = root.querySelectorAll('.lane');
-          var btns = root.querySelectorAll('.filters button');
+          var lanes = root.querySelectorAll('.rz-lane');
+          var btns = root.querySelectorAll('.rz-filters button');
           btns.forEach(function (b) {
             b.addEventListener('click', function () {
               var f = b.getAttribute('data-f');
@@ -167,9 +167,9 @@
               lanes.forEach(function (l) { l.hidden = f !== 'all' && (' ' + l.getAttribute('data-k') + ' ').indexOf(' ' + f + ' ') < 0; });
             });
           });
-          if (!('IntersectionObserver' in window)) { lanes.forEach(function (l) { l.classList.add('seen'); }); return; }
+          if (!('IntersectionObserver' in window)) { lanes.forEach(function (l) { l.classList.add('rz-seen'); }); return; }
           var io = new IntersectionObserver(function (es) {
-            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rz-seen'); io.unobserve(e.target); } });
           }, { rootMargin: '0px 0px -10% 0px' });
           lanes.forEach(function (l) { io.observe(l); });
         })();
