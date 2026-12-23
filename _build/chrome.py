@@ -81,6 +81,9 @@ FOOTER = """  <footer class="site-footer">
             <li><a href="athletes.html">For athletes</a></li>
             <li><a href="coaches.html">For coaches and schools</a></li>
             <li><a href="features.html">Every feature</a></li>
+            <li><a href="400-runner-quiz.html">400m runner quiz</a></li>
+            <li><a href="pace-calculator.html">Sprint pace calculator</a></li>
+            <li><a href="winter-sprint-week.html">Winter sprint week</a></li>
             <li><a href="account.html?new=1">Create an account</a></li>
             <li><a href="app/">RunBud in your browser</a></li>
             <li><a href="hub.html">My progress and coach hub</a></li>

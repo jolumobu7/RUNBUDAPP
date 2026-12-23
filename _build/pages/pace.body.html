@@ -1,0 +1,38 @@
+{TOOL_CSS}
+    <style>
+      .pace-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.2rem; margin: 1.6rem 0; }
+      .pace-form label { display: block; font-weight: 600; margin-bottom: .4rem; }
+      .pace-form select, .pace-form input { width: 100%; min-height: 52px; padding: .6rem .8rem; font: 600 1.25rem/1.2 var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-sm); }
+      .pace-err { color: var(--danger); font-weight: 600; margin: 0; grid-column: 1 / -1; }
+      .eq { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 0; }
+      .eq div { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: .9rem; }
+      .eq dt { color: var(--ink-2); font-weight: 600; }
+      .eq dd { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 5vw, 2.4rem); line-height: 1; font-variant-numeric: tabular-nums; }
+      .pace-scroll { overflow-x: auto; }
+      @media (max-width: 560px) { .eq { grid-template-columns: 1fr 1fr; } }
+    </style>
+  <main id="main" class="tool">
+    <div class="wrap">
+      <h1>Sprint pace calculator</h1>
+      <p class="lede">Enter one recent time. Get what it's worth at other distances, and the times to run in practice.</p>
+      <form class="pace-form" id="pace" novalidate>
+        <div><label for="ev">Event</label>
+          <select id="ev"><option value="100">100 m</option><option value="200">200 m</option><option value="400" selected>400 m</option><option value="800">800 m</option></select></div>
+        <div><label for="tm">Your time</label>
+          <input id="tm" type="text" inputmode="text" autocomplete="off" value="52.0" aria-describedby="tm-err"></div>
+        <p class="pace-err" id="tm-err" role="alert" hidden></p>
+      </form>
+      <div id="out">
+        <h2>What that's worth</h2>
+        <dl class="eq" id="eq"></dl>
+        <h2>Your practice times</h2>
+        <div class="pace-scroll"><table>
+          <thead><tr><th scope="col">Workout</th><th scope="col" class="num">Rep</th><th scope="col" class="num">Time</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+      </div>
+      <p class="small" style="margin-top:1rem">These are estimates from typical sprinters, using the same math as RunBud. A 100 can't fully predict a 400, so trust a time from the event you run. If you have a coach, their times come first.</p>
+{CTA}
+      <p style="margin-top:1.6rem">Next: <a href="400-runner-quiz.html">find out which 400m runner you are</a> or <a href="winter-sprint-week.html">save a winter training week</a>.</p>
+    </div>
+  </main>

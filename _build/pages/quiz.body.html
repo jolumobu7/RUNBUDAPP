@@ -1,0 +1,52 @@
+{TOOL_CSS}
+    <style>
+      .q { border: 0; margin: 1.8rem 0 0; padding: 0; min-width: 0; }
+      .q legend { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.05; padding: 0; margin-bottom: 1rem; }
+      .q-count { color: var(--ink-2); font-weight: 600; margin: 1.8rem 0 0; }
+      .q-count + .q { margin-top: .3rem; }
+      .opt { display: block; width: 100%; text-align: left; font: 500 1.08rem/1.4 var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem 1.1rem; margin-bottom: .6rem; min-height: 56px; cursor: pointer; }
+      .opt:hover { border-color: var(--track); }
+      .res { border-radius: var(--r-lg); padding: clamp(1.4rem, 4vw, 2.4rem); background: var(--c); color: #111; margin-top: 1.6rem; }
+      .res h2 { font-size: clamp(2.8rem, 10vw, 5rem); line-height: .92; margin: 0 0 .7rem; }
+      .res p { font-size: 1.15rem; margin: 0; }
+      .res .was { font-weight: 600; margin-bottom: .5rem; font-size: 1rem; }
+      .res :focus-visible, .res:focus-visible { outline-color: #111; }
+      .types { display: grid; gap: .2rem; margin: 0; padding: 0; list-style: none; }
+      .types li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
+      .types b { font-family: var(--font-display); font-size: 1.35rem; display: block; }
+    </style>
+  <main id="main" class="tool">
+    <div class="wrap">
+      <h1>Which 400m runner are you?</h1>
+      <p class="lede">Five questions about how you race. You get your type, a race plan and one workout that fixes your weak spot.</p>
+
+      <div id="quiz" hidden></div>
+      <div id="result" hidden>
+        <div class="res" id="res" tabindex="-1">
+          <p class="was">You're</p>
+          <h2 id="r-name"></h2>
+          <p id="r-line"></p>
+        </div>
+        <h2>Your race plan</h2>
+        <p id="r-plan"></p>
+        <h2>The workout to add</h2>
+        <p id="r-work"></p>
+        <p class="small">Warm up fully first. Skip it if something hurts, and if you have a coach, run it by them.</p>
+        <div class="btn-row">
+          <button class="btn" type="button" id="share">Send this to a teammate</button>
+          <button class="btn btn-quiet" type="button" id="again">Take it again</button>
+        </div>
+        <p id="share-note" role="status" class="small"></p>
+      </div>
+{CTA}
+      <h2>The five types</h2>
+      <ul class="types">
+        <li><b>The Rabbit</b>Goes out way too fast and meets the bear at 300.</li>
+        <li><b>The Closer</b>Sits in sixth, then passes everyone on the home straight.</li>
+        <li><b>The Metronome</b>Even splits, every single time.</li>
+        <li><b>The Converted Sprinter</b>Got moved up from the 200 and hates every second.</li>
+        <li><b>The Grinder</b>Not the fastest, but never slows down.</li>
+      </ul>
+      <p style="margin-top:1.4rem">Next: <a href="pace-calculator.html">work out your training paces</a> or <a href="winter-sprint-week.html">save a winter training week</a>.</p>
+    </div>
+  </main>
