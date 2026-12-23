@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /_build/
+
+Sitemap: https://www.myrunbud.com/sitemap.xml

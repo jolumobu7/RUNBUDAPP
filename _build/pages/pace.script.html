@@ -1,0 +1,37 @@
+<script>
+(function () {
+  // Same curve as the app (src/lib/coach.ts: convertTime and paces).
+  var BR = [50, 100, 200, 400, 800, 1500];
+  function slope(d, k) { return d < 100 ? 0.9 : d < 200 ? 1.02 : d < 400 ? k : 1.2; }
+  function curve(d, k) { var s = 0; k = k || 1.13; for (var i = 0; i < BR.length - 1; i++) { var b = Math.min(d, BR[i + 1]); if (b <= BR[i]) break; s += slope(BR[i], k) * Math.log(b / BR[i]); } return s; }
+  function longK(l) { return Math.min(1.25, Math.max(1.11, 1.143 + (0.066 / 11.75) * (l - 48.25))); }
+  function conv(s, a, b) {
+    if (!(Math.min(a, b) < 400 && Math.max(a, b) > 200)) return s * Math.exp(curve(b) - curve(a));
+    var k = longK(s * Math.exp(curve(400) - curve(a)));
+    for (var i = 0; i < 6; i++) k = longK(s * Math.exp(curve(400, k) - curve(a, k)));
+    return s * Math.exp(curve(b, k) - curve(a, k));
+  }
+  function parse(v) { var m = String(v).trim().match(/^(?:(\d+):)?(\d{1,3}(?:\.\d+)?)$/); return m ? (Number(m[1] || 0) * 60 + Number(m[2])) : NaN; }
+  function fmt(s, dp) { var f = Math.pow(10, dp), r = Math.round(s * f) / f; if (r < 60) return r.toFixed(dp); var m = Math.floor(r / 60), x = (r - m * 60).toFixed(dp); return m + ":" + (Number(x) < 10 ? "0" : "") + x; }
+  var LIM = { 100: [9.5, 25], 200: [19, 55], 400: [43, 130], 800: [100, 330] };
+  var DEF = { 100: "11.80", 200: "23.8", 400: "52.0", 800: "2:05" };
+  var ev = document.getElementById("ev"), tm = document.getElementById("tm"), err = document.getElementById("tm-err"), out = document.getElementById("out");
+  function run() {
+    var d = Number(ev.value), s = parse(tm.value), L = LIM[d], bad = !(s >= L[0] && s <= L[1]);
+    err.hidden = !bad; out.hidden = bad; tm.setAttribute("aria-invalid", bad ? "true" : "false");
+    if (bad) { err.textContent = "Enter a " + d + " m time like " + DEF[d] + "."; return; }
+    document.getElementById("eq").innerHTML = [100, 200, 400, 800].map(function (x) { return "<div><dt>" + x + " m</dt><dd>" + (x === d ? fmt(s, 2) : fmt(conv(s, d, x), 1)) + "</dd></div>"; }).join("");
+    var t4 = conv(s, d, 400), at = function (m, p) { return (m / 400) * t4 / p; }, near = function (m) { return conv(s, d, m) / 0.96; };
+    var R = [["Easy tempo", "Relaxed. 80% of your 400 speed", [100, 200, 300], function (m) { return at(m, 0.8); }],
+      ["Hard tempo", "Working, never straining", [200, 300], function (m) { return at(m, 0.855); }],
+      ["Speed endurance", "96% of your best, 5 minutes or more of rest", [120, 150], near],
+      ["Long speed endurance", "96% of your best, 10 minutes or more of rest", [250, 300], near],
+      ["400 race pace", "Even pace. Most people run the first 200 faster", [100, 200, 300], function (m) { return at(m, 1); }]];
+    document.getElementById("rows").innerHTML = R.map(function (r) { return r[2].map(function (m, i) { return "<tr>" + (i ? "" : '<th scope="rowgroup" rowspan="' + r[2].length + '">' + r[0] + '<br><span class="small" style="font-weight:400">' + r[1] + "</span></th>") + '<td class="num">' + m + ' m</td><td class="num"><b>' + fmt(r[3](m), 1) + "</b></td></tr>"; }).join(""); }).join("");
+  }
+  ev.addEventListener("change", function () { tm.value = DEF[ev.value]; run(); });
+  tm.addEventListener("input", run);
+  document.getElementById("pace").addEventListener("submit", function (e) { e.preventDefault(); run(); });
+  run();
+})();
+</script>

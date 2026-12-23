@@ -1,0 +1,60 @@
+<script>
+(function () {
+  var T = {
+    rabbit: ["The Rabbit", "#f2a3b0", "You go out way too fast and meet the bear at 300.", "Run the first 200 about 1 to 1.5 seconds slower than your best 200, and feel relaxed there. The race starts at 200, not at the gun.", "3 × 300 m with 8 to 10 minutes of rest. Hit the first 200 at your goal 400 pace, within half a second, every rep."],
+    closer: ["The Closer", "#8fbcff", "You sit in sixth, then pass everyone on the home straight.", "You're leaving time in the first 150. Push hard for the first 50, then float the back straight. You still get to pass people.", "4 × 150 m from blocks or a three-point start with 6 to 8 minutes of rest. Get up to race speed by 50 and hold it."],
+    metronome: ["The Metronome", "#93d6a6", "Even splits, every single time.", "Most fast 400s are run with a quicker first half. Let the first 200 be a second faster than the second and trust your strength.", "4 to 6 × 30 m flying sprints, full rest. A higher top speed makes your steady pace faster."],
+    converted: ["The Converted Sprinter", "#ffbe6b", "You got moved up from the 200 and hate every second.", "Your speed is the gift. Relax through the back straight, stay tall at 250 and count your arms home.", "2 × 250 m, fast, with 12 to 15 minutes of rest. It teaches you to hold speed when it starts to burn."],
+    grinder: ["The Grinder", "#b9a9f5", "You're not the fastest, but you never slow down.", "Get out quicker than feels right. You have the strength to hold on, so use it.", "6 × 30 m all-out sprints with 3 minutes of rest. Short, fast and fresh, so you raise your top gear."]
+  };
+  var Q = [
+    ["At 200 meters, you're usually...", [["Winning. I'll worry about it later", "rabbit"], ["Near the back, right where I want to be", "closer"], ["Exactly on my split", "metronome"], ["Wishing the race was over", "converted"], ["In the pack and settling in", "grinder"]]],
+    ["What happens in the last 100?", [["The bear jumps on my back", "rabbit"], ["I start passing people", "closer"], ["Same as every other 100", "metronome"], ["I question who signed me up", "converted"], ["Everyone else slows down. I don't", "grinder"]]],
+    ["Pick your favorite workout", [["Anything where I can win the first rep", "rabbit"], ["Broken 400s with a hard finish", "closer"], ["200s at the exact same time", "metronome"], ["Block starts, then going home", "converted"], ["Long reps, short rest", "grinder"]]],
+    ["What does your coach yell most?", [["Relax! Slow down!", "rabbit"], ["Go now! Go NOW!", "closer"], ["Nothing. They trust me", "metronome"], ["It's only one lap!", "converted"], ["Get out harder!", "grinder"]]],
+    ["On the 4×400, which leg do you want?", [["Leadoff, so I can blow it open", "rabbit"], ["Anchor, from behind", "closer"], ["Second or third. I'll hold the spot", "metronome"], ["Can I run the 4×100?", "converted"], ["Wherever it's hardest", "grinder"]]]
+  ];
+  var quiz = document.getElementById("quiz"), result = document.getElementById("result"), picks = [], now = null;
+  function ask(i, focus) {
+    quiz.hidden = false; result.hidden = true; quiz.innerHTML = "";
+    var c = document.createElement("p"); c.className = "q-count"; c.textContent = "Question " + (i + 1) + " of " + Q.length;
+    var f = document.createElement("fieldset"); f.className = "q";
+    var l = document.createElement("legend"); l.textContent = Q[i][0]; l.tabIndex = -1; f.appendChild(l);
+    // Start each question at a different answer, so the same type is never always first.
+    var A = Q[i][1], n = (i * 2) % A.length;
+    A.slice(n).concat(A.slice(0, n)).forEach(function (o) {
+      var b = document.createElement("button"); b.type = "button"; b.className = "opt"; b.textContent = o[0];
+      b.addEventListener("click", function () { picks[i] = o[1]; if (i + 1 < Q.length) ask(i + 1, true); else show(score(), true); });
+      f.appendChild(b);
+    });
+    quiz.appendChild(c); quiz.appendChild(f);
+    if (focus) l.focus({ preventScroll: false });
+  }
+  // Most picks wins. A tie goes to how they race (the first two questions).
+  function score() {
+    var n = {}, best = picks[0];
+    picks.forEach(function (p) { n[p] = (n[p] || 0) + 1; });
+    picks.forEach(function (p) { if (n[p] > n[best]) best = p; });
+    return best;
+  }
+  function show(k, focus) {
+    now = k; var t = T[k];
+    quiz.hidden = true; result.hidden = false;
+    document.getElementById("res").style.setProperty("--c", t[1]);
+    document.getElementById("r-name").textContent = t[0];
+    document.getElementById("r-line").textContent = t[2];
+    document.getElementById("r-plan").textContent = t[3];
+    document.getElementById("r-work").textContent = t[4];
+    document.getElementById("share-note").textContent = "";
+    if (focus) { document.getElementById("res").focus({ preventScroll: true }); document.getElementById("result").scrollIntoView({ block: "start" }); }
+  }
+  document.getElementById("again").addEventListener("click", function () { picks = []; ask(0, true); });
+  document.getElementById("share").addEventListener("click", function () {
+    var url = "https://www.myrunbud.com/400-runner-quiz.html", text = "I'm " + T[now][0] + ". Which 400m runner are you?", note = document.getElementById("share-note");
+    if (navigator.share) { navigator.share({ title: "Which 400m runner are you?", text: text, url: url }).catch(function () {}); return; }
+    if (navigator.clipboard) navigator.clipboard.writeText(text + " " + url).then(function () { note.textContent = "Copied. Paste it in your group chat."; }, function () { note.textContent = url; });
+    else note.textContent = url;
+  });
+  ask(0, false);
+})();
+</script>
