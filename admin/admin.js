@@ -55,7 +55,7 @@ async function load(force) {
   } catch (e) {
     $('updated').textContent = '';
     $('pageerror').textContent = e?.code === 'functions/permission-denied'
-      ? 'This account isn’t a RunBud admin. Sign in with your own account, or add its user ID to config/admins in Firebase.'
+      ? 'Only the RunBud owner account can open this page. Sign out and sign in with that account.'
       : `Couldn’t load the numbers: ${e?.message || e}`;
   }
 }

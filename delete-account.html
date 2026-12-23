@@ -88,7 +88,6 @@
           <p id="status" role="status" aria-live="polite" style="margin-top:1rem"></p>
         </form>
       </div>
-      <p style="margin-top:1rem">If you signed up with Apple or Google instead of a password, delete your account in the app or by email.</p>
 
       <h2>By email</h2>
       <p>If you can't get into the app, email <a href="mailto:support@myrunbud.com?subject=Delete%20my%20RunBud%20account">support@myrunbud.com</a> from the email address on your account with the subject "Delete my RunBud account." We'll confirm within 48 hours and delete it within 30 days.</p>
@@ -175,9 +174,11 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import { getAuth, signInWithEmailAndPassword, deleteUser } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js';
 import { getFirestore, collection, collectionGroup, doc, getDoc, getDocs, deleteDoc, query, where } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+import { getFunctions, httpsCallable } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-functions.js';
 const app = initializeApp({ apiKey: 'AIzaSyA5tnGMullOJazaZsh-1EL_Ws0S4M42R7A', authDomain: 'runbud-26fe3.firebaseapp.com', projectId: 'runbud-26fe3', appId: '1:141537625664:web:12fec0edc253c8211001a5' });
 const auth = getAuth(app);
 const db = getFirestore(app);
+const fns = getFunctions(app);
 const $ = (id) => document.getElementById(id);
 import { socialButtonsHTML, wireSocial, revokeApple } from './social.js?v=20261217f';
 let appleToken = null;
@@ -211,6 +212,28 @@ $('confirm-form').addEventListener('submit', async (e) => {
   const uid = auth.currentUser.uid;
   $('del').disabled = true;
   $('status').textContent = 'Deleting…';
+  // The server removes everything the app does (teams, backup, saved setup, phones, forum) and
+  // only then deletes the sign-in. The steps below it are a fallback if the server can't be reached.
+  try {
+    await revokeApple(auth, appleToken);
+    await httpsCallable(fns, 'deleteMyAccount')();
+    $('status').className = 'form-ok';
+    $('status').textContent = 'Your account and data are deleted. You can close this page.';
+    return;
+  } catch (err) {
+    if (err?.details?.reason === 'recent-login' || /sign in again/i.test(err?.message || '')) {
+      $('del').disabled = false;
+      $('status').className = 'form-error';
+      $('status').textContent = 'For your security, reload this page, sign in again, then delete.';
+      return;
+    }
+    if (err?.code && !/not-found|unavailable|internal|unknown/.test(err.code)) {
+      $('del').disabled = false;
+      $('status').className = 'form-error';
+      $('status').textContent = err.message || 'That didn’t work. Try again, or email support@myrunbud.com.';
+      return;
+    }
+  }
   for (const k of ['sessions', 'results', 'checkins']) {
     const s = await quiet(getDocs(collection(db, 'users', uid, k)));
     if (s) await Promise.all(s.docs.map((d) => quiet(deleteDoc(d.ref))));
@@ -232,8 +255,11 @@ $('confirm-form').addEventListener('submit', async (e) => {
   if (replies) await Promise.all(replies.docs.map((d) => quiet(deleteDoc(d.ref))));
   await quiet(deleteDoc(doc(db, 'profiles', uid)));
   await quiet(deleteDoc(doc(db, 'verifications', uid)));
+  for (const k of ['state', 'devices']) {
+    const s = await quiet(getDocs(collection(db, 'users', uid, k)));
+    if (s) await Promise.all(s.docs.map((d) => quiet(deleteDoc(d.ref))));
+  }
   try {
-    await revokeApple(auth, appleToken);
     await deleteUser(auth.currentUser);
     $('status').className = 'form-ok';
     $('status').textContent = 'Your account and data are deleted. You can close this page.';
