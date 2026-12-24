@@ -30,7 +30,7 @@ pages = {
     'features.html': page('Every feature | RunBud', 'Documentation for every feature in RunBud: where to find it and what it does.', pages_ex.features_body(APP_STORE), 'features', scripts=EX_SCRIPT),
     'support.html': page('Support | RunBud', 'Get help with RunBud: report a bug, report a message, reset your password or delete your account.',
                          r('support.body.html'), 'support'),
-    'pricing.html': page('Plans and pricing | RunBud', 'RunBud is free. RunBud Pro adds RunBud Coach, full race predictions, goal checks and Insights for $7.99 a month or $59.99 a year with a free week.', r('pricing.body.html'), 'pricing'),
+    'pricing.html': page('Plans and pricing | RunBud', 'RunBud is free. RunBud Pro adds RunBud Coach, full race predictions, goal checks and Insights for $7.99 a month or $59.99 a year with a free week.', r('pricing.body.html'), 'pricing', scripts=r('pricing.script.html')),
     'about.html': policy('about', 'about'),
     'community.html': page('The RunBud community', 'See how many RunBuddies are training with RunBud and how many people follow along on each social account.', r('community.body.html'), 'community', scripts=r('community.script.html')),
     'brand.html': page('Mission and brand | RunBud', 'RunBud\'s mission, logo, colors and type, with logo files to download.', r('brand.body.html')),

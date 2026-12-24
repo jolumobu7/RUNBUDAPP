@@ -1,0 +1,34 @@
+<script>
+(() => {
+  const f = document.getElementById('inv'), out = document.getElementById('inv-out'), text = document.getElementById('inv-text');
+  let teamId = '';
+  const choose = (plan) => { if ([...f.plan.options].some((o) => o.value === plan)) f.plan.value = plan; };
+  document.querySelectorAll('[data-plan]').forEach((a) => a.addEventListener('click', () => choose(a.dataset.plan)));
+  // Straight to the section, no long smooth scroll from the top.
+  const jump = () => { const el = ['#invoice', '#compare', '#teams'].includes(location.hash) && document.querySelector(location.hash); if (el) el.scrollIntoView({ behavior: 'instant' }); };
+  // The app opens #invoice&plan=team&athletes=30&team=ID. The part after # never leaves the browser.
+  const fromApp = () => {
+    if (!location.hash.startsWith('#invoice&')) return;
+    const q = new URLSearchParams(location.hash.slice(9));
+    choose(q.get('plan'));
+    if (/^[1-9]\d{0,3}$/.test(q.get('athletes') || '')) f.athletes.value = q.get('athletes');
+    if (/^[A-Za-z0-9_-]{1,64}$/.test(q.get('team') || '')) teamId = q.get('team');
+    history.replaceState(null, '', location.pathname + '#invoice');
+    jump();
+  };
+  fromApp();
+  addEventListener('load', jump);
+  addEventListener('hashchange', fromApp);
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const quote = ['school', 'department'].includes(f.plan.value);
+    const lines = [`Plan: ${f.plan.selectedOptions[0].text}`, `Team or school: ${f.team.value.trim()}`, `Athletes: ${f.athletes.value}`, `Name: ${f.who.value.trim()}`];
+    if (teamId) lines.push(`Team id: ${teamId}`);
+    lines.push('', quote ? 'Please send me a price.' : 'Please send me an invoice.');
+    const subject = `${quote ? 'Team plan price' : 'Team plan invoice'}: ${f.team.value.trim()}`;
+    text.value = lines.join('\n');
+    out.hidden = false;
+    location.href = `mailto:support@myrunbud.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+  });
+})();
+</script>

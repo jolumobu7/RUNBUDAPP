@@ -40,13 +40,31 @@
       .policy ul.plans { max-width: none; list-style: none; margin: 1.6rem 0 0; padding: 0; }
       .policy .plans li { margin: 0; max-width: none; }
       .plans li:first-child { border-top: 0; }
-      .plans li { display: grid; grid-template-columns: 9rem 14rem 1fr; gap: 1rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--line); }
+      .plans li { display: grid; grid-template-columns: 9rem 14rem 1fr auto; gap: 1rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--line); }
       .plans h3, .plans p { margin: 0; }
       .plans .pp { font: 800 1.7rem/1 var(--font-display); }
       .plans .pp small { font: 400 .95rem var(--font-body); opacity: .8; }
       .early { margin: 2.5rem 0 0; padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-radius: var(--r-lg); }
       @media (max-width: 760px) { .plans li { grid-template-columns: 1fr; gap: .35rem; } }
       .cmp-wrap { overflow-x: auto; }
+      .plans a { white-space: nowrap; font-weight: 600; }
+      .all-title { margin-top: 3rem; }
+      .compare.all { min-width: 62rem; font-size: .94rem; }
+      .compare.all td, .compare.all thead th:not(:first-child) { width: auto; }
+      .compare.all thead th { font-size: 1.05rem; vertical-align: bottom; }
+      .compare.all th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: -4px 0 0 var(--paper); min-width: 8.5rem; }
+      .compare td .ck { display: block; margin: 0 auto; }
+      @media (max-width: 760px) { .compare.all { min-width: 56rem; } .compare.all th:first-child { width: 8.5rem; max-width: 8.5rem; padding-left: 0; } }
+      .swipe { display: none; color: var(--ink-2); font-size: .92rem; margin: .4rem 0 0; }
+      @media (max-width: 1040px) { .swipe { display: block; } }
+      .invoice { margin-top: 3.5rem; scroll-margin-top: 6rem; padding: clamp(1.4rem, 3vw, 2.2rem); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); }
+      .invoice h2 { border: 0; margin: 0 0 .4rem; padding: 0; }
+      .inv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1.2rem 0; }
+      .inv-grid label { display: grid; gap: .35rem; font-weight: 600; align-content: start; }
+      .inv-grid input, .inv-grid select { width: 100%; box-sizing: border-box; min-height: 48px; padding: .6rem .8rem; font: 400 1rem var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
+      .inv-grid :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+      .inv-out textarea { width: 100%; box-sizing: border-box; font: 400 .95rem/1.5 var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: 12px; padding: .8rem; }
+      @media (max-width: 760px) { .inv-grid { grid-template-columns: 1fr; } }
       .compare { width: 100%; border-collapse: collapse; margin: 1rem 0 0; font-size: .97rem; }
       .compare th, .compare td { text-align: left; padding: .7rem .6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
       .compare thead th { font: 800 1.2rem var(--font-display); border-bottom: 2px solid var(--ink); }
@@ -111,18 +129,67 @@
           <p class="trial-how">In RunBud: Team, your team, then Team plan. It's on the web app today and in the next iPhone update.</p>
         </div>
         <ul class="plans">
-          <li><h3>Season pass</h3><p class="pp">$99<small> for 3 months</small></p><p>Up to 25 athletes. One season, nothing to cancel.</p></li>
-          <li><h3>Coach</h3><p class="pp">$199<small> a year</small></p><p>Up to 25 athletes, or $19.99 a month. One coach and a training group.</p></li>
-          <li><h3>Team</h3><p class="pp">$399<small> a year</small></p><p>Up to 75 athletes, or $49.99 a month. A full high school or club team.</p></li>
-          <li><h3>School</h3><p class="pp">Ask us</p><p>Up to 250 athletes across every team at a school.</p></li>
-          <li><h3>Department</h3><p class="pp">$2,999<small> a year and up</small></p><p>College departments and districts.</p></li>
+          <li><h3>Season pass</h3><p class="pp">$99<small> for 3 months</small></p><p>Up to 25 athletes. One season, nothing to cancel.</p><a href="#invoice" data-plan="season" aria-label="Request an invoice: Season pass">Request an invoice</a></li>
+          <li><h3>Coach</h3><p class="pp">$199<small> a year</small></p><p>Up to 25 athletes, or $19.99 a month. One coach and a training group.</p><a href="#invoice" data-plan="coach" aria-label="Request an invoice: Coach">Request an invoice</a></li>
+          <li><h3>Team</h3><p class="pp">$399<small> a year</small></p><p>Up to 75 athletes, or $49.99 a month. A full high school or club team.</p><a href="#invoice" data-plan="team" aria-label="Request an invoice: Team">Request an invoice</a></li>
+          <li><h3>School</h3><p class="pp">Ask us</p><p>Up to 250 athletes across every team at a school.</p><a href="#invoice" data-plan="school" aria-label="Ask for a price: School">Ask for a price</a></li>
+          <li><h3>Department</h3><p class="pp">$2,999<small> a year and up</small></p><p>College departments and districts.</p><a href="#invoice" data-plan="department" aria-label="Ask for a price: Department">Ask for a price</a></li>
         </ul>
-        <p class="pr-fine">Team plans are paid by invoice. Email <a href="mailto:support@myrunbud.com?subject=Team%20plan">support@myrunbud.com</a> with your team's name and how many athletes you have.</p>
+        <p class="pr-fine">Team plans are paid by invoice. US prices.</p>
+      </section>
+
+      <h2 class="cmp-title all-title" id="compare">Compare every plan</h2>
+      <p>Every paid plan has the same Pro features. Team plans differ in how many athletes they cover and how long they last.</p>
+      <p class="swipe">Swipe the table to see every plan.</p>
+      <div class="cmp-wrap" tabindex="0" role="region" aria-labelledby="compare">
+      <table class="compare all">
+        <thead><tr><th scope="col"><span class="sr">What you get</span></th><th scope="col">Free</th><th scope="col" class="pro-col">Pro</th><th scope="col">Season pass</th><th scope="col">Coach</th><th scope="col">Team</th><th scope="col">School</th><th scope="col">Department</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Price</th><td>$0</td><td class="pro-col">$59.99 a year or $7.99 a month</td><td>$99</td><td>$199 a year or $19.99 a month</td><td>$399 a year or $49.99 a month</td><td>Ask us</td><td>From $2,999 a year</td></tr>
+          <tr><th scope="row">How long it lasts</th><td>Always free</td><td class="pro-col">Renews until you cancel</td><td>3 months, then it ends</td><td>A year or month to month</td><td>A year or month to month</td><td>Set in your quote</td><td>A year</td></tr>
+          <tr><th scope="row">Athletes with Pro</th><td>None</td><td class="pro-col">Just you</td><td>Up to 25</td><td>Up to 25</td><td>Up to 75</td><td>Up to 250</td><td>Up to 1,000</td></tr>
+          <tr><th scope="row">Cost per athlete with a full roster</th><td><span class="nope" aria-hidden="true">–</span><span class="sr">No</span></td><td class="pro-col">$59.99 a year</td><td>About $4 for the season</td><td>About $8 a year</td><td>About $5.30 a year</td><td>Depends on your quote</td><td>About $3 a year</td></tr>
+          <tr><th scope="row">Every Pro feature: RunBud Coach, full predictions, every goal checked, Insights, strength, recruiting</th><td><span class="nope" aria-hidden="true">–</span><span class="sr">No</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Pro for coaches and staff</th><td><span class="nope" aria-hidden="true">–</span><span class="sr">No</span></td><td class="pro-col"><span class="nope" aria-hidden="true">–</span><span class="sr">No</span></td><td>Included, no limit</td><td>Included, no limit</td><td>Included, no limit</td><td>Included, no limit</td><td>Included, no limit</td></tr>
+          <tr><th scope="row">Team tools: workouts, messages, calendar, attendance, coach hub</th><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Free trial</th><td><span class="nope" aria-hidden="true">–</span><span class="sr">No</span></td><td class="pro-col">7 days on yearly, new subscribers</td><td>30 days, once per team</td><td>30 days, once per team</td><td>30 days, once per team</td><td>30 days, once per team</td><td>30 days, once per team</td></tr>
+          <tr><th scope="row">How you pay</th><td>Nothing to pay</td><td class="pro-col">Through your Apple Account</td><td>Invoice</td><td>Invoice</td><td>Invoice</td><td>Invoice</td><td>Invoice</td></tr>
+          <tr><th scope="row">Best for</th><td>Logging and team tools</td><td class="pro-col">One athlete</td><td>One season</td><td>One coach and a training group</td><td>A full high school or club team</td><td>Every team at a school</td><td>College departments and districts</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <section class="invoice" id="invoice" aria-labelledby="inv-title">
+        <h2 id="inv-title">Request a team invoice</h2>
+        <p>Fill this in and your email app opens with the request written out. Send it, and we'll reply with an invoice or a price. Once it's paid, we turn Pro on for your whole team.</p>
+        <form id="inv">
+          <div class="inv-grid">
+            <label>Plan
+              <select name="plan">
+                <option value="season">Season pass, $99 for 3 months</option>
+                <option value="coach">Coach, $199 a year</option>
+                <option value="coach-month">Coach, $19.99 a month</option>
+                <option value="team" selected>Team, $399 a year</option>
+                <option value="team-month">Team, $49.99 a month</option>
+                <option value="school">School, ask for a price</option>
+                <option value="department">Department, from $2,999 a year</option>
+              </select>
+            </label>
+            <label>Athletes<input name="athletes" type="number" min="1" max="5000" inputmode="numeric" required></label>
+            <label>Team or school name<input name="team" autocomplete="organization" maxlength="100" required></label>
+            <label>Your name<input name="who" autocomplete="name" maxlength="100" required></label>
+          </div>
+          <button class="btn" type="submit">Write the email</button>
+        </form>
+        <div class="inv-out" id="inv-out" hidden>
+          <p role="status">Your email app should be open. If it isn't, copy this and send it to <a href="mailto:support@myrunbud.com">support@myrunbud.com</a>.</p>
+          <textarea id="inv-text" rows="8" readonly aria-label="Your request"></textarea>
+        </div>
       </section>
 
       <p class="early"><strong>Had an account before Pro launched?</strong> Every Pro feature is yours free through January 31, 2027. Nothing to do.</p>
 
-      <h2 class="cmp-title">What each plan includes</h2>
+      <h2 class="cmp-title">Free and Pro, feature by feature</h2>
       <div class="cmp-wrap">
       <table class="compare">
         <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col" class="pro-col">Pro</th></tr></thead>
@@ -158,7 +225,7 @@
       <details><summary>How do I cancel?</summary><p>On iPhone, open Settings, tap your name, then Subscriptions, then RunBud. Or in the app, open Profile, then RunBud Pro, then Manage.</p></details>
       <details><summary>I got a new phone. How do I get Pro back?</summary><p>Sign in to the same RunBud account and tap Restore purchases on the Pro screen.</p></details>
       <details><summary>What happens if my payment fails?</summary><p>Apple retries the charge, and Pro stays on for up to 16 days while it does. Update your payment method in your Apple Account to keep it going.</p></details>
-      <details><summary>Do coaches or teams need to pay?</summary><p>No. Team tools are free. Pro is a personal subscription for athletes.</p></details>
+      <details><summary>Do coaches or teams need to pay?</summary><p>No. Team tools are free. A team plan is optional: it gives every athlete and staff member on the team Pro.</p></details>
       <details><summary>Is Family Sharing supported?</summary><p>Not yet. Each athlete has their own subscription.</p></details>
 
       <p style="margin-top:2rem"><a class="btn" href="{APP_STORE}">Get RunBud on the App Store</a> <a class="btn btn-quiet" href="app/">Use it in your browser</a></p>
