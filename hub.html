@@ -14,9 +14,9 @@ window.RBLook = (() => {
   const looks = { night: 'Night meet', glass: 'Liquid glass', lanes: 'Lane lines' };
   const tinted = { sprint: 'Sprinter', lane: 'Lane 7', straight: 'Home straight' };
   const plain = { sunrise: 'Sunrise run', gym: 'Weight room' };
-  let v = { look: 'night', color: 'blue', bg: 'sprint' };
+  let v = { look: 'glass', color: 'blue', bg: 'sprint' };
   try { v = { ...v, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch {}
-  if (!looks[v.look]) v.look = 'night';
+  if (!looks[v.look]) v.look = 'glass';
   if (!RB_COLORS[v.color]) v.color = 'blue';
   let own = null; // their own photo: only in this browser, only for the account that picked it
   const src = (bg, color) => (bg === 'photo' ? own || src('sprint', color) : tinted[bg] ? `img/looks/${bg}-${RB_COLORS[color].photo}.jpg` : `img/looks/${plain[bg] ? bg : 'sunrise'}.jpg`);
