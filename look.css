@@ -1,0 +1,125 @@
+/* Night meet for the website: the same look as the app, web app and coach hub.
+   Black page, track photos, wide lettering, quiet solid cards, one blue. Loaded after styles.css. */
+@font-face { font-family: "RB Night"; src: url("fonts/rb-night.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* The same letters, scaled so numbers and small titles fit boxes drawn for a narrower face. */
+@font-face { font-family: "RB Night Fit"; src: url("fonts/rb-night.woff2") format("woff2"); font-weight: 100 900; font-display: swap; size-adjust: 70%; }
+@font-face { font-family: "RB Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 500; font-display: swap; }
+@font-face { font-family: "RB Inter"; src: url("fonts/inter-semibold.woff2") format("woff2"); font-weight: 600 900; font-display: swap; }
+
+:root {
+  --font-display: "RB Night Fit", "RB Inter", Arial, sans-serif;
+  --font-head: "RB Night", "RB Inter", Arial, sans-serif;
+  --font-body: "RB Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --grad: linear-gradient(#141417, #141417);
+  --r-lg: 18px; --r-md: 14px;
+  --btn: #006ee6; --btn-hover: #0a7cf5;
+  --line: #dbdbdd; --ink: #0b0b0f; --ink-2: #5f5f64; --paper: #f2f2f4;
+}
+[data-theme="dark"] {
+  --paper: #000; --surface: #141417; --line: #26262b; --ink: #f5f5f7; --ink-2: #a1a1a6; --link: #4da3ff; --focus: #4da3ff;
+  --btn: #006ee6; --btn-hover: #0a7cf5;
+}
+
+body { font-size: 1rem; }
+html h1, html h2, html h3, html h4 { font-family: var(--font-head); font-weight: 400; letter-spacing: -0.02em; }
+html h1 { font-size: clamp(2.1rem, 5vw, 3.7rem); line-height: 1.04; text-wrap: balance; }
+html h2 { font-size: clamp(1.65rem, 3.3vw, 2.5rem); line-height: 1.1; }
+html h3 { font-size: 1.12rem; line-height: 1.25; letter-spacing: -0.01em; }
+html .btn { font-size: 0.97rem; }
+
+/* ---------- Home: one photo, one line, two buttons ---------- */
+.site-header { border-bottom-color: transparent; }
+main > .intro {
+  position: relative; isolation: isolate; overflow: hidden; color: #f5f5f7; background: #000;
+  min-height: min(48rem, calc(100svh - var(--header-h))); display: grid; align-items: end;
+  padding: clamp(3rem, 9vw, 7rem) 0 clamp(2rem, 4vw, 3.25rem);
+}
+.intro::before {
+  content: ""; position: absolute; inset: 0 0 0 34%; z-index: -1;
+  background: url("img/looks/sprint-blue.jpg") 50% 30% / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 48%); mask-image: linear-gradient(90deg, transparent, #000 48%);
+}
+.intro::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; z-index: -1; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); }
+.intro .intro-row { grid-template-columns: minmax(0, 40rem); gap: 1.4rem; }
+html .intro h1 { font-size: clamp(2.3rem, 5.6vw, 4.5rem); line-height: 1; letter-spacing: -0.03em; }
+.intro .lede { color: #d6d6da; font-size: 1.08rem; max-width: 46ch; }
+.intro .small, .intro .beta { color: #c7c7cc; }
+.intro .beta a, .intro .small a { color: #fff; }
+.intro .btn-quiet { color: #fff; border-color: rgba(255, 255, 255, .4); }
+.intro .btn-quiet:hover { background: rgba(255, 255, 255, .12); }
+.intro .buddies, .intro .buddies strong, .intro .buddies span { color: #f5f5f7; }
+@media (max-width: 860px) {
+  main > .intro { min-height: 0; padding-top: 19rem; }
+  .intro::before { inset: 0 0 auto 0; height: 27rem; background-position: 50% 22%; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+  .intro::after { display: none; }
+}
+
+/* ---------- Cards ---------- */
+.dash-card, .panel-dark, .finish-card, .hero-card, .way, .roster-card, .one-place, .panel-orange { border-radius: 24px; }
+.dash-card { box-shadow: none; overflow: visible; background: linear-gradient(rgba(0, 12, 34, .62), rgba(0, 12, 34, .62)), url("img/looks/straight-blue.jpg") 50% 20% / cover; }
+html .dash-name { font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.08; color: #fff; }
+.dash-ghost { display: none; }
+.dash-bottom { background: rgba(0, 0, 0, .5); }
+.r-mk { font-size: 34px; }
+.r-shape { fill: rgba(255, 255, 255, .18); stroke: #fff; }
+.r-dot { stroke: #006ee6; }
+.t-orange { background: #fff; color: #0b0b0f; }
+.t-white { background: rgba(255, 255, 255, .13); color: #fff; border: 1px solid rgba(255, 255, 255, .18); }
+.g-bar i { background: #fff; }
+.g-nums b { color: #8cc4ff; }
+.st-today { background: #fff; color: #0b0b0f; }
+.tile-stat { border-radius: 14px; }
+html .tile-stat dd:not(.t-note) { font-size: clamp(1.5rem, 2.1vw, 1.95rem); letter-spacing: -0.03em; white-space: nowrap; }
+html .tile-stat.sm dd:not(.t-note) { font-size: 1.4rem; }
+
+html .way h3 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); line-height: 1.15; }
+.way { min-height: 32rem; color: #fff; }
+.way-coach { background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .82) 62%), url("img/looks/straight-blue.jpg") 50% 30% / cover; }
+.way-self { background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .82) 62%), url("img/looks/sunrise.jpg") 50% 40% / cover; }
+.way .way-tag { margin-bottom: auto; }
+.way .btn { margin-top: .4rem; }
+.way-self .ticks li { border-top-color: rgba(255, 255, 255, .28); }
+.way-self .ticks li::before { border-color: #fff; }
+.way-self .btn-ink { background: #fff; color: #0b0b0f; }
+.way-self .btn-ink:hover { background: #e5e5ea; }
+.way :focus-visible, .hero-card.orange :focus-visible { outline-color: #fff; }
+
+.who li, .who li:last-child { border-color: var(--line); border-width: 1px; }
+html .who h3 { font-size: clamp(1.25rem, 2.2vw, 1.75rem); line-height: 1.15; }
+
+.panel-dark { background: linear-gradient(90deg, rgba(0, 0, 0, .86) 30%, rgba(0, 0, 0, .55)), url("img/looks/gym.jpg") 50% 40% / cover; }
+.panel-orange { color: #f5f5f7; background: #141417; }
+.panel-orange h2 { color: #fff; }
+.ev-tabs [role="tab"] { border: 1px solid rgba(255, 255, 255, .3); color: #f5f5f7; font-weight: 600; }
+.ev-tabs [role="tab"][aria-selected="true"] { background: #006ee6; border-color: #006ee6; color: #fff; }
+.ev-tabs [role="tab"]:focus-visible { outline-color: #fff; }
+.ev-panel { background: rgba(255, 255, 255, .08); color: #f5f5f7; border-radius: 16px; }
+.ev-label, .ev-why { color: #b9b9be; }
+.panel-orange .runner { filter: none; }
+
+.finish-card { min-height: 24rem; background: linear-gradient(rgba(0, 0, 0, .05), rgba(0, 0, 0, .72)), url("img/looks/lane-blue.jpg") 50% 55% / cover; }
+html .finish-card h2 { font-size: clamp(1.9rem, 4.4vw, 3.3rem); max-width: 15ch; }
+
+/* ---------- Athletes, coaches ---------- */
+html .hero-card h1, html .hero-card.orange h1 { font-size: clamp(1.9rem, 4vw, 3.1rem); line-height: 1.06; color: #fff; }
+.hero-card { background: linear-gradient(90deg, rgba(0, 0, 0, .78) 10%, rgba(0, 0, 0, .25)), url("img/looks/straight-blue.jpg") 50% 35% / cover; }
+.hero-card.orange { color: #fff; background: linear-gradient(90deg, rgba(0, 0, 0, .8) 10%, rgba(0, 0, 0, .15)), url("img/looks/straight-blue.jpg") 50% 35% / cover; }
+.hero-card.orange .btn { background: #fff; color: #0b0b0f; border-color: transparent; }
+.hero-card.orange .btn-quiet, .hero-card.orange .btn-ghost-lane { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .45); }
+.hero-card .runner-hero { filter: none; }
+.hero-card.orange .lede { color: #e5e5ea; }
+html .hero-card .roster-card h2 { font-size: 1.05rem !important; }
+.card, .steps li, .vis-wrap { border-radius: 18px; }
+
+/* ---------- Pricing, tools, notes ---------- */
+.plan-pro, .pricing .tier-pro { box-shadow: none; }
+html .pricing .tier-pro { background: linear-gradient(rgba(0, 12, 34, .5), rgba(0, 12, 34, .72)), url("img/looks/lane-blue.jpg") 50% 60% / cover; }
+html .pricing .trial { background: #006ee6; color: #fff; }
+html .pricing .trial .btn { background: #fff; color: #0b0b0f; }
+.btn-orange, .plan-tag, .save { background: #006ee6 !important; color: #fff !important; }
+.tier-pro .plan-tag, .plan-pro .plan-tag { background: #fff !important; color: #0b0b0f !important; }
+.policy-summary { border-left-color: var(--btn); }
+.btn-orange:hover { background: #0a7cf5 !important; }
+.mission { background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .7)), url("img/looks/straight-blue.jpg") 50% 40% / cover; }
+.hero-card.orange .btn.btn-ink { background: #fff; color: #0b0b0f; }
+.links p.sub { color: #e5e5ea; }

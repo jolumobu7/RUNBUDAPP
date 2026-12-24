@@ -1,6 +1,6 @@
 """Shared head, header and footer for every page of myrunbud.com."""
 
-V = "20261224d"
+V = "20261224h"
 APP_STORE = "https://apps.apple.com/us/app/runbudapp/id6748336230"
 
 # Cloudflare Web Analytics (free, no cookies). Empty the token to take it off every page.
@@ -13,12 +13,12 @@ HEAD = """<!doctype html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f2f2f7">
+  <meta name="theme-color" content="#000000">
   <script>
     (function () {{
       var t = null;
       try {{ t = localStorage.getItem("runbud-theme"); }} catch (e) {{}}
-      if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (t !== "light") t = "dark";
       document.documentElement.setAttribute("data-theme", t);
     }})();
   </script>
@@ -29,9 +29,10 @@ HEAD = """<!doctype html>
   <meta property="og:image" content="https://www.myrunbud.com/img/brand/og.png">
   <link rel="icon" href="RunBudAppLogo.png">
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
-  <link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/rb-night.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v={v}">
+  <link rel="stylesheet" href="look.css?v={v}">
   <script src="site.js?v={v}" defer></script>{analytics}{extra}
 </head>
 <body>

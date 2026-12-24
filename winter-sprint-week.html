@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f2f2f7">
+  <meta name="theme-color" content="#000000">
   <script>
     (function () {
       var t = null;
       try { t = localStorage.getItem("runbud-theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (t !== "light") t = "dark";
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
@@ -25,10 +25,11 @@
   <meta name="apple-itunes-app" content="app-id=6748336230">
   <link rel="icon" href="RunBudAppLogo.png">
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
-  <link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261224d">
-  <script src="site.js?v=20261224d" defer></script>
+  <link rel="preload" href="fonts/rb-night.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261224h">
+  <link rel="stylesheet" href="look.css?v=20261224h">
+  <script src="site.js?v=20261224h" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "22840dc8ac9743a88f283e2435dbbda0"}'></script>
 </head>
 <body>
@@ -193,16 +194,16 @@
   function draw() {
     var c = document.createElement("canvas"); c.width = 1080; c.height = 1920; var x = c.getContext("2d");
     x.fillStyle = "#0b0b0f"; x.fillRect(0, 0, 1080, 1920);
-    x.fillStyle = "#fff"; x.font = '800 118px "Big Shoulders", Arial, sans-serif'; x.fillText("WINTER SPRINT WEEK", 80, 330, 920);
-    x.fillStyle = "#b8b8c0"; x.font = '500 38px "Instrument Sans", Arial, sans-serif'; x.fillText("Hard days never touch.", 80, 392);
+    x.fillStyle = "#fff"; x.font = '800 118px "RB Night Fit", Arial, sans-serif'; x.fillText("WINTER SPRINT WEEK", 80, 330, 920);
+    x.fillStyle = "#b8b8c0"; x.font = '500 38px "RB Inter", Arial, sans-serif'; x.fillText("Hard days never touch.", 80, 392);
     D.forEach(function (d, i) {
       var y = 450 + i * 178;
       x.fillStyle = d[3] ? "#0066ff" : "#1c1c1e"; x.beginPath(); if (x.roundRect) x.roundRect(80, y, 920, 158, 26); else x.rect(80, y, 920, 158); x.fill();
-      x.fillStyle = "#fff"; x.font = '800 66px "Big Shoulders", Arial, sans-serif'; x.fillText(d[0], 116, y + 101);
-      x.font = '600 42px "Instrument Sans", Arial, sans-serif'; x.fillText(d[1], 290, y + 70, 680);
-      x.fillStyle = d[3] ? "#e3edff" : "#b8b8c0"; x.font = '500 34px "Instrument Sans", Arial, sans-serif'; x.fillText(d[2], 290, y + 120, 680);
+      x.fillStyle = "#fff"; x.font = '800 66px "RB Night Fit", Arial, sans-serif'; x.fillText(d[0], 116, y + 101);
+      x.font = '600 42px "RB Inter", Arial, sans-serif'; x.fillText(d[1], 290, y + 70, 680);
+      x.fillStyle = d[3] ? "#e3edff" : "#b8b8c0"; x.font = '500 34px "RB Inter", Arial, sans-serif'; x.fillText(d[2], 290, y + 120, 680);
     });
-    x.fillStyle = "#b8b8c0"; x.font = '500 34px "Instrument Sans", Arial, sans-serif'; x.fillText("myrunbud.com", 80, 1758);
+    x.fillStyle = "#b8b8c0"; x.font = '500 34px "RB Inter", Arial, sans-serif'; x.fillText("myrunbud.com", 80, 1758);
     return c;
   }
   var note = document.getElementById("save-note");

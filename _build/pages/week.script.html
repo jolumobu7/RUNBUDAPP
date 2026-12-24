@@ -4,16 +4,16 @@
   function draw() {
     var c = document.createElement("canvas"); c.width = 1080; c.height = 1920; var x = c.getContext("2d");
     x.fillStyle = "#0b0b0f"; x.fillRect(0, 0, 1080, 1920);
-    x.fillStyle = "#fff"; x.font = '800 118px "Big Shoulders", Arial, sans-serif'; x.fillText("WINTER SPRINT WEEK", 80, 330, 920);
-    x.fillStyle = "#b8b8c0"; x.font = '500 38px "Instrument Sans", Arial, sans-serif'; x.fillText("Hard days never touch.", 80, 392);
+    x.fillStyle = "#fff"; x.font = '800 118px "RB Night Fit", Arial, sans-serif'; x.fillText("WINTER SPRINT WEEK", 80, 330, 920);
+    x.fillStyle = "#b8b8c0"; x.font = '500 38px "RB Inter", Arial, sans-serif'; x.fillText("Hard days never touch.", 80, 392);
     D.forEach(function (d, i) {
       var y = 450 + i * 178;
       x.fillStyle = d[3] ? "#0066ff" : "#1c1c1e"; x.beginPath(); if (x.roundRect) x.roundRect(80, y, 920, 158, 26); else x.rect(80, y, 920, 158); x.fill();
-      x.fillStyle = "#fff"; x.font = '800 66px "Big Shoulders", Arial, sans-serif'; x.fillText(d[0], 116, y + 101);
-      x.font = '600 42px "Instrument Sans", Arial, sans-serif'; x.fillText(d[1], 290, y + 70, 680);
-      x.fillStyle = d[3] ? "#e3edff" : "#b8b8c0"; x.font = '500 34px "Instrument Sans", Arial, sans-serif'; x.fillText(d[2], 290, y + 120, 680);
+      x.fillStyle = "#fff"; x.font = '800 66px "RB Night Fit", Arial, sans-serif'; x.fillText(d[0], 116, y + 101);
+      x.font = '600 42px "RB Inter", Arial, sans-serif'; x.fillText(d[1], 290, y + 70, 680);
+      x.fillStyle = d[3] ? "#e3edff" : "#b8b8c0"; x.font = '500 34px "RB Inter", Arial, sans-serif'; x.fillText(d[2], 290, y + 120, 680);
     });
-    x.fillStyle = "#b8b8c0"; x.font = '500 34px "Instrument Sans", Arial, sans-serif'; x.fillText("myrunbud.com", 80, 1758);
+    x.fillStyle = "#b8b8c0"; x.font = '500 34px "RB Inter", Arial, sans-serif'; x.fillText("myrunbud.com", 80, 1758);
     return c;
   }
   var note = document.getElementById("save-note");

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f2f2f7">
+  <meta name="theme-color" content="#000000">
   <script>
     (function () {
       var t = null;
       try { t = localStorage.getItem("runbud-theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      if (t !== "light") t = "dark";
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
@@ -25,10 +25,11 @@
   <meta name="apple-itunes-app" content="app-id=6748336230">
   <link rel="icon" href="RunBudAppLogo.png">
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
-  <link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261224d">
-  <script src="site.js?v=20261224d" defer></script>
+  <link rel="preload" href="fonts/rb-night.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=20261224h">
+  <link rel="stylesheet" href="look.css?v=20261224h">
+  <script src="site.js?v=20261224h" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "22840dc8ac9743a88f283e2435dbbda0"}'></script>
 </head>
 <body>
@@ -103,7 +104,7 @@
           <li><b>Post the first workout</b><span>Pick the day, the groups and when athletes see it. It lands on their Today screen.</span></li>
           <li><b>Open the hub</b><span>Sign in at myrunbud.com/hub.html with the same account to see the whole roster.</span></li>
         </ol>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-dashboard.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The coach hub dashboard: athletes, sessions done, team minutes, check-in flags, team load, plan versus done, today&#x27;s workout and athletes who need attention."></div></figure></section><section class="ex-panel" id="roles" aria-labelledby="roles-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-dashboard.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The coach hub dashboard: athletes, sessions done, team minutes, check-in flags, team load, plan versus done, today&#x27;s workout and athletes who need attention."></div></figure></section><section class="ex-panel" id="roles" aria-labelledby="roles-h" tabindex="-1"><div class="ex-text">
         <h2 id="roles-h">Roles on a team</h2>
         <p class="intro-p">Everyone on a team has one role and, for staff, a title like “Sprints coach” or “GA”. Head coaches set roles, titles and powers. Nobody can change their own.</p>
         <div class="cols2">
@@ -113,7 +114,7 @@
           <article class="card"><h3>Nutritionists</h3><p>Join with the staff code. They see nothing until an athlete chooses to share with them.</p></article>
           <article class="card black"><h3>Athletes</h3><p>Follow the team plan, log training and decide, role by role, what the team can see. They can leave a team at any time.</p></article>
         </div>
-      </div><figure class="ex-shot"><div class="phone"><img src="img/f/join.webp?v=20261224d" width="520" height="1127" loading="lazy" alt="The Roles screen in RunBud."></div></figure></section><section class="ex-panel" id="see" aria-labelledby="see-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot"><div class="phone"><img src="img/f/join.webp?v=20261224h" width="520" height="1127" loading="lazy" alt="The Roles screen in RunBud."></div></figure></section><section class="ex-panel" id="see" aria-labelledby="see-h" tabindex="-1"><div class="ex-text">
         <h2 id="see-h">What you see about each athlete</h2>
         <p class="intro-p">Athletes control sharing, one switch per kind of data and per role. These are the starting settings when they join.</p>
         <div class="vis-wrap" tabindex="0" role="region" aria-label="What each role sees by default">
@@ -132,7 +133,7 @@
           <article class="card"><h3>Athlete detail</h3><p>Their week, their load against the last four weeks, their last check-in, and the sessions and results they share.</p></article>
           <article class="card"><h3>Need attention</h3><p>Pain, sickness and poor sleep from the morning check-in, so you can change a session before practice.</p></article>
         </div>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-athletes.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark."></div></figure></section><section class="ex-panel" id="insights" aria-labelledby="insights-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-athletes.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark."></div></figure></section><section class="ex-panel" id="insights" aria-labelledby="insights-h" tabindex="-1"><div class="ex-text">
         <h2 id="insights-h">Insights</h2>
         <p class="intro-p">The team at a glance, in the app and on the web hub, built from what athletes share with your role.</p>
         <ul class="ticks">
@@ -144,7 +145,7 @@
           <li><b>No check-in today:</b> who to nudge before practice</li>
           <li>Tap any name to open that athlete</li>
         </ul>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-dashboard.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The coach hub dashboard: athletes, sessions done, team minutes, check-in flags, team load, plan versus done, today&#x27;s workout and athletes who need attention."></div></figure></section><section class="ex-panel" id="groups" aria-labelledby="groups-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-dashboard.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The coach hub dashboard: athletes, sessions done, team minutes, check-in flags, team load, plan versus done, today&#x27;s workout and athletes who need attention."></div></figure></section><section class="ex-panel" id="groups" aria-labelledby="groups-h" tabindex="-1"><div class="ex-text">
         <h2 id="groups-h">Groups</h2>
         <p class="intro-p">Organize the team the way you already do: men and women, grades, “60/100 guys” and “100/200 guys”, or training groups like Distance A and B.</p>
         <ul class="ticks">
@@ -156,7 +157,7 @@
           <li><b>Roster filter:</b> view the roster by any group</li>
           <li><b>Athletes see their groups</b> on their team page, and only get workouts posted to the team or to their groups</li>
         </ul>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-athletes.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark."></div></figure></section><section class="ex-panel" id="post" aria-labelledby="post-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-athletes.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark."></div></figure></section><section class="ex-panel" id="post" aria-labelledby="post-h" tabindex="-1"><div class="ex-text">
         <div>
           <h2 id="post-h">Posting workouts</h2>
           <p class="intro-p">Write the day the way you'd write it on the board: warm-up, main set, weight room, cool-down.</p>
@@ -174,7 +175,7 @@
             <li><b>Split timer:</b> time a group at practice, tapping each athlete as they pass. Splits land in their logs, and a time trial updates their PRs</li>
           </ul>
         </div>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-plan.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The week plan in the coach hub, with a workout for each day, the group it is for and when athletes can see it."></div></figure></section><section class="ex-panel" id="hub" aria-labelledby="hub-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-plan.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The week plan in the coach hub, with a workout for each day, the group it is for and when athletes can see it."></div></figure></section><section class="ex-panel" id="hub" aria-labelledby="hub-h" tabindex="-1"><div class="ex-text">
         <h2 id="hub-h">The hub on a laptop or iPad</h2>
         <p class="intro-p">The same account works at <a href="hub.html">myrunbud.com/hub.html</a>. Pick a team at the top.</p>
         <div class="cols3">
@@ -182,14 +183,14 @@
           <article class="card"><h3>Workouts</h3><ul><li>Post and edit on a big screen</li><li>Same audiences and release times as the app</li></ul></article>
           <article class="card"><h3>Reports</h3><ul><li>Download the roster as a CSV file</li><li>Print team and athlete pages</li><li>See your team's invite codes</li></ul></article>
         </div>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-dashboard.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The coach hub dashboard: athletes, sessions done, team minutes, check-in flags, team load, plan versus done, today&#x27;s workout and athletes who need attention."></div></figure></section><section class="ex-panel" id="messages" aria-labelledby="messages-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-dashboard.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The coach hub dashboard: athletes, sessions done, team minutes, check-in flags, team load, plan versus done, today&#x27;s workout and athletes who need attention."></div></figure></section><section class="ex-panel" id="messages" aria-labelledby="messages-h" tabindex="-1"><div class="ex-text">
         <h2 id="messages-h">Team messages, built to be safe</h2>
         <p class="intro-p">Everything a team would use GroupMe for, under one roof. Many athletes are 13 to 17, so messaging is designed so no conversation with an adult is hidden.</p>
         <div class="cols2">
           <article class="card"><h3>Kinds of chats</h3><ul><li><b>Team chat</b> for everyone on the team, like a GroupMe for the whole roster</li><li><b>Group chats</b> for each of your groups (Sprints, Distance A, 60/100 guys). Open one from the group's chat button; its members follow the group</li><li><b>Staff only</b> for coaches, trainers and nutritionists</li><li><b>Direct messages</b> between two people on the team</li><li><b>Message groups:</b> send one message to several groups at once, and replies stay in each group</li></ul></article>
           <article class="card"><h3>Rules that can't be switched off</h3><ul><li>Any chat with a coach or staff member in it is visible to every staff member</li><li>Messages can't be edited or deleted</li><li>No photos or videos, and phone numbers and emails are blocked</li><li>Anyone can report a message or block a person</li><li>Reports reach the RunBud team, who review them within 24 hours</li></ul></article>
         </div>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-messages.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="Team messages in the coach hub, with a sprints group chat and a note that school administrators can see the chat."></div></figure></section><section class="ex-panel" id="board" aria-labelledby="board-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-messages.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="Team messages in the coach hub, with a sprints group chat and a note that school administrators can see the chat."></div></figure></section><section class="ex-panel" id="board" aria-labelledby="board-h" tabindex="-1"><div class="ex-text">
         <h2 id="board-h">Athlete boards</h2>
         <p class="intro-p">Every athlete has a board where coaches, athletic trainers and nutritionists leave to-dos and notes.</p>
         <ul class="ticks">
@@ -198,7 +199,7 @@
           <li><b>Who wrote it:</b> every item shows who added it, so the athlete knows whether it's from the trainer or the coach</li>
           <li>Open an athlete from the roster to see and add to their board</li>
         </ul>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-athletes.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark."></div></figure></section><section class="ex-panel" id="tools" aria-labelledby="tools-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-athletes.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark."></div></figure></section><section class="ex-panel" id="tools" aria-labelledby="tools-h" tabindex="-1"><div class="ex-text">
         <h2 id="tools-h">Only the tools you want</h2>
         <p class="intro-p">When you create a team, pick what kind it is. RunBud switches on the tools that fit, and the head coach can turn any of them on or off later in Settings. Tools that are off don't appear for anyone.</p>
         <div class="vis-wrap" tabindex="0" role="region" aria-label="Which tools start on for each kind of team">
@@ -214,7 +215,7 @@
             </tbody>
           </table>
         </div>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-dashboard.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The coach hub dashboard: athletes, sessions done, team minutes, check-in flags, team load, plan versus done, today&#x27;s workout and athletes who need attention."></div></figure></section><section class="ex-panel" id="calendar" aria-labelledby="calendar-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-dashboard.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The coach hub dashboard: athletes, sessions done, team minutes, check-in flags, team load, plan versus done, today&#x27;s workout and athletes who need attention."></div></figure></section><section class="ex-panel" id="calendar" aria-labelledby="calendar-h" tabindex="-1"><div class="ex-text">
         <h2 id="calendar-h">Calendar and attendance</h2>
         <ul class="ticks">
           <li><b>One calendar:</b> practices, meets, lifts, bus times, meetings and treatment, for the whole team or any of your groups. Repeat an event weekly in one step</li>
@@ -223,7 +224,7 @@
           <li><b>Report:</b> attendance rate, misses and hours per athlete for 30 days, 90 days or a year, with a spreadsheet download for compliance logs</li>
           <li><b>Calendar file:</b> on the web, download every event for Apple Calendar, Google Calendar or Outlook. Athletes can add any event to Google Calendar</li>
         </ul>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-plan.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The week plan in the coach hub, with a workout for each day, the group it is for and when athletes can see it."></div></figure></section><section class="ex-panel" id="care" aria-labelledby="care-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-plan.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The week plan in the coach hub, with a workout for each day, the group it is for and when athletes can see it."></div></figure></section><section class="ex-panel" id="care" aria-labelledby="care-h" tabindex="-1"><div class="ex-text">
         <h2 id="care-h">Looking after athletes</h2>
         <div class="cols2">
           <article class="card"><h3>Availability</h3><ul><li>An athletic trainer or coach marks an athlete Full go, Limited or Out, with what they can do and an end date</li><li>It shows on the roster and on the athlete's Today</li><li>Write what they can do, not the diagnosis</li></ul></article>
@@ -231,7 +232,7 @@
           <article class="card"><h3>Forms checklist</h3><ul><li>Physicals, concussion forms, team rules, travel permission, with a link and a due date</li><li>Athletes mark them done; for paperwork, staff confirm they have it</li><li>See who's missing at a glance</li></ul></article>
           <article class="card"><h3>Emergency contacts</h3><ul><li>Each athlete adds a contact and anything staff should know in an emergency</li><li>Only staff can see them; tap a number to call</li></ul></article>
         </div>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-athletes.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark."></div></figure></section><section class="ex-panel" id="parents" aria-labelledby="parents-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-athletes.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark."></div></figure></section><section class="ex-panel" id="parents" aria-labelledby="parents-h" tabindex="-1"><div class="ex-text">
         <h2 id="parents-h">Parents and guardians</h2>
         <p class="intro-p">For high school and club teams. An athlete makes a code for their parent, and the parent follows along read-only.</p>
         <ul class="ticks">
@@ -240,7 +241,7 @@
           <li><b>Why it helps:</b> U.S. Center for SafeSport policy asks that messages with minor athletes be open and transparent, with parents or another adult included. Every chat with staff is already visible to all staff; parents add one more set of eyes</li>
           <li>Staff see which parents follow each athlete on the athlete's page</li>
         </ul>
-      </div><figure class="ex-shot"><div class="phone"><img src="img/f/join.webp?v=20261224d" width="520" height="1127" loading="lazy" alt="The Parents and guardians screen in RunBud."></div></figure></section><section class="ex-panel" id="meetday" aria-labelledby="meetday-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot"><div class="phone"><img src="img/f/join.webp?v=20261224h" width="520" height="1127" loading="lazy" alt="The Parents and guardians screen in RunBud."></div></figure></section><section class="ex-panel" id="meetday" aria-labelledby="meetday-h" tabindex="-1"><div class="ex-text">
         <h2 id="meetday-h">Meets, relays and Hy-Tek</h2>
         <ul class="ticks">
           <li><b>Entries:</b> tap an event and pick athletes, sorted by their best mark</li>
@@ -248,7 +249,7 @@
           <li><b>Export:</b> a file in Hy-Tek's semicolon format that meet hosts import into Meet Manager (File › Import › Semi-Colon Delimited Rosters/Entries). Meet Manager needs M or F for each athlete; a “Men” or “Women” group fills it in</li>
           <li>Athletes see their events and relay legs on the team page</li>
         </ul>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-plan.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The week plan in the coach hub, with a workout for each day, the group it is for and when athletes can see it."></div></figure></section><section class="ex-panel" id="leaderboards" aria-labelledby="leaderboards-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-plan.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The week plan in the coach hub, with a workout for each day, the group it is for and when athletes can see it."></div></figure></section><section class="ex-panel" id="leaderboards" aria-labelledby="leaderboards-h" tabindex="-1"><div class="ex-text">
         <h2 id="leaderboards-h">Leaderboards, records and season phases</h2>
         <ul class="ticks">
           <li><b>Leaderboards:</b> each athlete's best in every event, by group. Athletes can keep themselves off in one switch</li>
@@ -256,7 +257,7 @@
           <li><b>Season phases:</b> label weeks as base, build, competition or taper; everyone sees “Build, week 3 of 6”</li>
           <li><b>Read receipts (optional):</b> staff see who has opened their latest message in a chat</li>
         </ul>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-athletes.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark."></div></figure></section><section class="ex-panel" id="access" aria-labelledby="access-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-athletes.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark."></div></figure></section><section class="ex-panel" id="access" aria-labelledby="access-h" tabindex="-1"><div class="ex-text">
         <h2 id="access-h">Control who's on your team</h2>
         <p class="intro-p">Codes get passed around. Head coaches decide how open the team is, in the team's Invite tab.</p>
         <div class="cols2">
@@ -276,7 +277,7 @@
             </tbody>
           </table>
         </div>
-      </div><figure class="ex-shot"><div class="phone"><img src="img/f/join.webp?v=20261224d" width="520" height="1127" loading="lazy" alt="The Who’s on the team screen in RunBud."></div></figure></section><section class="ex-panel" id="encryption" aria-labelledby="encryption-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot"><div class="phone"><img src="img/f/join.webp?v=20261224h" width="520" height="1127" loading="lazy" alt="The Who’s on the team screen in RunBud."></div></figure></section><section class="ex-panel" id="encryption" aria-labelledby="encryption-h" tabindex="-1"><div class="ex-text">
         <h2 id="encryption-h">Your workouts stay yours: end-to-end encryption</h2>
         <p class="intro-p">Your program is your work. Turn on encryption and the workouts you post and your athlete board notes are locked on your team's devices. RunBud stores them locked and doesn't have the keys.</p>
         <ol class="steps">
@@ -289,7 +290,7 @@
           <article class="card"><h3>What isn't</h3><ul><li>A workout's day, who it's for, when it shows and who posted it, so the app can deliver it</li><li>Team messages, so reports can be reviewed for athlete safety</li><li>Workouts posted before you turned encryption on</li></ul></article>
         </div>
         <p class="intro-p">How it works: each device has its own key pair, kept in the iPhone Keychain or Android Keystore (on the web, in that browser). The team's keys are stored only sealed to each device's public key. Encryption is XSalsa20-Poly1305 and Curve25519 from the TweetNaCl library. You can make a new recovery code any time from the same card.</p>
-      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-plan.webp?v=20261224d" width="1100" height="739" loading="lazy" alt="The week plan in the coach hub, with a workout for each day, the group it is for and when athletes can see it."></div></figure></section><section class="ex-panel" id="admins" aria-labelledby="admins-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="img/f/web-plan.webp?v=20261224h" width="1100" height="739" loading="lazy" alt="The week plan in the coach hub, with a workout for each day, the group it is for and when athletes can see it."></div></figure></section><section class="ex-panel" id="admins" aria-labelledby="admins-h" tabindex="-1"><div class="ex-text">
         <h2 id="admins-h">For school and club administrators</h2>
         <p class="intro-p">Athletic directors and school staff get an administrator account that sits above the teams.</p>
         <ol class="steps">
@@ -309,7 +310,7 @@
           </table>
         </div>
         <p style="margin-top:1rem">Read our <a href="child-safety.html">child safety standards</a> for how reports are handled.</p>
-      </div><figure class="ex-shot"><div class="phone"><img src="img/f/school-review.webp?v=20261224d" width="520" height="1127" loading="lazy" alt="The Administrators screen in RunBud."></div></figure></section><section class="ex-panel" id="coach-faq" aria-labelledby="coach-faq-h" tabindex="-1"><div class="ex-text">
+      </div><figure class="ex-shot"><div class="phone"><img src="img/f/school-review.webp?v=20261224h" width="520" height="1127" loading="lazy" alt="The Administrators screen in RunBud."></div></figure></section><section class="ex-panel" id="coach-faq" aria-labelledby="coach-faq-h" tabindex="-1"><div class="ex-text">
         <div><h2 id="coach-faq-h">Coach questions</h2></div>
         <div>
           <details><summary>Will RunBud change my workouts?</summary><p>No. On days you post, that's the plan. RunBud Coach only plans for athletes training on their own, or on days without a team workout.</p></details>
@@ -318,7 +319,7 @@
           <details><summary>Does it cost anything?</summary><p>Team, coach and school tools are free. If you want RunBud Pro for every athlete, a head coach can start one free month for the whole team, with no card. After that, team plans start at $99 for a season. See <a href="pricing.html#teams">Plans and pricing</a>.</p></details>
           <details><summary>Where's the data stored?</summary><p>Accounts and team data are stored with Google Firebase and protected by access rules we test. See the <a href="privacy.html">privacy policy</a>.</p></details>
         </div>
-      </div><figure class="ex-shot"><div class="phone"><img src="img/f/post.webp?v=20261224d" width="520" height="1127" loading="lazy" alt="The Questions screen in RunBud."></div></figure></section></div></div></div>
+      </div><figure class="ex-shot"><div class="phone"><img src="img/f/post.webp?v=20261224h" width="520" height="1127" loading="lazy" alt="The Questions screen in RunBud."></div></figure></section></div></div></div>
 
 
     <section class="wrap finish-wrap" style="padding-top:4rem" aria-labelledby="finish-title">
