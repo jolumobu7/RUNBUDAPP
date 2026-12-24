@@ -32,6 +32,8 @@
   ev.addEventListener("change", function () { tm.value = DEF[ev.value]; run(); });
   tm.addEventListener("input", run);
   document.getElementById("pace").addEventListener("submit", function (e) { e.preventDefault(); run(); });
+  var q = new URLSearchParams(location.search);
+  if (LIM[q.get("ev")] && q.get("t")) { ev.value = q.get("ev"); tm.value = q.get("t").slice(0, 8); }
   run();
 })();
 </script>

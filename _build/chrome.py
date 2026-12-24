@@ -1,6 +1,6 @@
 """Shared head, header and footer for every page of myrunbud.com."""
 
-V = "20261224k"
+V = "20261224m"
 APP_STORE = "https://apps.apple.com/us/app/runbudapp/id6748336230"
 
 # Cloudflare Web Analytics (free, no cookies). Empty the token to take it off every page.

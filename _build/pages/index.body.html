@@ -23,42 +23,6 @@
       </div>
     </section>
 
-    <section class="wrap ad-wrap" id="android" aria-labelledby="android-title">
-      <style>
-        .ad-wrap { margin-top: clamp(1.5rem, 4vw, 3rem); }
-        .ad-card { background: var(--grad); color: #fff; border-radius: var(--r-lg); padding: clamp(1.4rem, 4vw, 2.6rem); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; }
-        .ad-card h2 { color: #fff; border: 0; margin: 0 0 .6rem; padding: 0; }
-        .ad-card p { color: rgba(255, 255, 255, .9); margin: 0 0 .8rem; }
-        .ad-steps { margin: 0 0 1.2rem; padding-left: 1.2rem; color: #fff; }
-        .ad-steps li { margin-bottom: .35rem; }
-        .ad-card .btn { background: #fff; color: #0b0b0f; }
-        .ad-card a:not(.btn) { color: #fff; }
-        .ad-card :focus-visible { outline-color: #fff; }
-        .ad-alt { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); border-radius: var(--r-lg); padding: 1.2rem 1.4rem; }
-        .ad-alt h3 { color: #fff; margin: 0 0 .4rem; font-size: 1.2rem; }
-        .ad-alt .btn { margin-top: .4rem; }
-        @media (max-width: 760px) { .ad-card { grid-template-columns: 1fr; } }
-      </style>
-      <div class="ad-card">
-        <div>
-          <h2 id="android-title">On Android? Be one of our first testers.</h2>
-          <p>RunBud for Android is almost here. Google needs a group of testers to try it before it goes live on Google Play, and we'd love your help.</p>
-          <ol class="ad-steps">
-            <li>Email us the Gmail address you use on your Android phone</li>
-            <li>We add you to the test</li>
-            <li>We send you the link to install RunBud from Google Play</li>
-          </ol>
-          <a class="btn" href="mailto:support@myrunbud.com?subject=Android%20tester&amp;body=Hi%20RunBud%2C%20I%E2%80%99d%20like%20to%20test%20RunBud%20on%20Android.%0A%0AThe%20Google%20account%20(Gmail)%20on%20my%20Android%20phone%3A%20%0A%0AMy%20event%3A%20">Email us to become a tester</a>
-          <p class="small" style="margin-top:.8rem">Or write to <a href="mailto:support@myrunbud.com?subject=Android%20tester&amp;body=Hi%20RunBud%2C%20I%E2%80%99d%20like%20to%20test%20RunBud%20on%20Android.%0A%0AThe%20Google%20account%20(Gmail)%20on%20my%20Android%20phone%3A%20%0A%0AMy%20event%3A%20">support@myrunbud.com</a> with the subject "Android tester".</p>
-        </div>
-        <div class="ad-alt">
-          <h3>Don't want to test?</h3>
-          <p>Use RunBud in your browser right now, with the same account as the app. Nothing to install.</p>
-          <a class="btn" href="app/">Open myrunbud.com/app</a>
-        </div>
-      </div>
-    </section>
-
     <section class="wrap" aria-labelledby="profile-name">
       <div class="dash-card">
         <div class="dash-main">
@@ -114,6 +78,68 @@
       <p class="dash-note small">Marks from World Athletics, Penn State results and his own training log. Relay legs are splits, not open races. RunBud is independent and isn't affiliated with Penn State University.</p>
     </section>
 
+
+    <section class="wrap race" id="race" aria-labelledby="race-title">
+      <div class="race-copy">
+        <h2 id="race-title">Race the founder</h2>
+        <p>Type your 400 m time and run a lap against a real 47.92.</p>
+        <form novalidate>
+          <label for="race-time">Your 400 m, or your best guess</label>
+          <div class="race-field">
+            <input id="race-time" type="text" autocomplete="off" placeholder="58.4" aria-describedby="race-err">
+            <button class="btn race-go" type="submit">Race</button>
+          </div>
+          <p id="race-err" class="race-err" role="alert"></p>
+        </form>
+        <div class="race-out" aria-live="polite" hidden>
+          <p class="race-head"></p>
+          <p class="race-sub"></p>
+          <p class="race-target"></p>
+          <div class="btn-row"><a class="btn race-paces" href="pace-calculator.html">Get your paces</a><button class="btn btn-quiet race-share" type="button">Share it</button></div>
+        </div>
+      </div>
+      <div class="race-stage">
+        <svg class="race-track" viewBox="-98 -56 196 112" role="img" aria-label="A 400 meter track with two runners, you and the founder"></svg>
+        <div class="race-infield"><p class="race-clock">0.00</p><p class="race-key"><span class="k-you">You</span><span class="k-ref">Founder, 47.92</span></p></div>
+      </div>
+      <p class="small race-note">Both dots run an even pace, sped up. The red mark shows the gap when the first runner finished. Your time stays on your device.</p>
+    </section>
+
+    <section class="wrap ad-wrap" id="android" aria-labelledby="android-title">
+      <style>
+        .ad-wrap { margin-top: clamp(1.5rem, 4vw, 3rem); }
+        .ad-card { background: var(--grad); color: #fff; border-radius: var(--r-lg); padding: clamp(1.4rem, 4vw, 2.6rem); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(1.2rem, 4vw, 3rem); align-items: center; }
+        .ad-card h2 { color: #fff; border: 0; margin: 0 0 .6rem; padding: 0; }
+        .ad-card p { color: rgba(255, 255, 255, .9); margin: 0 0 .8rem; }
+        .ad-steps { margin: 0 0 1.2rem; padding-left: 1.2rem; color: #fff; }
+        .ad-steps li { margin-bottom: .35rem; }
+        .ad-card .btn { background: #fff; color: #0b0b0f; }
+        .ad-card a:not(.btn) { color: #fff; }
+        .ad-card :focus-visible { outline-color: #fff; }
+        .ad-alt { background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25); border-radius: var(--r-lg); padding: 1.2rem 1.4rem; }
+        .ad-alt h3 { color: #fff; margin: 0 0 .4rem; font-size: 1.2rem; }
+        .ad-alt .btn { margin-top: .4rem; }
+        @media (max-width: 760px) { .ad-card { grid-template-columns: 1fr; } }
+      </style>
+      <div class="ad-card">
+        <div>
+          <h2 id="android-title">On Android? Be one of our first testers.</h2>
+          <p>RunBud for Android is almost here. Google needs a group of testers to try it before it goes live on Google Play, and we'd love your help.</p>
+          <ol class="ad-steps">
+            <li>Email us the Gmail address you use on your Android phone</li>
+            <li>We add you to the test</li>
+            <li>We send you the link to install RunBud from Google Play</li>
+          </ol>
+          <a class="btn" href="mailto:support@myrunbud.com?subject=Android%20tester&amp;body=Hi%20RunBud%2C%20I%E2%80%99d%20like%20to%20test%20RunBud%20on%20Android.%0A%0AThe%20Google%20account%20(Gmail)%20on%20my%20Android%20phone%3A%20%0A%0AMy%20event%3A%20">Email us to become a tester</a>
+          <p class="small" style="margin-top:.8rem">Or write to <a href="mailto:support@myrunbud.com?subject=Android%20tester&amp;body=Hi%20RunBud%2C%20I%E2%80%99d%20like%20to%20test%20RunBud%20on%20Android.%0A%0AThe%20Google%20account%20(Gmail)%20on%20my%20Android%20phone%3A%20%0A%0AMy%20event%3A%20">support@myrunbud.com</a> with the subject "Android tester".</p>
+        </div>
+        <div class="ad-alt">
+          <h3>Don't want to test?</h3>
+          <p>Use RunBud in your browser right now, with the same account as the app. Nothing to install.</p>
+          <a class="btn" href="app/">Open myrunbud.com/app</a>
+        </div>
+      </div>
+    </section>
 
     <section class="section" id="ways" aria-labelledby="ways-title">
       <div class="wrap">
