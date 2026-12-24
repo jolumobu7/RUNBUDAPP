@@ -220,7 +220,7 @@ function render() {
       <p class="note">In RevenueCat: Project settings, Integrations, Webhooks, add one. URL: <code class="copy">${WEBHOOK_URL}</code>. Authorization header: press the button below and paste the value it shows. Pick "Production and sandbox".</p>
       <p><button class="btn btn-quiet" id="newhook" type="button">${c.revenuecatWebhook ? 'Make a new webhook password' : 'Make the webhook password'}</button></p><p id="hookout"></p></details>
     <details class="conn"><summary>RevenueCat totals ${pill(c.revenuecat)}</summary>
-      <form class="stack" data-conn><label>Project ID (in the RevenueCat dashboard URL, after /projects/) <input name="rcProjectId" autocomplete="off"></label>
+      <form class="stack" data-conn><label>Project ID (RevenueCat, Project settings; starts proj) <input name="rcProjectId" autocomplete="off"></label>
       <label>Secret API key, v2, read-only "Charts metrics" permission (starts sk_) <input name="rcSecretKey" type="password" autocomplete="off"></label>
       <button class="btn btn-quiet" type="submit">Save</button></form></details>
     <details class="conn"><summary>App Store downloads ${pill(c.appStore)}</summary>

@@ -13,10 +13,10 @@
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
-  <title>Community guidelines | RunBud</title>
-  <meta name="description" content="How people treat each other on RunBud, and how team messaging is kept safe.">
-  <meta property="og:title" content="Community guidelines | RunBud">
-  <meta property="og:description" content="How people treat each other on RunBud, and how team messaging is kept safe.">
+  <title>The RunBud community</title>
+  <meta name="description" content="See how many RunBuddies are training with RunBud and how many people follow along on each social account.">
+  <meta property="og:title" content="The RunBud community">
+  <meta property="og:description" content="See how many RunBuddies are training with RunBud and how many people follow along on each social account.">
   <meta property="og:image" content="https://www.myrunbud.com/img/brand/og.png">
   <link rel="canonical" href="https://www.myrunbud.com/community.html">
   <meta property="og:url" content="https://www.myrunbud.com/community.html">
@@ -27,8 +27,8 @@
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
   <link rel="preload" href="fonts/bigshoulders.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261224c">
-  <script src="site.js?v=20261224c" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261224d">
+  <script src="site.js?v=20261224d" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "22840dc8ac9743a88f283e2435dbbda0"}'></script>
 </head>
 <body>
@@ -42,9 +42,10 @@
       <nav class="site-nav" aria-label="Main">
         <div class="nav-links" id="nav-links">
           <a href="athletes.html">Athletes</a>
-          <a href="coaches.html">Coaches and schools</a>
+          <a href="coaches.html">Coaches</a>
           <a href="features.html">Features</a>
           <a href="pricing.html">Pricing</a>
+          <a href="community.html" aria-current="page">Community</a>
           <a href="about.html">About</a>
           <a href="support.html">Support</a>
           <a href="account.html">Sign in</a>
@@ -61,38 +62,44 @@
       </nav>
     </div>
   </header>
-  <main id="main" class="policy">
-    <div class="wrap">
-      <h1>Community guidelines</h1>
-      <p class="meta">These apply to team features and messaging, launching with the spring 2027 coach pilot.</p>
+  <main id="main" class="community-page">
+    <section class="wrap com-hero" aria-labelledby="com-h">
+      <h1 id="com-h">Community</h1>
+      <div class="com-stage" data-runbuddies>
+        <div class="buddies-globe" aria-hidden="true">
+          <canvas width="1000" height="1000"></canvas>
+          <svg viewBox="0 0 100 100"><path d="M85.22 25.34A43 43 0 1 1 65.41 9.86"/><circle cx="76.47" cy="16.12" r="6.4"/></svg>
+        </div>
+        <p class="com-count" aria-live="polite"><strong data-runbuddies-count>&nbsp;</strong><span><span data-runbuddies-word>RunBuddies</span> and counting</span></p>
+        <p class="small">Everyone with a RunBud account, counted live.</p>
+        <a class="btn" href="account.html?new=1">Become a RunBuddy</a>
+      </div>
+    </section>
 
-      <h2>The basics</h2>
-      <ul>
-        <li>Be respectful. Disagree about training, not about people.</li>
-        <li>Keep it about training, school and team logistics.</li>
-        <li>No harassment, threats, hate, sexual content, or sharing anyone's private information.</li>
-        <li>Don't share someone's training or health data outside the team without their permission.</li>
+    <section class="wrap com-social" aria-labelledby="social-h">
+      <h2 id="social-h">Following along</h2>
+      <p class="com-total" data-total hidden><strong data-total-n></strong> across every account</p>
+      <ul class="com-nets">
+          <li><a href="https://www.instagram.com/myrunbud" rel="me noopener" target="_blank" data-net="instagram" data-unit="followers"><b>Instagram</b><span>@myrunbud</span><strong data-n></strong></a></li>
+          <li><a href="https://www.tiktok.com/@myrunbud" rel="me noopener" target="_blank" data-net="tiktok" data-unit="followers"><b>TikTok</b><span>@myrunbud</span><strong data-n></strong></a></li>
+          <li><a href="https://www.linkedin.com/company/146885547" rel="me noopener" target="_blank" data-net="linkedin" data-unit="followers"><b>LinkedIn</b><span>RunBud</span><strong data-n></strong></a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61597832638063" rel="me noopener" target="_blank" data-net="facebook" data-unit="followers"><b>Facebook</b><span>Run Bud</span><strong data-n></strong></a></li>
+          <li><a href="https://www.youtube.com/@myrunbud" rel="me noopener" target="_blank" data-net="youtube" data-unit="subscribers"><b>YouTube</b><span>@myrunbud</span><strong data-n></strong></a></li>
+          <li><a href="https://www.threads.com/@myrunbud" rel="me noopener" target="_blank" data-net="threads" data-unit="followers"><b>Threads</b><span>@myrunbud</span><strong data-n></strong></a></li>
+          <li><a href="https://x.com/myRunBud" rel="me noopener" target="_blank" data-net="x" data-unit="followers"><b>X</b><span>@myRunBud</span><strong data-n></strong></a></li>
       </ul>
+      <p class="small" data-updated></p>
+    </section>
 
-      <h2>Coaches and athletes under 18</h2>
+    <section class="wrap com-more" aria-labelledby="more-h">
+      <h2 id="more-h">More ways to be part of it</h2>
       <ul>
-        <li>Coach and athlete conversations happen in RunBud's monitored chats, which the school or club's admins can review.</li>
-        <li>Coaches should not move conversations with minors to private apps, texts or social media.</li>
-        <li>Prefer group and event-group chats over one-on-one messages.</li>
-        <li>Follow your school's or club's safeguarding policy. It applies on RunBud too.</li>
+        <li><a href="index.html#android">Test RunBud on Android</a> before it's on Google Play. Not on iPhone and don't want to test? <a href="app/">Use RunBud in your browser</a>.</li>
+        <li>Tell us what to build next at <a href="mailto:support@myrunbud.com?subject=RunBud%20idea">support@myrunbud.com</a>.</li>
+        <li>Read the <a href="guidelines.html">community guidelines</a> for teams and messages in the app.</li>
       </ul>
-
-      <h2>Reporting</h2>
-      <p>Every message has a <strong>Report</strong> button. Reports go to your school or club admins and, for serious abuse, to RunBud. You can also block someone. If anyone is in immediate danger, call 911 or your local emergency number first.</p>
-
-      <h2>What happens when rules are broken</h2>
-      <p>Admins can remove messages and members. RunBud can suspend or close accounts and, where the law requires, report to authorities.</p>
-
-      <h2>Contact</h2>
-      <p><a href="mailto:support@myrunbud.com?subject=Safety%20report">support@myrunbud.com</a></p>
-    </div>
+    </section>
   </main>
-
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-top">
@@ -121,6 +128,7 @@
           <ul>
             <li><a href="pricing.html">Plans and pricing</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="community.html">Community</a></li>
             <li><a href="brand.html">Mission and brand</a></li>
             <li><a href="support.html">Support</a></li>
             <li><a href="mailto:support@myrunbud.com">support@myrunbud.com</a></li>
@@ -141,7 +149,7 @@
             <li><a href="privacy.html">Privacy policy</a></li>
             <li><a href="terms.html">Terms of use</a></li>
             <li><a href="data.html">Data we collect</a></li>
-            <li><a href="community.html">Community guidelines</a></li>
+            <li><a href="guidelines.html">Community guidelines</a></li>
             <li><a href="child-safety.html">Child safety standards</a></li>
             <li><a href="delete-account.html">Delete your account</a></li>
           </ul>
@@ -154,5 +162,52 @@
       <p>&copy; 2026 RunBud. RunBud gives general training information. It isn't a medical device and doesn't replace advice from a doctor or athletic trainer.</p>
     </div>
   </footer>
+<script>
+/* Follower counts come from followers.json, refreshed from each account. */
+(function () {
+  var seen = null;
+  function ago(t) {
+    var m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (m < 2) return "just now";
+    if (m < 60) return m + " minutes ago";
+    var h = Math.round(m / 60);
+    if (h < 48) return h === 1 ? "1 hour ago" : h + " hours ago";
+    return new Date(t).toLocaleDateString(undefined, { month: "long", day: "numeric" });
+  }
+  function load() {
+    fetch("followers.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.counts) return;
+        seen = Date.parse(d.updated);
+        var total = 0;
+        document.querySelectorAll("[data-net]").forEach(function (a) {
+          var n = d.counts[a.getAttribute("data-net")], out = a.querySelector("[data-n]");
+          if (typeof n !== "number" || n < 1) {
+            // No number to show: 0 followers, or an account that keeps its count private.
+            out.textContent = n === 0 ? "Be the first" : a.getAttribute("data-unit") === "subscribers" ? "Subscribe" : "Follow";
+            out.className = "is-text";
+            return;
+          }
+          total += n;
+          var unit = a.getAttribute("data-unit");
+          out.textContent = n.toLocaleString();
+          out.className = "";
+          var s = document.createElement("small");
+          s.textContent = " " + (n === 1 ? unit.slice(0, -1) : unit);
+          out.appendChild(s);
+        });
+        document.querySelector("[data-total-n]").textContent = total.toLocaleString();
+        document.querySelector("[data-total]").hidden = !total;
+        stamp();
+      })
+      .catch(function () {});
+  }
+  function stamp() { if (seen) document.querySelector("[data-updated]").textContent = "Follower counts updated " + ago(seen) + "."; }
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 300000);
+  setInterval(stamp, 60000);
+})();
+</script>
 </body>
 </html>

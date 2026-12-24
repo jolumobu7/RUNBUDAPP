@@ -32,6 +32,7 @@ pages = {
                          r('support.body.html'), 'support'),
     'pricing.html': page('Plans and pricing | RunBud', 'RunBud is free. RunBud Pro adds RunBud Coach, full race predictions, goal checks and Insights for $7.99 a month or $59.99 a year with a free week.', r('pricing.body.html'), 'pricing'),
     'about.html': policy('about', 'about'),
+    'community.html': page('The RunBud community', 'See how many RunBuddies are training with RunBud and how many people follow along on each social account.', r('community.body.html'), 'community', scripts=r('community.script.html')),
     'brand.html': page('Mission and brand | RunBud', 'RunBud\'s mission, logo, colors and type, with logo files to download.', r('brand.body.html')),
 }
 pages['404.html'] = page('Page not found | RunBud', 'This page doesn’t exist.',
@@ -62,7 +63,7 @@ pages['pace-calculator.html'] = page('Sprint pace calculator for 100m, 200m, 400
 pages['winter-sprint-week.html'] = page('Winter training week for sprinters | RunBud', 'A free 7-day winter sprint training week: acceleration, tempo, top speed, speed endurance and recovery. Save it as a picture or print it.',
     tool('week', 'site-week', 'Want this built around your week?', 'Plan and log every session in RunBud for free. RunBud Coach, part of RunBud Pro, builds the plan around your event, goal meet and practice days.'), scripts=r('week.script.html'))
 
-for n in ['community', 'data', 'privacy', 'terms', 'child-safety']:
+for n in ['guidelines', 'data', 'privacy', 'terms', 'child-safety']:
     pages[f'{n}.html'] = policy(n)
 
 BASE = 'https://www.myrunbud.com/'

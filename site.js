@@ -188,15 +188,17 @@
   load();
   setInterval(function () { if (!document.hidden) load(); }, 120000);
 
-  // Land on an even grid, one row every 5 degrees from 55 S to 80 N, as hex bits.
-  var LAND = "00080000000 000400000000 0001000000004 0000c000000002 0000300000000c0 00001c0030001f80 00000f001e8007f00 000007c00fa000fc0 00000fe007e8001800 00000ff003e0000000 00000ff803f0000980 00000fc003f800a000 000007c037fc019000 000006007ffc008000 00006000fff8632000 00031001ffb8cc000 00060003ffe7fe000 000f0007fefff000 003f800e1fffb00 007f0030effe00 00ff806f7ff80 01fc01ffff80 03ec05fff20 2fb017ffa ff94fffc 79627f0 0b0a0 1c00".split(" ");
+  // Land on an even grid, one row every 2.5 degrees from 55 S to 82.5 N, as hex bits.
+  // The small globe uses every other row and column.
+  var LAND = "000000400000000000000 0000002000000000000000 000000180000000000000000 0000000e00000000000000000 00000003000000000000000020 00000000c000000000000000810 00000000f0000000000000000008 000000003e0000000000000007008 000000001f0000000000000040f000 000000000fe000001c0000001e3f000 0000000003f800000f80000003fff000 0000000001fe000007f00000007ffc00 0000000000ff000001fc2000001fff800 00000000007fe00000ff10000007ffc000 00000000007ff00000ff8c000000ffe000 00000000007ffc00007fe60000001ff0000 0000000000fffc00003ff880000003cc000 0000000000ffff00000ffc00000000320000 0000000000ffff80000ffe00000002004000 0000000000ffffc00007fe0000003003c200 0000000001ffff80000ffe00000040038000 0000000000fffe00000fff000000ce870000 0000000000fff000000fff800000ce000000 00000000007ff000000fffc0000146000000 00000000007fe0000a3fffe0000586000000 0000000001ff00003fffffe0010000c00000 00000000007c00007fffffe0040081000000 000000000c000000fffffe000c0781000000 0000000038000001fffffb80301f0000000 00000003e0000003ffffe7c0f0f82000000 0000000e23000007ffff9f81f3e0000000 0000001c1800000fffff7f8ffff8000000 0000003c0000000ffffdf43ffff800000 000001780000001ffff79fffffe00000 000003fe4000001ffffeffffff800000 000007ffc000007f90fffffff880000 00001fffc000007e11ffffffcb8000 00003fff800003843fbfffff44000 00007fff00000e05fdfffffc0000 0000ffff00003cb867fffff2000 0000ffff00001fe73fffffc000 0000fffe4000fffffffffc000 0007fff80001fffffffff000 0007ff7c0017fffffffe20 001ffff00093ffffff860 043fe380044ffffff080 18ff8400073fffffe8 1fff088037ffffffc 3fff6310d7fffff8 bffedc03dffffe 387678181ffc0 0151e003fa0 0147009c00 00bc0080 03e0000 05000".split(" ");
   function globe(cv) {
     var ctx = cv.getContext("2d");
     if (!ctx) return;
-    var pts = [], D = Math.PI / 180;
+    var pts = [], D = Math.PI / 180, big = cv.width > 400, k = cv.width / (big ? 460 : 200);
     LAND.forEach(function (hex, row) {
-      var lat = (-55 + row * 5) * D, n = Math.max(6, Math.round(72 * Math.cos(lat)));
-      for (var i = 0; i < n; i++) {
+      if (!big && row % 2) return;
+      var lat = (-55 + row * 2.5) * D, n = Math.max(8, Math.round(144 * Math.cos(lat)));
+      for (var i = 0; i < n; i += big ? 1 : 2) {
         if (parseInt(hex[i >> 2], 16) & (8 >> (i & 3))) pts.push([Math.sin(lat), Math.cos(lat), (-180 + 360 * (i + 0.5) / n) * D]);
       }
     });
@@ -211,7 +213,7 @@
         var y = p[0] * ct - z0 * st, z = p[0] * st + z0 * ct;
         if (z < 0.04) return;
         ctx.globalAlpha = 0.35 + 0.65 * z;
-        ctx.beginPath(); ctx.arc(c + R * x, c - R * y, 1.5 + 2.1 * z, 0, 7); ctx.fill();
+        ctx.beginPath(); ctx.arc(c + R * x, c - R * y, (1.5 + 2.1 * z) * k, 0, 7); ctx.fill();
       });
     }
     var START = 80 * D, still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");

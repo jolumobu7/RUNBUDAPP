@@ -1,0 +1,47 @@
+<script>
+/* Follower counts come from followers.json, refreshed from each account. */
+(function () {
+  var seen = null;
+  function ago(t) {
+    var m = Math.max(0, Math.round((Date.now() - t) / 60000));
+    if (m < 2) return "just now";
+    if (m < 60) return m + " minutes ago";
+    var h = Math.round(m / 60);
+    if (h < 48) return h === 1 ? "1 hour ago" : h + " hours ago";
+    return new Date(t).toLocaleDateString(undefined, { month: "long", day: "numeric" });
+  }
+  function load() {
+    fetch("followers.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (d) {
+        if (!d || !d.counts) return;
+        seen = Date.parse(d.updated);
+        var total = 0;
+        document.querySelectorAll("[data-net]").forEach(function (a) {
+          var n = d.counts[a.getAttribute("data-net")], out = a.querySelector("[data-n]");
+          if (typeof n !== "number" || n < 1) {
+            // No number to show: 0 followers, or an account that keeps its count private.
+            out.textContent = n === 0 ? "Be the first" : a.getAttribute("data-unit") === "subscribers" ? "Subscribe" : "Follow";
+            out.className = "is-text";
+            return;
+          }
+          total += n;
+          var unit = a.getAttribute("data-unit");
+          out.textContent = n.toLocaleString();
+          out.className = "";
+          var s = document.createElement("small");
+          s.textContent = " " + (n === 1 ? unit.slice(0, -1) : unit);
+          out.appendChild(s);
+        });
+        document.querySelector("[data-total-n]").textContent = total.toLocaleString();
+        document.querySelector("[data-total]").hidden = !total;
+        stamp();
+      })
+      .catch(function () {});
+  }
+  function stamp() { if (seen) document.querySelector("[data-updated]").textContent = "Follower counts updated " + ago(seen) + "."; }
+  load();
+  setInterval(function () { if (!document.hidden) load(); }, 300000);
+  setInterval(stamp, 60000);
+})();
+</script>

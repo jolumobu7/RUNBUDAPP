@@ -1,6 +1,6 @@
 """Shared head, header and footer for every page of myrunbud.com."""
 
-V = "20261224c"
+V = "20261224d"
 APP_STORE = "https://apps.apple.com/us/app/runbudapp/id6748336230"
 
 # Cloudflare Web Analytics (free, no cookies). Empty the token to take it off every page.
@@ -40,9 +40,10 @@ HEAD = """<!doctype html>
 
 NAV = [
     ("athletes.html", "Athletes", "athletes"),
-    ("coaches.html", "Coaches and schools", "coaches"),
+    ("coaches.html", "Coaches", "coaches"),
     ("features.html", "Features", "features"),
     ("pricing.html", "Pricing", "pricing"),
+    ("community.html", "Community", "community"),
     ("about.html", "About", "about"),
     ("support.html", "Support", "support"),
     ("account.html", "Sign in", "signin"),
@@ -100,6 +101,7 @@ FOOTER = """  <footer class="site-footer">
           <ul>
             <li><a href="pricing.html">Plans and pricing</a></li>
             <li><a href="about.html">About</a></li>
+            <li><a href="community.html">Community</a></li>
             <li><a href="brand.html">Mission and brand</a></li>
             <li><a href="support.html">Support</a></li>
             <li><a href="mailto:support@myrunbud.com">support@myrunbud.com</a></li>
@@ -120,7 +122,7 @@ FOOTER = """  <footer class="site-footer">
             <li><a href="privacy.html">Privacy policy</a></li>
             <li><a href="terms.html">Terms of use</a></li>
             <li><a href="data.html">Data we collect</a></li>
-            <li><a href="community.html">Community guidelines</a></li>
+            <li><a href="guidelines.html">Community guidelines</a></li>
             <li><a href="child-safety.html">Child safety standards</a></li>
             <li><a href="delete-account.html">Delete your account</a></li>
           </ul>
