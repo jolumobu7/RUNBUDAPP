@@ -72,7 +72,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
     radial-gradient(60rem 36rem at 0% -10%, var(--glow-a), transparent 60%),
     radial-gradient(48rem 30rem at 100% 0%, var(--glow-b), transparent 60%);
 }
-[data-theme="dark"] .glow { background: linear-gradient(rgba(0, 0, 0, .35), #000), url("img/looks/straight-blue.jpg") 50% 35% / cover; inset: 0 0 auto; height: 24rem; position: absolute; }
+[data-theme="dark"] .glow { background: linear-gradient(rgba(0, 0, 0, .35), #000), url("img/looks/track-wide.webp") 50% 35% / cover; inset: 0 0 auto; height: 24rem; position: absolute; }
 
 .sample-banner {
   position: relative; z-index: 2;

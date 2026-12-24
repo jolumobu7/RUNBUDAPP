@@ -36,7 +36,7 @@ main > .intro {
 }
 .intro::before {
   content: ""; position: absolute; inset: 0 0 0 34%; z-index: -1;
-  background: url("img/looks/sprint-blue.jpg") 50% 30% / cover no-repeat;
+  background: url("img/looks/hero-sprint.webp") 50% 30% / cover no-repeat;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 48%); mask-image: linear-gradient(90deg, transparent, #000 48%);
 }
 .intro::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; z-index: -1; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); }
@@ -56,7 +56,7 @@ html .intro h1 { font-size: clamp(2.3rem, 5.6vw, 4.5rem); line-height: 1; letter
 
 /* ---------- Cards ---------- */
 .dash-card, .panel-dark, .finish-card, .hero-card, .way, .roster-card, .one-place, .panel-orange { border-radius: 24px; }
-.dash-card { box-shadow: none; overflow: visible; background: linear-gradient(rgba(0, 12, 34, .62), rgba(0, 12, 34, .62)), url("img/looks/straight-blue.jpg") 50% 20% / cover; }
+.dash-card { box-shadow: none; overflow: visible; background: linear-gradient(rgba(0, 12, 34, .62), rgba(0, 12, 34, .62)), url("img/looks/track-wide.webp") 50% 20% / cover; }
 html .dash-name { font-size: clamp(1.6rem, 2.5vw, 2.3rem); line-height: 1.08; color: #fff; }
 .dash-ghost { display: none; }
 .dash-bottom { background: rgba(0, 0, 0, .5); }
@@ -74,8 +74,8 @@ html .tile-stat.sm dd:not(.t-note) { font-size: 1.4rem; }
 
 html .way h3 { font-size: clamp(1.35rem, 2.1vw, 1.75rem); line-height: 1.15; }
 .way { min-height: 32rem; color: #fff; }
-.way-coach { background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .82) 62%), url("img/looks/straight-blue.jpg") 50% 30% / cover; }
-.way-self { background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .82) 62%), url("img/looks/sunrise.jpg") 50% 40% / cover; }
+.way-coach { background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .82) 62%), url("img/looks/track-wide.webp") 50% 30% / cover; }
+.way-self { background: linear-gradient(rgba(0, 0, 0, .3), rgba(0, 0, 0, .82) 62%), url("img/looks/sunrise-wide.webp") 50% 40% / cover; }
 .way .way-tag { margin-bottom: auto; }
 .way .btn { margin-top: .4rem; }
 .way-self .ticks li { border-top-color: rgba(255, 255, 255, .28); }
@@ -102,8 +102,8 @@ html .finish-card h2 { font-size: clamp(1.9rem, 4.4vw, 3.3rem); max-width: 15ch;
 
 /* ---------- Athletes, coaches ---------- */
 html .hero-card h1, html .hero-card.orange h1 { font-size: clamp(1.9rem, 4vw, 3.1rem); line-height: 1.06; color: #fff; }
-.hero-card { background: linear-gradient(90deg, rgba(0, 0, 0, .78) 10%, rgba(0, 0, 0, .25)), url("img/looks/straight-blue.jpg") 50% 35% / cover; }
-.hero-card.orange { color: #fff; background: linear-gradient(90deg, rgba(0, 0, 0, .8) 10%, rgba(0, 0, 0, .15)), url("img/looks/straight-blue.jpg") 50% 35% / cover; }
+.hero-card { background: linear-gradient(90deg, rgba(0, 0, 0, .78) 10%, rgba(0, 0, 0, .25)), url("img/looks/track-wide.webp") 50% 35% / cover; }
+.hero-card.orange { color: #fff; background: linear-gradient(90deg, rgba(0, 0, 0, .8) 10%, rgba(0, 0, 0, .15)), url("img/looks/track-wide.webp") 50% 35% / cover; }
 .hero-card.orange .btn { background: #fff; color: #0b0b0f; border-color: transparent; }
 .hero-card.orange .btn-quiet, .hero-card.orange .btn-ghost-lane { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .45); }
 .hero-card .runner-hero { filter: none; }
@@ -120,6 +120,66 @@ html .pricing .trial .btn { background: #fff; color: #0b0b0f; }
 .tier-pro .plan-tag, .plan-pro .plan-tag { background: #fff !important; color: #0b0b0f !important; }
 .policy-summary { border-left-color: var(--btn); }
 .btn-orange:hover { background: #0a7cf5 !important; }
-.mission { background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .7)), url("img/looks/straight-blue.jpg") 50% 40% / cover; }
+.mission { background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .7)), url("img/looks/track-wide.webp") 50% 40% / cover; }
 .hero-card.orange .btn.btn-ink { background: #fff; color: #0b0b0f; }
 .links p.sub { color: #e5e5ea; }
+
+/* ---------- Home: the founder ----------
+   Three equal marks, the wheel for everything else, one photo. No line or photo runs behind text. */
+.dash-card { background: linear-gradient(90deg, #071a38 0 52%, rgba(7, 26, 56, .35) 78%), url("img/looks/track-wide.webp") 100% 30% / 62% auto no-repeat #071a38; margin-top: 5rem; }
+html .dash-main { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, .82fr); gap: 1.5rem; padding: 2.5rem 2.5rem 0; min-height: 30rem; }
+html .dash-side { align-self: center; padding-bottom: 2.5rem; }
+.dash-kicker { font-weight: 500; color: #a9c4ea; margin-bottom: .6rem; }
+html .dash-name { font-size: clamp(1.8rem, 3.1vw, 2.75rem); line-height: 1.04; }
+.dash-sub { margin: .8rem 0 1.9rem; color: #d5dff0; max-width: 32ch; }
+.tiles.top-marks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
+.top-marks > div { padding: 0 1rem; border-left: 1px solid rgba(255, 255, 255, .2); display: grid; align-content: start; gap: .3rem; }
+.top-marks > div:first-child { padding-left: 0; border-left: 0; }
+.top-marks dt { font-size: .9rem; color: #a9c4ea; }
+.top-marks dd { margin: 0; font: 400 clamp(1.35rem, 2vw, 1.75rem)/1.1 var(--font-head); letter-spacing: -.03em; white-space: nowrap; color: #fff; }
+.top-marks dd.t-note { font: 400 .82rem/1.35 var(--font-body); letter-spacing: 0; white-space: normal; color: #d5dff0; }
+html .dash-radar { align-self: center; padding-bottom: 2.5rem; }
+.radar { max-width: 400px; }
+html .dash-bottom { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 0; margin: 0; padding: 0; border: 0; border-top: 1px solid rgba(255, 255, 255, .12); border-radius: 0 0 24px 24px; background: #050f22; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.dash-week, .dash-goals { padding: 1.75rem 2.5rem 1.6rem; }
+.dash-goals { border-left: 1px solid rgba(255, 255, 255, .12); display: flex; flex-direction: column; }
+.dash-head { min-height: 2rem; margin-bottom: .9rem; }
+html .dash-head h3 { font-size: 1.2rem; }
+.wk { border-spacing: 0; }
+.wk th { padding: 0 .75rem .6rem 0; color: #a9c4ea; font-weight: 500; opacity: 1; }
+.wk td, .wk tr.now td { background: none; border-top: 1px solid rgba(255, 255, 255, .1); padding: .8rem .75rem .8rem 0; border-radius: 0 !important; }
+.wk th:last-child, .wk td:last-child { padding-right: 0; text-align: right; }
+.goals { flex: 1; gap: 0; align-content: stretch; }
+.goals li { background: none; border-radius: 0; padding: .8rem 0; border-top: 1px solid rgba(255, 255, 255, .1); grid-template-columns: 1fr auto; gap: .55rem 1rem; align-content: center; }
+.goals .g-nums { grid-column: 2; grid-row: 1; font-weight: 400; font-size: 1rem; }
+.goals .g-nums b { font-weight: 400; margin-left: .55rem; }
+.goals .g-bar { grid-column: 1 / -1; grid-row: 2; height: 6px; }
+html .dash-note { max-width: none; margin-inline: 0; }
+@media (max-width: 1080px) {
+  html .dash-main { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
+  html .dash-bottom { grid-template-columns: 1fr; }
+  .dash-goals { border-left: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+}
+@media (max-width: 720px) {
+  .dash-card { margin-top: 6.5rem; background: linear-gradient(rgba(7, 26, 56, .3), #071a38 18rem), url("img/looks/track-wide.webp") 50% 0 / 100% auto no-repeat #071a38; }
+  html .dash-main { grid-template-columns: 1fr; padding: 1.25rem 1.25rem 0; gap: 1.25rem; min-height: 0; }
+  .dash-athlete { height: 15rem; }
+  html .dash-athlete img { height: calc(100% + 5rem); -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  html .dash-side { padding-bottom: 0; }
+  html .dash-radar { padding-bottom: 1rem; }
+  .top-marks > div { padding: 0 .7rem; }
+  .dash-week, .dash-goals { padding: 1.4rem 1.25rem; }
+  .wk { font-size: .88rem; }
+  .wk th:nth-child(4), .wk td:nth-child(4) { display: none; }
+}
+.wk tr.now td:last-child { padding-right: 0; }
+.dash-athlete img { right: -2.5rem; }
+@media (min-width: 1081px) {
+  .dash-card { background-image: linear-gradient(90deg, #071a38 0 60%, rgba(7, 26, 56, .3) 82%), url("img/looks/track-wide.webp"); }
+  html .dash-radar { transform: translateX(-1rem); }
+}
+@media (max-width: 860px) { .intro::before { background-image: url("img/looks/hero-sprint-phone.webp"); } }
+@media (min-width: 721px) and (max-width: 1080px) {
+  html .dash-athlete img { height: 27rem; }
+  .dash-card { background: linear-gradient(90deg, #071a38, #0d2c5e); }
+}
