@@ -12,3 +12,8 @@ The look lives in `look.css` (black pages, track photos, the app's lettering), l
 Change colors, photos and type there. `links.html` uses it too; the coach demo has its own `dashboard.css`.
 
 GitHub Pages runs Jekyll, which skips folders starting with `_`, so this folder is never published.
+
+Phone pictures (`img/app-*.webp`, `img/f/*.webp`, 800x1658) already hold the whole iPhone and are see-through
+around it, so the CSS adds only size and a shadow. They are made outside this repo from app captures.
+`img/f/web-*.webp` are pictures of `coach.html`. Which picture goes with which feature, and its alt text, is in
+`pages_ex.py`. After new pictures, bump `V` in `chrome.py` and build.

@@ -6,15 +6,15 @@ so any item can be linked to directly.
 """
 from html import escape as e
 
-PHONE = '<figure class="ex-shot"><div class="phone"><img src="{src}" width="520" height="1127" loading="lazy" alt="{alt}"></div></figure>'
-WEB = '<figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="{src}" width="1100" height="739" loading="lazy" alt="{alt}"></div></figure>'
+PHONE = '<figure class="ex-shot"><div class="phone"><img src="{src}" width="800" height="1658" loading="lazy" alt="{alt}"></div></figure>'
+WEB = '<figure class="ex-shot ex-web"><div class="browser"><span aria-hidden="true"></span><img src="{src}" width="1760" height="1182" loading="lazy" alt="{alt}"></div></figure>'
 
 
 def shot(img, alt):
     if not img:
         return ''
     tpl = WEB if img.startswith('web-') else PHONE
-    return tpl.format(src=f'img/f/{img}.webp', alt=e(alt))
+    return tpl.format(src=f'img/{img}.webp' if img.startswith('app-') else f'img/f/{img}.webp', alt=e(alt))
 
 
 def explorer(items, label, search=False, total_word='items'):

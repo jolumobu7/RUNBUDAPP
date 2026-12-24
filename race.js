@@ -120,7 +120,7 @@
   // The share picture is drawn on the phone. Nothing is sent to RunBud.
   $('.race-share').addEventListener('click', async () => {
     const photo = new Image();
-    photo.src = 'img/looks/track-wide.webp';
+    photo.src = 'img/looks/track-phone.webp';
     await Promise.all([photo.decode().catch(() => 0), document.fonts.load('80px "RB Night"').catch(() => 0)]);
     const c = document.createElement('canvas'), x = c.getContext('2d');
     c.width = 1080; c.height = 1350;

@@ -9,15 +9,62 @@ P = pathlib.Path(__file__).parent / 'pages'
 
 # Screenshot for each feature (files in img/f/). Web ones come from the coach dashboard demo.
 IMG = {
-    'today': 'today', 'runbud-coach': 'runbud-coach', 'plan': 'plan', 'session': 'session', 'timer': 'timer',
+    # app screens
+    'today': 'app-today', 'runbud-coach': 'app-coach', 'plan': 'app-log', 'session': 'session', 'timer': 'timer',
     'strength': 'strength', 'stretch': 'stretch', 'meets': 'meets', 'checkin': 'checkin', 'readiness': 'readiness',
-    'injuries': 'injuries', 'sleep': 'sleep', 'hydration': 'hydration', 'widgets': 'hydration', 'fueling': 'fueling',
-    'mental': 'mental', 'insights': 'insights', 'review': 'review', 'results': 'results', 'tests': 'tests',
-    'tables': 'tables', 'watch': 'watch', 'join': 'join', 'sharing': 'join', 'post': 'post', 'groups': 'web-athletes', 'insights': 'web-dashboard', 'board': 'web-athletes', 'encryption': 'post', 'access': 'join', 'tools': 'web-dashboard', 'calendar': 'web-plan', 'care': 'web-athletes', 'parents': 'join', 'meetday': 'web-plan', 'leaderboards': 'web-athletes', 'timer': 'post', 'roster': 'web-athletes',
-    'hub': 'web-dashboard', 'selfcoached': 'join', 'goals': 'goals', 'chats': 'web-messages', 'safety': 'chats',
-    'report': 'web-messages', 'school-create': 'school-create', 'school-review': 'school-review', 'guide': 'guide',
+    'learn': 'app-learn', 'injuries': 'injuries', 'sleep': 'sleep', 'hydration': 'app-hydration', 'widgets': 'app-hydration',
+    'fueling': 'fueling', 'mental': 'mental', 'insights': 'app-insights', 'review': 'review', 'results': 'results',
+    'predict': 'predict', 'tests': 'tests', 'tables': 'tables', 'watch': 'watch', 'join': 'join', 'sharing': 'join',
+    'post': 'post', 'encryption': 'post', 'split-timer': 'post', 'access': 'join', 'parents': 'join', 'selfcoached': 'join',
+    'goals': 'goals', 'safety': 'chats', 'school-create': 'school-create', 'school-review': 'school-review', 'guide': 'guide',
     'email': 'email', 'schools-match': 'schools-match', 'scholarships': 'scholarships', 'forum': 'forum',
-    'profile': 'profile', 'reminders': 'reminders', 'backup': 'backup', 'shoes': 'shoes', 'shop': 'shop', 'delete': 'delete',
+    'profile': 'profile', 'notifications': 'reminders', 'reminders': 'reminders', 'backup': 'backup', 'shoes': 'shoes', 'delete': 'delete',
+    # coach dashboard
+    'groups': 'web-athletes', 'team-insights': 'web-dashboard', 'board': 'web-athletes', 'tools': 'web-dashboard', 'calendar': 'web-plan',
+    'care': 'web-athletes', 'meetday': 'web-plan', 'leaderboards': 'web-athletes', 'roster': 'web-athletes', 'hub': 'web-dashboard',
+    'chats': 'web-messages', 'report': 'web-messages',
+}
+# What each picture shows, for people who can't see it.
+ALT = {
+    'app-today': 'The Today screen: speed endurance, 3 by 300 meters and 2 by 150 meters, with a Start workout button, the week and the full workout below.',
+    'app-coach': 'The RunBud Coach screen: goal 46.90 in the 400 meters, fitness now 47.80, a realistic range of 45.89 to 47.06, and the season phases.',
+    'app-log': 'The Log screen on Plan: this week day by day, with tempo, runs and squats and jumps marked done.',
+    'app-learn': 'The Learn tab, with a strength guide called Lift for your event and a tip for today.',
+    'app-hydration': 'The Hydration screen: 64 of 127 ounces today, buttons to add 8 ounces or a bottle, and electrolyte choices.',
+    'app-insights': 'The Insights screen: Ready to train, a score of 73 out of 100, what to watch today and a three-week sleep graph.',
+    'session': 'The Log a session screen: the date, quick starts, and types from easy run to rest.',
+    'timer': 'The rep and lap timer, ready at 0.0, with a Start rep button, two minutes of rest and a 200 meter rep distance.',
+    'strength': 'Strength by event: two workouts of 45 to 60 minutes, one for lower power and one for upper body and core.',
+    'stretch': 'The Stretching screen on Warm-up, with a list of dynamic stretches to tick off.',
+    'meets': 'The Meets screen: Lakeside Invitational in 16 days, a check on the meet plan and the best times to race.',
+    'checkin': 'The daily check-in: hours slept, then soreness, energy, mood and sleep quality from 1 to 5.',
+    'readiness': 'Insights on Readiness: Ready to train, a score of 73 out of 100 and what to watch today.',
+    'injuries': 'Injuries and recovery: muscle injuries such as hamstring strain and calf strain, with tabs for other kinds.',
+    'sleep': 'The Sleep screen: to wake at 7:00 AM, go to sleep at 10:00 PM, 11:30 PM or 1:00 AM.',
+    'fueling': 'The Fuel screen, with breakfast ideas such as a breakfast sandwich and oatmeal with fruit.',
+    'mental': 'Mental training, with guided sessions such as Breath Focus and Body Scan.',
+    'review': 'The weekly review: 36 percent done so far, load compared with last week and average sleep of 7.7 hours.',
+    'results': 'The Add a result screen: race or time trial, the event, the mark, the place and the kind of track.',
+    'predict': 'Race predictions: 47.89 for the 400 meters with medium confidence, a range and a graph of past predictions.',
+    'tests': 'The Tests screen, with flying sprints, reaction, jumps and lift tests to pick from.',
+    'tables': 'The Log screen on Tables: weekly totals of sessions done, planned minutes and minutes.',
+    'watch': 'The Log screen on Watch, with a switch for each thing RunBud reads, such as runs, resting heart rate and sleep.',
+    'join': 'The Team tab: an I coach myself switch, a team, a box for a team code, and Create a team.',
+    'post': 'The Plan a workout screen: the date, quick starts and types of workout, with a Save plan button.',
+    'goals': 'The Race goal screen: the event, a goal mark, which race it is for and a plan to get there.',
+    'chats': 'The Messages screen, with a note that chats with a coach can be seen by all coaches and school administrators.',
+    'school-create': 'The Create a school account screen, asking for the school name.',
+    'school-review': 'The School administrators screen, which says what administrators can and cannot see, with a button to create a school account.',
+    'guide': 'The recruiting guide, with a coach email maker, school matching, scholarships and a step-by-step plan.',
+    'email': 'The first step of the coach email maker: name, graduation year, grade, email and phone.',
+    'schools-match': 'Match schools, with links to school matching, NCAA performance lists and high school rankings.',
+    'scholarships': 'The Scholarships screen, explaining athletic aid in Division I, Division II, NAIA and junior college.',
+    'forum': 'The Health forum rules, with an I agree button.',
+    'profile': 'The Look screen from Profile: three looks, a row of colors and track photos for the background.',
+    'reminders': 'Reminders and team notifications in Profile, with a switch for each one.',
+    'backup': 'Sync and backup in Profile, showing that the log is in sync, with a Sync now button.',
+    'shoes': 'The Shoes screen: trainers at 280 of 400 miles, and a form to add a pair.',
+    'delete': 'The end of the Profile tab, with Sign out and Delete account.',
 }
 WEB_ALT = {
     'web-athletes': 'The coach hub athletes table: each athlete with event group, sessions done, load, sleep, soreness and best mark.',
@@ -28,7 +75,7 @@ WEB_ALT = {
 
 
 def alt_for(img, title):
-    return WEB_ALT.get(img, f'The {title} screen in RunBud.')
+    return WEB_ALT.get(img) or ALT.get(img, f'The {title} screen in RunBud.')
 
 
 def features_body(APP_STORE):
@@ -86,8 +133,8 @@ def convert(body, label, img_map, labels):
 
 def athletes_body(src):
     return convert(src, 'For athletes', {
-        'today': 'today', 'ways': 'join', 'runbud-coach': 'runbud-coach', 'log': 'session', 'recovery': 'checkin',
-        'progress': 'insights', 'sharing': 'join', 'more': 'guide', 'privacy': 'watch',
+        'today': 'app-today', 'ways': 'join', 'runbud-coach': 'app-coach', 'log': 'session', 'recovery': 'checkin',
+        'progress': 'app-insights', 'sharing': 'join', 'more': 'guide', 'privacy': 'watch',
     }, {
         'today': 'Your day', 'ways': 'With or without a coach', 'runbud-coach': 'RunBud Coach', 'log': 'Logging',
         'recovery': 'Recovery', 'progress': 'Progress', 'sharing': 'Teams and sharing', 'more': 'Learn and recruiting', 'privacy': 'Privacy',
