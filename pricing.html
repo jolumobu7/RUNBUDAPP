@@ -93,11 +93,23 @@
       .pricing:has(#bill-month:checked) .when-month { display: inline; }
       .pricing:has(#bill-month:checked) .when-year { display: none; }
       .pr-fine { text-align: center; color: var(--ink-2); font-size: .92rem; margin-top: 1rem; }
-      .founders { margin-top: 2.5rem; background: var(--orange); color: var(--orange-ink); border-radius: var(--r-lg); padding: clamp(1.4rem, 3vw, 2rem); }
-      .founders h2 { border: 0; margin: 0 0 .6rem; padding: 0; color: var(--orange-ink); }
-      .founders ul { margin: 0; padding-left: 1.1rem; }
-      .founders li { margin-bottom: .4rem; }
-      .founders a { color: inherit; }
+      .teams { margin-top: 4rem; }
+      .teams-head { max-width: 44rem; }
+      .teams h2 { border: 0; margin: 0 0 .5rem; padding: 0; }
+      .trial { margin: 1.4rem 0 0; background: var(--orange); color: var(--orange-ink); border-radius: var(--r-lg); padding: clamp(1.4rem, 3vw, 2.2rem); }
+      .trial h3 { margin: 0 0 .3rem; font-size: 1.6rem; color: inherit; }
+      .trial p { max-width: 40rem; margin: 0 0 1rem; }
+      .trial .btn { background: #0b0b0f; color: #fff; }
+      .trial .trial-how { margin: .9rem 0 0; font-size: .94rem; }
+      .policy ul.plans { max-width: none; list-style: none; margin: 1.6rem 0 0; padding: 0; }
+      .policy .plans li { margin: 0; max-width: none; }
+      .plans li:first-child { border-top: 0; }
+      .plans li { display: grid; grid-template-columns: 9rem 14rem 1fr; gap: 1rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--line); }
+      .plans h3, .plans p { margin: 0; }
+      .plans .pp { font: 800 1.7rem/1 var(--font-display); }
+      .plans .pp small { font: 400 .95rem var(--font-body); opacity: .8; }
+      .early { margin: 2.5rem 0 0; padding: 1.1rem 1.3rem; border: 1px solid var(--line); border-radius: var(--r-lg); }
+      @media (max-width: 760px) { .plans li { grid-template-columns: 1fr; gap: .35rem; } }
       .cmp-wrap { overflow-x: auto; }
       .compare { width: 100%; border-collapse: collapse; margin: 1rem 0 0; font-size: .97rem; }
       .compare th, .compare td { text-align: left; padding: .7rem .6rem; border-bottom: 1px solid var(--line); vertical-align: middle; }
@@ -151,14 +163,28 @@
       </div>
       <p class="pr-fine">US prices. The App Store shows your local price before you pay. Billed through your Apple Account.</p>
 
-      <aside class="founders" aria-labelledby="founders-title">
-        <h2 id="founders-title">Founding athletes</h2>
-        <ul>
-          <li><strong>Had an account before Pro?</strong> Every Pro feature is yours free through January 31, 2027. Nothing to do.</li>
-          <li><strong>Founder code:</strong> the first 100 athletes to redeem one get a free month of Pro. Codes go out on our <a href="https://www.instagram.com/myrunbud">Instagram</a> and <a href="https://www.tiktok.com/@myrunbud">TikTok</a>; redeem on the Pro screen (Have a founder code?).</li>
-          <li><strong>Founding price:</strong> early athletes will be offered a lower price for their first year.</li>
+      <section class="teams" id="teams" aria-labelledby="teams-title">
+        <div class="teams-head">
+          <h2 id="teams-title">For teams and schools</h2>
+          <p>Team tools are free for every coach and athlete: workouts, messages, calendar, attendance and the coach hub. A team plan adds RunBud Pro for every athlete on the team, with no limit on staff.</p>
+        </div>
+        <div class="trial">
+          <h3>Try it free for a month</h3>
+          <p>The head coach starts it in one tap and the whole team has Pro for 30 days. No card, and it ends by itself. One free month per team.</p>
+          <a class="btn" href="/app/">Open your team</a>
+          <p class="trial-how">In RunBud: Team, your team, then Team plan. It's on the web app today and in the next iPhone update.</p>
+        </div>
+        <ul class="plans">
+          <li><h3>Season pass</h3><p class="pp">$99<small> for 3 months</small></p><p>Up to 25 athletes. One season, nothing to cancel.</p></li>
+          <li><h3>Coach</h3><p class="pp">$199<small> a year</small></p><p>Up to 25 athletes, or $19.99 a month. One coach and a training group.</p></li>
+          <li><h3>Team</h3><p class="pp">$399<small> a year</small></p><p>Up to 75 athletes, or $49.99 a month. A full high school or club team.</p></li>
+          <li><h3>School</h3><p class="pp">Ask us</p><p>Up to 250 athletes across every team at a school.</p></li>
+          <li><h3>Department</h3><p class="pp">$2,999<small> a year and up</small></p><p>College departments and districts.</p></li>
         </ul>
-      </aside>
+        <p class="pr-fine">Team plans are paid by invoice. Email <a href="mailto:support@myrunbud.com?subject=Team%20plan">support@myrunbud.com</a> with your team's name and how many athletes you have.</p>
+      </section>
+
+      <p class="early"><strong>Had an account before Pro launched?</strong> Every Pro feature is yours free through January 31, 2027. Nothing to do.</p>
 
       <h2 class="cmp-title">What each plan includes</h2>
       <div class="cmp-wrap">
@@ -171,6 +197,7 @@
           <tr><th scope="row">Insights: load, rep ratings, weekly review, sleep</th><td>Readiness</td><td class="pro-col">All tabs</td></tr>
           <tr class="grp"><th scope="rowgroup" colspan="3">Teams</th></tr>
           <tr><th scope="row">Teams, messages, meets and calendars</th><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
+          <tr><th scope="row">Pro for the whole team</th><td>Free for a month</td><td class="pro-col">Team plan</td></tr>
           <tr><th scope="row">Coach, trainer and school tools</th><td>Free for staff</td><td class="pro-col">Free for staff</td></tr>
           <tr class="grp"><th scope="rowgroup" colspan="3">Racing</th></tr>
           <tr><th scope="row">Race prediction with confidence</th><td><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td><td class="pro-col"><svg class="ck" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr">Yes</span></td></tr>
