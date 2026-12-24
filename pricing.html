@@ -73,6 +73,10 @@
       .bill-switch { border: 0; margin: 1.8rem auto 1.4rem; padding: 4px; display: flex; width: max-content; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
       .bill-switch input { position: absolute; opacity: 0; pointer-events: none; }
       .bill-switch label { padding: .55rem 1.2rem; border-radius: 999px; cursor: pointer; font-weight: 600; display: inline-flex; gap: .5rem; align-items: center; }
+      .bill-switch a { padding: .55rem 1.1rem; border-radius: 999px; font-weight: 600; display: inline-flex; gap: .4rem; align-items: center; color: inherit; text-decoration: none; }
+      .bill-switch a:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+      .bill-switch a:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+      @media (max-width: 420px) { .bill-switch label, .bill-switch a { padding-inline: .8rem; } .bill-switch .save { font-size: .7rem; padding-inline: .35rem; } }
       .bill-switch input:checked + label { background: var(--ink); color: var(--paper); }
       .bill-switch input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: 2px; }
       .save { background: var(--orange); color: var(--orange-ink); font-size: .78rem; padding: .1rem .45rem; border-radius: 999px; }
@@ -151,6 +155,7 @@
         <legend class="sr">Billing</legend>
         <input type="radio" name="bill" id="bill-month" value="month"><label for="bill-month">Monthly</label>
         <input type="radio" name="bill" id="bill-year" value="year" checked><label for="bill-year">Yearly <span class="save">Save 37%</span></label>
+        <a href="#teams">Teams <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </fieldset>
 
       <div class="tiers">
