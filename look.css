@@ -110,6 +110,8 @@ html .hero-card h1, html .hero-card.orange h1 { font-size: clamp(1.9rem, 4vw, 3.
 .hero-card.orange .btn { background: #fff; color: #0b0b0f; border-color: transparent; }
 .hero-card.orange .btn-quiet, .hero-card.orange .btn-ghost-lane { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .45); }
 .hero-card .runner-hero { filter: none; }
+/* Keep the runner's head clear of the menu bar. */
+@media (min-width: 861px) { .hero-card .runner-hero { height: 102%; } }
 .hero-card.orange .lede { color: #e5e5ea; }
 html .hero-card .roster-card h2 { font-size: 1.05rem !important; }
 .card, .steps li, .vis-wrap { border-radius: 18px; }
