@@ -3,8 +3,8 @@
 // Nothing secret is in this file: the Firebase web settings are the same ones every RunBud app uses.
 import {
   initializeApp, getAuth, onAuthStateChanged, GoogleAuthProvider, OAuthProvider, signInWithPopup,
-  signInWithEmailAndPassword, signOut, getFunctions, httpsCallable,
-} from './fb.js';
+  signInWithEmailAndPassword, signOut, sendEmailVerification, getFunctions, httpsCallable,
+} from './fb.js?v=20261224a';
 
 const app = initializeApp({
   apiKey: 'AIzaSyA5tnGMullOJazaZsh-1EL_Ws0S4M42R7A',
@@ -31,12 +31,31 @@ $('apple').onclick = () => { const p = new OAuthProvider('apple.com'); p.addScop
 $('emailform').onsubmit = (e) => { e.preventDefault(); signInWithEmailAndPassword(auth, $('email').value, $('password').value).catch(showSignInError); };
 $('signout').onclick = () => signOut(auth);
 $('refresh').onclick = () => load(true);
+
+// The server only opens for a verified email, so an unverified account gets a way to fix that here.
+$('sendverify').onclick = async () => {
+  $('sendverify').disabled = true;
+  try {
+    await sendEmailVerification(auth.currentUser, { url: 'https://www.myrunbud.com/admin/' });
+    $('verifynote').textContent = `Sent to ${auth.currentUser.email}. Open the link in it (check spam too), then press "I've verified it".`;
+  } catch (e) {
+    $('verifynote').textContent = e?.code === 'auth/too-many-requests' ? 'Too many tries. Wait a few minutes, then send it again.' : `Couldn’t send it: ${e?.message || e}`;
+  }
+  setTimeout(() => { $('sendverify').disabled = false; }, 15000);
+};
+$('checkverify').onclick = async () => {
+  await auth.currentUser.reload().catch(() => {});
+  if (!auth.currentUser.emailVerified) { $('verifynote').textContent = 'Not verified yet. Open the link in the email first.'; return; }
+  await auth.currentUser.getIdToken(true); // the sign-in the server sees has to say "verified"
+  load(true);
+};
 function showSignInError(e) { $('signinerror').textContent = e?.code === 'auth/popup-closed-by-user' ? '' : 'That sign-in didn’t work. Try again.'; }
 
 onAuthStateChanged(auth, (user) => {
   $('signin').hidden = !!user;
   $('actions').hidden = !user;
   $('board').hidden = !user;
+  $('verify').hidden = true;
   clearInterval(timer);
   if (!user) { $('board').innerHTML = ''; $('updated').textContent = 'Private. Only RunBud admins can see this page.'; return; }
   load(false);
@@ -47,6 +66,7 @@ setInterval(() => { if (data) $('updated').textContent = `Updated ${ago(data.at)
 
 async function load(force) {
   $('pageerror').textContent = '';
+  $('verify').hidden = true;
   $('updated').textContent = 'Getting the latest numbers…';
   try {
     data = await call('adminDashboard', { force });
@@ -54,8 +74,20 @@ async function load(force) {
     $('updated').textContent = `Updated ${ago(data.at)}`;
   } catch (e) {
     $('updated').textContent = '';
+    if (e?.code === 'functions/permission-denied') {
+      const user = auth.currentUser;
+      await user?.reload().catch(() => {});
+      const fresh = await user?.getIdTokenResult().catch(() => null);
+      // Verified since this sign-in was issued: renew it and try once more.
+      if (user?.emailVerified && fresh?.claims.email_verified !== true) { await user.getIdToken(true); return load(true); }
+      if (user && !user.emailVerified) {
+        $('verifywho').textContent = user.email || 'This account';
+        $('verify').hidden = false;
+        return;
+      }
+    }
     $('pageerror').textContent = e?.code === 'functions/permission-denied'
-      ? 'Only the RunBud owner account can open this page. Sign out and sign in with that account.'
+      ? `You’re signed in as ${auth.currentUser?.email || 'another account'}. Only the RunBud owner account can open this page. Sign out and sign in with that account.`
       : `Couldn’t load the numbers: ${e?.message || e}`;
   }
 }

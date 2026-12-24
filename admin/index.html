@@ -15,9 +15,9 @@
   </script>
   <title>RunBud numbers</title>
   <link rel="icon" href="../RunBudAppLogo.png">
-  <link rel="stylesheet" href="../styles.css?v=20261217f">
+  <link rel="stylesheet" href="../styles.css?v=20261224c">
   <link rel="stylesheet" href="admin.css?v=20261221a">
-  <script type="module" src="admin.js?v=20261221a"></script>
+  <script type="module" src="admin.js?v=20261224a"></script>
 </head>
 <body class="admin">
   <main id="main" class="admin-wrap">
@@ -45,6 +45,16 @@
         <button class="btn btn-quiet" type="submit">Sign in with email</button>
       </form>
       <p class="error" id="signinerror" role="alert"></p>
+    </section>
+
+    <section id="verify" class="panel" hidden>
+      <h2>Verify your email first</h2>
+      <p><strong id="verifywho"></strong> hasn't been verified. This page only opens for the RunBud owner account with a verified email, so nobody can get in by signing up with your address.</p>
+      <div class="btn-row">
+        <button class="btn" id="sendverify" type="button">Send me the email</button>
+        <button class="btn btn-quiet" id="checkverify" type="button">I've verified it</button>
+      </div>
+      <p class="muted" id="verifynote" role="status"></p>
     </section>
 
     <p class="error" id="pageerror" role="alert"></p>

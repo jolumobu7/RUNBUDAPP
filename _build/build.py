@@ -82,6 +82,7 @@ for name, html in pages.items():
     if name == 'index.html':
         extra += '  <script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@graph': [ORG, APP]}) + '</script>\n'
     html = html.replace('  <link rel="icon"', extra + '  <link rel="icon"', 1)
+    html = re.sub(r'(src="/?img/(?:app-|f/)[\w-]+\.webp)"', rf'\1?v={V}"', html)
     (SITE / name).write_text(html)
     print('wrote', name)
 

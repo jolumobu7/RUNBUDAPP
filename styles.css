@@ -224,9 +224,23 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Phone mock (RunBud 2.0 Today screen, built in HTML) ---------- */
 .phone {
-  width: min(100%, 330px); margin-inline: auto;
-  background: #000; border-radius: 46px; padding: 12px;
-  box-shadow: 0 0 0 2px #2a3550, 0 30px 60px -20px rgba(0, 0, 0, 0.55);
+  position: relative; isolation: isolate; width: min(100%, 330px, var(--phone-fit)); margin-inline: auto;
+  --phone-fit: calc((100vh - var(--header-h) - 4rem) / 2.12);
+  aspect-ratio: 417 / 884; border-radius: 16.8% / 7.92%;
+  /* Titanium edge: lit on the left and right rails, darker across the front. */
+  background: linear-gradient(90deg, #8e8d8a 0, #cfcdc8 0.7%, #6d6c69 1.6%, #55544f 50%, #6d6c69 98.4%, #cfcdc8 99.3%, #7f7e7b 100%);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55), 0 8px 20px -8px rgba(0, 0, 0, 0.35);
+}
+.phone::before { content: ""; position: absolute; z-index: 0; inset: 0.5% 1.05%; background: #050506; border-radius: 16% / 7.5%; }
+/* Side buttons: action, volume up, volume down, and the side button. */
+.phone::after {
+  content: ""; position: absolute; z-index: -1; inset: 0 -0.75%; border-radius: 1px;
+  background:
+    linear-gradient(#a3a19d, #6a6965) 0 17.2% / 3% 3.6%,
+    linear-gradient(#a3a19d, #6a6965) 0 25.6% / 3% 7%,
+    linear-gradient(#a3a19d, #6a6965) 0 35% / 3% 7%,
+    linear-gradient(#a3a19d, #6a6965) 100% 31.5% / 3% 11.4%;
+  background-repeat: no-repeat;
 }
 .screen {
   background: #f2f2f4; color: #0b0b0f; border-radius: 36px; overflow: hidden;
@@ -443,14 +457,12 @@ details p { color: var(--ink-2); }
 }
 
 /* ---------- Real app screenshots in a phone frame ---------- */
-.phone img { width: 100%; height: auto; border-radius: 36px; background: #f2f2f4; }
+.phone img { position: absolute; z-index: 1; left: 2.88%; top: 1.81%; width: 94.24%; height: 96.38%; object-fit: cover; border-radius: 14% / 6.46%; background: #f2f2f4; }
 .hero .phone { transform: rotate(2deg); }
 .screens { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(220px, 260px); gap: 1.5rem; overflow-x: auto; padding: 0.5rem 0.25rem 1.25rem; scroll-snap-type: x mandatory; scrollbar-width: thin; }
 .screens { list-style: none; margin: 0; }
 .screens li { scroll-snap-align: start; }
 .screens figure { margin: 0; }
-.screens .phone { padding: 9px; border-radius: 38px; }
-.screens .phone img { border-radius: 30px; }
 .screens figcaption { margin-top: 1rem; }
 .screens figcaption b { display: block; font: 800 1.25rem/1.15 var(--font-display); }
 .screens figcaption span { color: var(--ink-2); font-size: 0.95rem; }
@@ -598,11 +610,11 @@ details p { color: var(--ink-2); }
 .panel-dark .inputs li:last-child { border-bottom-color: rgba(255, 255, 255, 0.85); }
 .panel-dark .inputs span { color: #c7c7cc; }
 .panel-dark .inputs { margin-top: 1.75rem; }
-.phones-pair { position: relative; min-height: 560px; }
-.phones-pair .phone { position: absolute; width: 58%; }
-.phones-pair .p-back { right: 0; top: 0; transform: rotate(4deg); opacity: 0.96; }
+.phones-pair { position: relative; min-height: 640px; }
+.phones-pair .phone { position: absolute; width: min(56%, 285px); }
+.phones-pair .p-back { right: 3%; top: 0; transform: rotate(4deg); opacity: 0.96; }
 .phones-pair .p-front { left: 2%; top: 70px; transform: rotate(-3deg); }
-@media (max-width: 820px) { .phones-pair { min-height: 0; display: flex; gap: 1rem; } .phones-pair .phone { position: static; width: 50%; transform: none; } }
+@media (max-width: 820px) { .phones-pair { min-height: 0; display: flex; gap: 1rem; } .phones-pair .phone { position: relative; inset: auto; width: 50%; transform: none; } }
 
 /* Orange panel (event groups) */
 .panel-orange {
@@ -791,7 +803,7 @@ details p { color: var(--ink-2); }
 .ex-panel .split { grid-template-columns: 1fr; }
 .ex-panel details summary { padding-right: 2rem; }
 .ex-shot { margin: 0; width: 270px; position: sticky; top: calc(var(--header-h) + 1.5rem); }
-.ex-shot .phone { width: 100%; }
+.ex-shot .phone { width: min(100%, var(--phone-fit)); }
 .ex-web { width: 100%; grid-column: 1 / -1; position: static; }
 .browser { border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: #0b0b0c; box-shadow: 0 30px 60px -30px rgba(0, 40, 120, 0.45); }
 .browser span { display: block; height: 28px; background: linear-gradient(90deg, #ff5f57 0 10px, transparent 10px 18px, #febc2e 18px 28px, transparent 28px 36px, #28c840 36px 46px, transparent 46px) 14px 9px / 46px 10px no-repeat, #1c1c1e; }
@@ -938,3 +950,22 @@ details p { color: var(--ink-2); }
 .about-top .lede { max-width: 58ch; }
 .about-top .split { margin-top: clamp(2rem, 5vw, 3.5rem); }
 .about-top .split h2 { font-size: clamp(1.7rem, 3vw, 2.2rem); margin-bottom: 0.75rem; }
+.section.about-look { padding-bottom: 0; }
+.look-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.about-look .swatches { margin-top: 2rem; }
+.about-look h3 { margin: clamp(2rem, 4vw, 3rem) 0 0; }
+.about-look .section-head + h3 { margin-top: 0; }
+.about-look .logo-grid, .theme-cards { margin-top: 1rem; }
+.about-look .logo-tile img { max-height: 110px; min-height: 0; border-radius: 22px; }
+.about-look .logo-tile img[src*="logo-"], .about-look .logo-tile img[src*="mark-on"], .about-look .logo-tile img[src*="wordmark"] { border-radius: 0; }
+.about-look .logo-tile img[src*="mark-on"] { height: 90px; }
+.about-look .logo-tile img[src*="wordmark"] { max-height: 56px; }
+.about-look figcaption a { color: inherit; margin-left: 0.4rem; }
+.theme-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.theme-card { border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.5rem; }
+.theme-card h4 { margin: 0 0 0.75rem; font: 800 1.3rem/1.1 var(--font-display); color: inherit; }
+.theme-card ul { list-style: none; margin: 0; padding: 0; }
+.theme-card li { display: flex; align-items: center; gap: 0.75rem; padding: 0.35rem 0; }
+.theme-card li span { width: 2rem; height: 2rem; border-radius: 50%; border: 1px solid rgba(128, 128, 128, 0.45); flex: none; }
+.theme-card code { margin-left: auto; font-size: 0.9rem; }
+@media (max-width: 700px) { .about-look .logo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .about-look .look-3 { grid-template-columns: 1fr; } .about-look .logo-tile { padding: 1.1rem; gap: 1rem; } .theme-cards { grid-template-columns: 1fr; } }
