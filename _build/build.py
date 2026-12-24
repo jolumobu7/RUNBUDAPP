@@ -1,6 +1,7 @@
 import json
 import pathlib
-from chrome import page, APP_STORE, V
+import re
+from chrome import page, APP_STORE, V, ANALYTICS
 from explorer import SCRIPT as EX_SCRIPT
 import pages_ex
 
@@ -90,3 +91,9 @@ LISTED = [n for n in pages if n not in ('404.html', 'account.html', 'delete-acco
     + ''.join(f'  <url><loc>{url(n)}</loc></url>\n' for n in LISTED) + '</urlset>\n')
 (SITE / 'robots.txt').write_text(f'User-agent: *\nDisallow: /admin/\nDisallow: /_build/\n\nSitemap: {BASE}sitemap.xml\n')
 print('wrote sitemap.xml, robots.txt')
+
+# Hand-edited pages get the same analytics tag.
+for hand in ['links.html', 'coach.html']:
+    f = SITE / hand
+    t = re.sub(r'\n[ ]*<script defer src="https://static.cloudflareinsights.com/beacon.min.js"[^\n]*</script>', '', f.read_text())
+    f.write_text(t.replace('\n</head>', ANALYTICS + '\n</head>', 1))

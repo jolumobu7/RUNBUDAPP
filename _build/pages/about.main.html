@@ -1,5 +1,34 @@
 
-    <section class="founder">
+    <section class="about-top" aria-labelledby="about-h">
+      <div class="wrap">
+        <h1 id="about-h">About RunBud</h1>
+        <p class="lede">RunBud is a training app for track and field. It keeps your workouts, marks, recovery and team in one place, whether you follow a coach's plan or train on your own.</p>
+        <div class="btn-row">
+          <a class="btn" href="account.html?new=1">Create a free account</a>
+          <a class="btn btn-quiet" href="{APP_STORE}">Get the app on iPhone</a>
+        </div>
+        <p class="small">On Android? <a href="app/">Use RunBud in your browser</a> with the same account.</p>
+        <div class="split">
+          <div>
+            <h2>Why it exists</h2>
+            <p>RunBud started with a high school athlete who had nobody to help him get the small details of track and field right. Once he did, he got a lot faster. The app puts those details where any athlete can find them.</p>
+            <p>The core is free, so cost never decides who gets to train well. RunBud works alongside coaches. It doesn't replace them.</p>
+          </div>
+          <div>
+            <h2>What's in it</h2>
+            <ul class="ticks">
+              <li>A training log for workouts, lifts, PRs and meets, with a rep timer</li>
+              <li>Guides for injuries, lifting, fueling, sleep and race day</li>
+              <li>Teams, so coaches can post workouts and athletes choose what to share</li>
+              <li>RunBud Pro, an optional upgrade with RunBud Coach, full race predictions, goal checks and Insights</li>
+            </ul>
+            <p class="small" style="margin-top:1rem"><a href="features.html">See every feature</a> or read <a href="brand.html">our mission</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="founder" id="founder">
       <div class="wrap founder-grid">
         <div class="founder-photo">
           <img src="founder.jpg" alt="Jesufifunmi Olugbenga" width="440" height="550"
@@ -8,7 +37,7 @@
         </div>
         <div>
           <span class="status">Founder</span>
-          <h1 class="founder-name">Jesufifunmi Olugbenga</h1>
+          <h2 class="founder-name">Jesufifunmi Olugbenga</h2>
           <p class="lede">I study Cybersecurity Analytics and Operations at Penn State, with a minor in computer science. I founded RunBud, a training app for track and field athletes and their coaches, and I run it from product design through App Store release.</p>
           <dl class="facts">
             <div><dt>School</dt><dd>The Pennsylvania State University</dd></div>
@@ -166,9 +195,9 @@
               lanes.forEach(function (l) { l.hidden = f !== 'all' && (' ' + l.getAttribute('data-k') + ' ').indexOf(' ' + f + ' ') < 0; });
             });
           });
-          if (!('IntersectionObserver' in window)) { lanes.forEach(function (l) { l.classList.add('rz-seen'); }); return; }
+          if (!('IntersectionObserver' in window)) { lanes.forEach(function (l) { l.classList.add('seen'); }); return; }
           var io = new IntersectionObserver(function (es) {
-            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('rz-seen'); io.unobserve(e.target); } });
+            es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('seen'); io.unobserve(e.target); } });
           }, { rootMargin: '0px 0px -10% 0px' });
           lanes.forEach(function (l) { io.observe(l); });
         })();
