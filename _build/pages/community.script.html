@@ -42,8 +42,7 @@
           s.textContent = " " + (n === 1 ? unit.slice(0, -1) : unit);
           out.appendChild(s);
         });
-        document.querySelector("[data-total-n]").textContent = total.toLocaleString();
-        document.querySelector("[data-total]").hidden = !total;
+        if (total) document.querySelector("[data-total]").textContent = total.toLocaleString() + " followers across all platforms";
         stamp();
       })
       .catch(function () {});

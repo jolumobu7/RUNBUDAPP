@@ -79,8 +79,7 @@
     </section>
 
     <section class="wrap com-social" aria-labelledby="social-h">
-      <h2 id="social-h">Following along</h2>
-      <p class="com-total" data-total hidden><strong data-total-n></strong> across every account</p>
+      <h2 id="social-h" data-total>Follow RunBud</h2>
       <ul class="com-nets">
           <li><a href="https://www.instagram.com/myrunbud" rel="me noopener" target="_blank" data-net="instagram" data-unit="followers"><b>Instagram</b><span>@myrunbud</span><strong data-n></strong></a></li>
           <li><a href="https://www.tiktok.com/@myrunbud" rel="me noopener" target="_blank" data-net="tiktok" data-unit="followers"><b>TikTok</b><span>@myrunbud</span><strong data-n></strong></a></li>
@@ -208,8 +207,7 @@
           s.textContent = " " + (n === 1 ? unit.slice(0, -1) : unit);
           out.appendChild(s);
         });
-        document.querySelector("[data-total-n]").textContent = total.toLocaleString();
-        document.querySelector("[data-total]").hidden = !total;
+        if (total) document.querySelector("[data-total]").textContent = total.toLocaleString() + " followers across all platforms";
         stamp();
       })
       .catch(function () {});
