@@ -2,7 +2,8 @@
 
 Usage: followers.py MAIN_JSON LIVE_JSON OUT_JSON
 Starts from whichever file is newer, so a hand-made update on main always wins.
-LinkedIn and X can't be read without signing in, so they keep their last checked number.
+LinkedIn and X can't be read without signing in, and Instagram often refuses GitHub's servers.
+Those keep their last number, and "checked" says when each one was last really read.
 """
 import datetime, json, re, sys, urllib.request
 
@@ -12,7 +13,6 @@ PAGES = {
     "facebook": ("https://www.facebook.com/people/Run-Bud/61597832638063/", r'og:description" content="Run Bud\. ([\d,.]+[KM]?) followers?'),
     "threads": ("https://www.threads.com/@myrunbud", r'og:description" content="([\d,.]+[KM]?) Followers?'),
 }
-MANUAL = ("linkedin", "x")
 
 
 def number(text):
@@ -46,6 +46,8 @@ def main(main_path, live_path, out_path, get=fetch):
     files = [d for d in (load(main_path), load(live_path)) if d]
     base = max(files, key=lambda d: d["updated"])
     counts, read = dict(base["counts"]), 0
+    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    checked = {n: base.get("checked", {}).get(n, base["updated"]) for n in counts}
     for net, (url, pattern) in PAGES.items():
         try:
             found = re.search(pattern, get(url))
@@ -60,11 +62,9 @@ def main(main_path, live_path, out_path, get=fetch):
         print(f"{net}: {new}" + ("" if ok else f" looks out of date, keeping {old}"))
         read += 1
         if ok:
-            counts[net] = new
+            counts[net], checked[net] = new, now
     if not read:
         sys.exit("Nothing could be read, so the last counts stay up.")
-    now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    checked = base.get("checked") or {n: base["updated"] for n in MANUAL}
     with open(out_path, "w") as f:
         json.dump({"updated": now, "checked": checked, "counts": counts}, f, indent=2)
         f.write("\n")

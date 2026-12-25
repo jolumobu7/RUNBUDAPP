@@ -190,7 +190,7 @@
           .sort(function (a, b) { return Date.parse(b.updated) - Date.parse(a.updated); })[0];
         if (!d) return;
         seen = Date.parse(d.updated);
-        checked = d.checked ? Date.parse(d.checked.linkedin) : null;
+        checked = d.checked || {};
         var total = 0;
         document.querySelectorAll("[data-net]").forEach(function (a) {
           var n = d.counts[a.getAttribute("data-net")], out = a.querySelector("[data-n]");
@@ -217,7 +217,13 @@
   function stamp() {
     if (!seen) return;
     var text = "Follower counts checked " + ago(seen) + ".";
-    if (checked && seen - checked > 3600000) text += " LinkedIn and X last checked " + ago(checked) + ".";
+    var names = { instagram: "Instagram", tiktok: "TikTok", linkedin: "LinkedIn", facebook: "Facebook", threads: "Threads", x: "X" };
+    var old = Object.keys(names).filter(function (n) { return checked[n] && seen - Date.parse(checked[n]) > 3600000; });
+    if (old.length) {
+      var list = old.map(function (n) { return names[n]; }), last = list.pop();
+      var oldest = Math.min.apply(null, old.map(function (n) { return Date.parse(checked[n]); }));
+      text += " " + (list.length ? list.join(", ") + " and " : "") + last + " last checked " + ago(oldest) + ".";
+    }
     document.querySelector("[data-updated]").textContent = text;
   }
   load();
