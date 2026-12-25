@@ -73,7 +73,22 @@ ORG = {'@type': 'Organization', '@id': BASE + '#org', 'name': 'RunBud', 'url': B
 APP = {'@type': 'MobileApplication', 'name': 'RunBud: Track & Field Training', 'operatingSystem': 'iOS', 'applicationCategory': 'SportsApplication', 'url': BASE, 'installUrl': APP_STORE,
        'publisher': {'@id': BASE + '#org'}, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'USD'}}
 
+def two_part(html):
+    """Support, delete-account and policy pages: title, summary and contents on the left, the text on the right."""
+    m = re.search(r'<main id="main" class="policy">\s*<div class="wrap">', html)
+    if not m or '<h2' not in html[m.end():html.index('</main>')]:
+        return html
+    end = html.rindex('</div>', m.end(), html.index('</main>'))
+    body = html[m.end():end]
+    summary = body.find('<div class="policy-summary">')
+    start = body.index('</div>', summary) if summary >= 0 else 0
+    cut = body.index('<h2', start)
+    return (html[:m.end()].replace('<div class="wrap">', '<div class="wrap doc-two">') + '<div class="doc-side">' + body[:cut].rstrip()
+            + '\n      </div>\n      <div class="doc-main">\n      ' + body[cut:].rstrip() + '\n      </div>\n    ' + html[end:])
+
+
 for name, html in pages.items():
+    html = two_part(html)
     if name == '404.html':
         extra = '  <meta name="robots" content="noindex">\n'
     else:

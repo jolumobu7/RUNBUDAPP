@@ -27,9 +27,9 @@
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
   <link rel="preload" href="fonts/rb-night.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261224q">
-  <link rel="stylesheet" href="look.css?v=20261224q">
-  <script src="site.js?v=20261224q" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261224r">
+  <link rel="stylesheet" href="look.css?v=20261224r">
+  <script src="site.js?v=20261224r" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "22840dc8ac9743a88f283e2435dbbda0"}'></script>
 </head>
 <body>
@@ -40,17 +40,18 @@
         <img class="logo-light" src="img/brand/logo-ink.webp" alt="RunBud" width="88" height="34">
         <img class="logo-dark" src="img/brand/logo-white.webp" alt="" width="88" height="34">
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <div class="nav-links" id="nav-links">
-          <a href="athletes.html">Athletes</a>
-          <a href="coaches.html">Coaches</a>
-          <a href="features.html">Features</a>
-          <a href="pricing.html">Pricing</a>
-          <a href="community.html">Community</a>
-          <a href="about.html">About</a>
-          <a href="support.html">Support</a>
-          <a href="account.html">Sign in</a>
-        </div>
+      <nav class="nav-links" id="nav-links" aria-label="Main">
+        <a href="athletes.html">Athletes</a>
+        <a href="coaches.html">Coaches</a>
+        <a href="features.html">Features</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="community.html">Community</a>
+        <a href="about.html">About</a>
+        <a href="support.html">Support</a>
+        <a href="account.html" class="nav-in-menu">Sign in</a>
+      </nav>
+      <div class="nav-end">
+        <a class="nav-signin" href="account.html">Sign in</a>
         <a class="btn nav-cta" href="account.html?new=1">Create account</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -60,12 +61,11 @@
           <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
     <style>
       .tool { padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(3rem, 7vw, 5rem); }
-      .tool .wrap { max-width: 52rem; }
       .tool h1 { font-size: clamp(2.7rem, 7vw, 4.6rem); line-height: .95; margin-bottom: .8rem; text-wrap: balance; }
       .tool .lede { max-width: 56ch; color: var(--ink-2); }
       .tool h2 { font-size: clamp(1.7rem, 4vw, 2.3rem); margin: 2.6rem 0 .8rem; }
@@ -98,11 +98,13 @@
       .types li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
       .types b { font-family: var(--font-display); font-size: 1.35rem; display: block; }
     </style>
-  <main id="main" class="tool">
+  <main id="main" class="tool tool-quiz">
     <div class="wrap">
+      <div class="tool-in">
       <h1>Which 400m runner are you?</h1>
       <p class="lede">Five questions about how you race. You get your type, a race plan and one workout that fixes your weak spot.</p>
-
+      </div>
+      <div class="tool-out">
       <div id="quiz" hidden></div>
       <div id="result" hidden>
         <div class="res" id="res" tabindex="-1">
@@ -120,6 +122,7 @@
           <button class="btn btn-quiet" type="button" id="again">Take it again</button>
         </div>
         <p id="share-note" role="status" class="small"></p>
+      </div>
       </div>
       <aside class="tool-cta" aria-label="Get RunBud">
         <h2>Train for how you race</h2>

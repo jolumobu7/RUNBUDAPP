@@ -1,6 +1,6 @@
 """Shared head, header and footer for every page of myrunbud.com."""
 
-V = "20261224q"
+V = "20261224r"
 APP_STORE = "https://apps.apple.com/us/app/runbudapp/id6748336230"
 
 # Cloudflare Web Analytics (free, no cookies). Empty the token to take it off every page.
@@ -56,10 +56,11 @@ HEADER = """  <header class="site-header">
         <img class="logo-light" src="img/brand/logo-ink.webp" alt="RunBud" width="88" height="34">
         <img class="logo-dark" src="img/brand/logo-white.webp" alt="" width="88" height="34">
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <div class="nav-links" id="nav-links">
+      <nav class="nav-links" id="nav-links" aria-label="Main">
 {links}
-        </div>
+      </nav>
+      <div class="nav-end">
+        <a class="nav-signin" href="account.html"{signin}>Sign in</a>
         <a class="btn nav-cta" href="account.html?new=1">Create account</a>
         <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -69,7 +70,7 @@ HEADER = """  <header class="site-header">
           <svg class="icon-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           <svg class="icon-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 """
@@ -143,12 +144,12 @@ FOOTER = """  <footer class="site-footer">
 
 def page(title, desc, body, current=None, extra_head="", scripts=""):
     links = "\n".join(
-        f'          <a href="{href}"' + (' aria-current="page"' if key == current else "") + f">{label}</a>"
+        f'        <a href="{href}"' + (' class="nav-in-menu"' if key == "signin" else "") + (' aria-current="page"' if key == current else "") + f">{label}</a>"
         for href, label, key in NAV
     )
     return (
         HEAD.format(title=title, desc=desc, v=V, extra=extra_head, analytics=ANALYTICS)
-        + HEADER.format(links=links)
+        + HEADER.format(links=links, signin=' aria-current="page"' if current == "signin" else "")
         + body
         + FOOTER.format(app_store=APP_STORE, scripts=scripts)
     )

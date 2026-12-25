@@ -85,7 +85,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 .topbar {
   position: relative; z-index: 1;
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-  max-width: 1320px; margin: 0 auto; padding: 18px 24px 0;
+  padding: 18px clamp(18px, 4vw, 80px) 0;
 }
 .logo img { display: block; border-radius: 10px; }
 .pill {
@@ -123,7 +123,7 @@ svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width:
 }
 
 /* Layout */
-.dash { position: relative; z-index: 1; max-width: 1320px; margin: 0 auto; padding: 8px 24px 40px; }
+.dash { position: relative; z-index: 1; padding: 8px clamp(18px, 4vw, 80px) 40px; }
 .hello { padding: 28px 0 22px; }
 .hello h1 { font-size: clamp(28px, 4vw, 44px); font-weight: 600; }
 .hello p { margin: 6px 0 0; color: var(--muted); }

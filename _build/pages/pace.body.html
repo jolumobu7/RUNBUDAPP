@@ -11,8 +11,9 @@
       .pace-scroll { overflow-x: auto; }
       @media (max-width: 560px) { .eq { grid-template-columns: 1fr 1fr; } }
     </style>
-  <main id="main" class="tool">
+  <main id="main" class="tool tool-pace">
     <div class="wrap">
+      <div class="tool-in">
       <h1>Sprint pace calculator</h1>
       <p class="lede">Enter one recent time. Get what it's worth at other distances, and the times to run in practice.</p>
       <form class="pace-form" id="pace" novalidate>
@@ -22,6 +23,7 @@
           <input id="tm" type="text" inputmode="text" autocomplete="off" value="52.0" aria-describedby="tm-err"></div>
         <p class="pace-err" id="tm-err" role="alert" hidden></p>
       </form>
+      </div>
       <div id="out">
         <h2>What that's worth</h2>
         <dl class="eq" id="eq"></dl>

@@ -15,11 +15,13 @@
       .types li { padding: .8rem 0; border-bottom: 1px solid var(--line); }
       .types b { font-family: var(--font-display); font-size: 1.35rem; display: block; }
     </style>
-  <main id="main" class="tool">
+  <main id="main" class="tool tool-quiz">
     <div class="wrap">
+      <div class="tool-in">
       <h1>Which 400m runner are you?</h1>
       <p class="lede">Five questions about how you race. You get your type, a race plan and one workout that fixes your weak spot.</p>
-
+      </div>
+      <div class="tool-out">
       <div id="quiz" hidden></div>
       <div id="result" hidden>
         <div class="res" id="res" tabindex="-1">
@@ -37,6 +39,7 @@
           <button class="btn btn-quiet" type="button" id="again">Take it again</button>
         </div>
         <p id="share-note" role="status" class="small"></p>
+      </div>
       </div>
 {CTA}
       <h2>The five types</h2>
