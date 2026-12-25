@@ -1,0 +1,32 @@
+name: Follower counts
+# Keeps the counts on community.html current. They live on the follower-counts branch,
+# so this never touches main.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: follower-counts
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read the counts
+        run: |
+          mkdir -p out
+          git fetch --depth 1 origin follower-counts && git show FETCH_HEAD:followers.json > live.json || true
+          python3 .github/scripts/followers.py followers.json live.json out/followers.json
+          cat out/followers.json
+      - name: Save them to the follower-counts branch
+        working-directory: out
+        run: |
+          git init -q -b follower-counts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add followers.json
+          git commit -q -m "Follower counts"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" follower-counts

@@ -165,9 +165,11 @@
     </div>
   </footer>
 <script>
-/* Follower counts come from followers.json, refreshed from each account. */
+/* Follower counts: an hourly GitHub job (.github/workflows/followers.yml) saves them to the
+   follower-counts branch. followers.json here is the hand-made copy; the newer one shows. */
 (function () {
-  var seen = null;
+  var LIVE = "https://raw.githubusercontent.com/jolumobu7/RUNBUDAPP/follower-counts/followers.json";
+  var seen = null, checked = null;
   function ago(t) {
     var m = Math.max(0, Math.round((Date.now() - t) / 60000));
     if (m < 2) return "just now";
@@ -177,11 +179,18 @@
     return new Date(t).toLocaleDateString(undefined, { month: "long", day: "numeric" });
   }
   function load() {
-    fetch("followers.json?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
-      .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (d) {
-        if (!d || !d.counts) return;
+    function get(url) {
+      return fetch(url + "?t=" + Math.floor(Date.now() / 60000), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .catch(function () { return null; });
+    }
+    Promise.all([get("followers.json"), get(LIVE)])
+      .then(function (all) {
+        var d = all.filter(function (x) { return x && x.counts; })
+          .sort(function (a, b) { return Date.parse(b.updated) - Date.parse(a.updated); })[0];
+        if (!d) return;
         seen = Date.parse(d.updated);
+        checked = d.checked ? Date.parse(d.checked.linkedin) : null;
         var total = 0;
         document.querySelectorAll("[data-net]").forEach(function (a) {
           var n = d.counts[a.getAttribute("data-net")], out = a.querySelector("[data-n]");
@@ -205,7 +214,12 @@
       })
       .catch(function () {});
   }
-  function stamp() { if (seen) document.querySelector("[data-updated]").textContent = "Follower counts updated " + ago(seen) + "."; }
+  function stamp() {
+    if (!seen) return;
+    var text = "Follower counts checked " + ago(seen) + ".";
+    if (checked && seen - checked > 3600000) text += " LinkedIn and X last checked " + ago(checked) + ".";
+    document.querySelector("[data-updated]").textContent = text;
+  }
   load();
   setInterval(function () { if (!document.hidden) load(); }, 300000);
   setInterval(stamp, 60000);
