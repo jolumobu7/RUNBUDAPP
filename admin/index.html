@@ -5,60 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="light dark">
-  <script>
-    (function () {
-      var t = null;
-      try { t = localStorage.getItem("runbud-theme"); } catch (e) {}
-      if (t !== "light" && t !== "dark") t = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      document.documentElement.setAttribute("data-theme", t);
-    })();
-  </script>
-  <title>RunBud numbers</title>
+  <meta http-equiv="refresh" content="0; url=https://hq.myrunbud.com/">
+  <title>This page moved</title>
   <link rel="icon" href="../RunBudAppLogo.png">
-  <link rel="stylesheet" href="../styles.css?v=20261224c">
-  <link rel="stylesheet" href="admin.css?v=20261221a">
-  <script type="module" src="admin.js?v=20261224d"></script>
 </head>
-<body class="admin">
-  <main id="main" class="admin-wrap">
-    <header class="admin-head">
-      <div>
-        <h1>RunBud numbers</h1>
-        <p class="muted" id="updated">Private. Only RunBud admins can see this page.</p>
-      </div>
-      <div class="admin-actions" id="actions" hidden>
-        <button class="btn btn-quiet" id="refresh" type="button">Refresh</button>
-        <button class="btn btn-quiet" id="signout" type="button">Sign out</button>
-      </div>
-    </header>
-
-    <section id="signin" class="panel" hidden>
-      <h2>Sign in</h2>
-      <p class="muted">Use the same RunBud account as the app. If you're already signed in at myrunbud.com/app, this page opens by itself.</p>
-      <div class="btn-row">
-        <button class="btn" id="google" type="button">Continue with Google</button>
-        <button class="btn btn-quiet" id="apple" type="button">Continue with Apple</button>
-      </div>
-      <form id="emailform" class="stack">
-        <label>Email <input type="email" id="email" autocomplete="username" required></label>
-        <label>Password <input type="password" id="password" autocomplete="current-password" required></label>
-        <button class="btn btn-quiet" type="submit">Sign in with email</button>
-      </form>
-      <p class="error" id="signinerror" role="alert"></p>
-    </section>
-
-    <section id="verify" class="panel" hidden>
-      <h2>Verify your email first</h2>
-      <p><strong id="verifywho"></strong> hasn't been verified. This page only opens for the RunBud owner account with a verified email, so nobody can get in by signing up with your address.</p>
-      <div class="btn-row">
-        <button class="btn" id="sendverify" type="button">Send me the email</button>
-        <button class="btn btn-quiet" id="checkverify" type="button">I've verified it</button>
-      </div>
-      <p class="muted" id="verifynote" role="status"></p>
-    </section>
-
-    <p class="error" id="pageerror" role="alert"></p>
-    <div id="board" hidden></div>
-  </main>
+<body>
+  <p>This page moved to <a href="https://hq.myrunbud.com/">hq.myrunbud.com</a>.</p>
 </body>
 </html>
