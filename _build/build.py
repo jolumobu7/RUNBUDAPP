@@ -3,6 +3,7 @@ import pathlib
 import re
 from chrome import page, APP_STORE, V, ANALYTICS
 from explorer import SCRIPT as EX_SCRIPT
+import help_pages
 import pages_ex
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
@@ -62,6 +63,11 @@ pages['pace-calculator.html'] = page('Sprint pace calculator for 100m, 200m, 400
     tool('pace', 'site-pace', 'Let RunBud do this every day', 'RunBud keeps your PRs, times your reps and saves the splits to your log. Free for athletes.'), scripts=r('pace.script.html'))
 pages['winter-sprint-week.html'] = page('Winter training week for sprinters | RunBud', 'A free 7-day winter sprint training week: acceleration, tempo, top speed, speed endurance and recovery. Save it as a picture or print it.',
     tool('week', 'site-week', 'Want this built around your week?', 'Plan and log every session in RunBud for free. RunBud Coach, part of RunBud Pro, builds the plan around your event, goal meet and practice days.'), scripts=r('week.script.html'))
+
+# ---------- help for the 2.2 team tools ----------
+pages['help.html'] = page('Help | RunBud', 'How to use staff roles, meetings, office hours, to-dos and widgets in RunBud.', help_pages.hub_body(), 'support')
+for t in help_pages.TOPICS:
+    pages[t[0]] = page(f'{t[1]} | RunBud help', t[2], help_pages.topic_body(t), 'support')
 
 for n in ['guidelines', 'data', 'privacy', 'terms', 'child-safety']:
     pages[f'{n}.html'] = policy(n)
