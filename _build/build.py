@@ -60,6 +60,8 @@ pages['400-runner-quiz.html'] = page('Which 400m runner are you? Free quiz | Run
     tool('quiz', 'site-quiz400', 'Train for how you race', 'Log your 400s in RunBud and see your PRs, progress and predicted times in one place. Free for athletes.'), scripts=r('quiz.script.html'))
 pages['pace-calculator.html'] = page('Sprint pace calculator for 100m, 200m, 400m and 800m | RunBud', 'Turn one race time into training times for tempo, speed endurance and 400m race pace, plus what it is worth at other sprint distances.',
     tool('pace', 'site-pace', 'Let RunBud do this every day', 'RunBud keeps your PRs, times your reps and saves the splits to your log. Free for athletes.'), scripts=r('pace.script.html'))
+pages['giveaway.html'] = page('2027 PR Giveaway: win a year of RunBud Pro | RunBud', 'Enter free from Jan 4 to Jan 10, 2027. Three winners get a year of RunBud Pro, and one also gets a $25 running store gift card. Official rules inside.',
+    tool('giveaway', 'site-giveaway', 'Chase that PR with RunBud', 'Plan and log every session for free. RunBud Pro adds RunBud Coach, race predictions and goal checks.'), scripts=r('giveaway.script.html'))
 pages['winter-sprint-week.html'] = page('Winter training week for sprinters | RunBud', 'A free 7-day winter sprint training week: acceleration, tempo, top speed, speed endurance and recovery. Save it as a picture or print it.',
     tool('week', 'site-week', 'Want this built around your week?', 'Plan and log every session in RunBud for free. RunBud Coach, part of RunBud Pro, builds the plan around your event, goal meet and practice days.'), scripts=r('week.script.html'))
 
