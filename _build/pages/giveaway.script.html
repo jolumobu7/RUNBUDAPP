@@ -48,16 +48,22 @@ form.addEventListener('submit', async (e) => {
   const state = $('gw-state').value;
   const ig = $('gw-ig').value.trim().replace(/^@/, '');
   const goal = $('gw-goal').value.trim();
+  const tt = $('gw-tt').value.trim().replace(/^@/, '');
+  const yt = $('gw-yt').value.trim().replace(/^@/, '');
   const a = age();
   if (!name) return fail('Add your first name.');
   if (!emailOk(email)) return fail('Add an email address we can reach you at.');
   if (!state) return fail('Choose your state.');
   if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) return fail('That Instagram name has characters Instagram doesn’t allow.');
+  if (tt && !/^[A-Za-z0-9._]{1,24}$/.test(tt)) return fail('That TikTok name has characters TikTok doesn’t allow.');
+  if (yt && !/^[A-Za-z0-9._-]{1,30}$/.test(yt)) return fail('Add your YouTube handle, the name after the @.');
   if (!a) return fail('Tell us how old you are.');
   if (a === 'under13') return fail('You need to be 13 or older to enter.');
   const entry = { name, email, state, age: a, rulesAccepted: true, news: a === '18+' && $('gw-news').checked, createdAt: serverTimestamp() };
   if (ig) entry.instagram = ig;
   if (goal) entry.goal = goal;
+  if (tt) entry.tiktok = tt;
+  if (yt) entry.youtube = yt;
   if (a === '13-17') {
     const pname = $('gw-pname').value.trim(), pemail = $('gw-pemail').value.trim().toLowerCase();
     if (!pname || !emailOk(pemail)) return fail('Add your parent or guardian’s name and email.');
