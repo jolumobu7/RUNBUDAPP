@@ -1,0 +1,81 @@
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
+import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
+
+// Entry window: Jan 4, 2027 12:00 AM ET to Jan 10, 2027 11:59 PM ET. The database rules check the same times.
+const OPENS = Date.UTC(2027, 0, 4, 5), CLOSES = Date.UTC(2027, 0, 11, 5);
+const STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
+
+const app = initializeApp({ apiKey: 'AIzaSyA5tnGMullOJazaZsh-1EL_Ws0S4M42R7A', authDomain: 'runbud-26fe3.firebaseapp.com', projectId: 'runbud-26fe3', appId: '1:141537625664:web:12fec0edc253c8211001a5' });
+const db = getFirestore(app);
+const $ = (id) => document.getElementById(id);
+const form = $('gw');
+STATES.forEach((s) => form.querySelector('#gw-state').add(new Option(s, s)));
+
+const now = Date.now();
+if (now < OPENS || now >= CLOSES) {
+  form.hidden = true;
+  $('gw-closed').hidden = false;
+  $('gw-closed-msg').textContent = now < OPENS
+    ? 'Entries open January 4, 2027 at 12:00 AM Eastern. Come back then.'
+    : 'Entries closed January 10, 2027 at 11:59 PM Eastern. Thanks to everyone who entered.';
+}
+
+const age = () => (form.querySelector('input[name=gw-age]:checked') || {}).value || '';
+form.addEventListener('change', () => {
+  const a = age();
+  $('gw-young').hidden = a !== 'under13';
+  $('gw-parent').hidden = a !== '13-17';
+  $('gw-news-row').hidden = a !== '18+';
+  if (a !== '18+') $('gw-news').checked = false;
+  $('gw-go').disabled = a === 'under13';
+});
+
+const emailOk = (e) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e);
+const fail = (m) => { $('gw-err').textContent = m; $('gw-err').hidden = false; $('gw-go').disabled = age() === 'under13'; };
+
+async function entryId(email) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(email));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  $('gw-err').hidden = true;
+  if ($('gw-site').value) return; // left empty by people; bots fill it
+  const name = $('gw-name').value.trim();
+  const email = $('gw-email').value.trim().toLowerCase();
+  const state = $('gw-state').value;
+  const ig = $('gw-ig').value.trim().replace(/^@/, '');
+  const goal = $('gw-goal').value.trim();
+  const a = age();
+  if (!name) return fail('Add your first name.');
+  if (!emailOk(email)) return fail('Add an email address we can reach you at.');
+  if (!state) return fail('Choose your state.');
+  if (ig && !/^[A-Za-z0-9._]{1,30}$/.test(ig)) return fail('That Instagram name has characters Instagram doesn’t allow.');
+  if (!a) return fail('Tell us how old you are.');
+  if (a === 'under13') return fail('You need to be 13 or older to enter.');
+  const entry = { name, email, state, age: a, rulesAccepted: true, news: a === '18+' && $('gw-news').checked, createdAt: serverTimestamp() };
+  if (ig) entry.instagram = ig;
+  if (goal) entry.goal = goal;
+  if (a === '13-17') {
+    const pname = $('gw-pname').value.trim(), pemail = $('gw-pemail').value.trim().toLowerCase();
+    if (!pname || !emailOk(pemail)) return fail('Add your parent or guardian’s name and email.');
+    if (!$('gw-pok').checked) return fail('You need your parent or guardian’s permission to enter.');
+    Object.assign(entry, { parentName: pname, parentEmail: pemail, parentOk: true });
+  }
+  if (!$('gw-rules').checked) return fail('Check the box to agree to the official rules.');
+  $('gw-go').disabled = true;
+  try {
+    await setDoc(doc(db, 'giveawayEntries', await entryId(email)), entry);
+    form.hidden = true;
+    $('gw-done').hidden = false;
+    $('gw-done').scrollIntoView({ block: 'center' });
+  } catch (err) {
+    // A second entry with the same email is refused by the database rules.
+    fail(err && err.code === 'permission-denied'
+      ? 'That email has already entered, or entries aren’t open right now. One entry per person.'
+      : 'Something went wrong. Check your connection and try again.');
+  }
+});
+</script>
