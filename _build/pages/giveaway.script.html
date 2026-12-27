@@ -10,6 +10,9 @@ const app = initializeApp({ apiKey: 'AIzaSyA5tnGMullOJazaZsh-1EL_Ws0S4M42R7A', a
 const db = getFirestore(app);
 const $ = (id) => document.getElementById(id);
 const form = $('gw');
+// Paste the giveaway post's link here once it's up, and the Instagram button goes straight to it.
+const POST_URL = '';
+if (POST_URL) { $('gw-ig-post').href = POST_URL; $('gw-ig-note').hidden = true; }
 STATES.forEach((s) => form.querySelector('#gw-state').add(new Option(s, s)));
 
 const now = Date.now();

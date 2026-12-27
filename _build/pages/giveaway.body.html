@@ -13,6 +13,8 @@
       .gw-parent { display: grid; gap: 1rem; border-left: 3px solid var(--line); padding-left: 1rem; }
       .gw-err { color: var(--danger); font-weight: 600; margin: 0; }
       .gw-note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.2rem; margin: 1.6rem 0; }
+      .gw-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+      .gw-links .btn { flex: 1 1 14rem; text-align: center; }
       .gw-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
       .gw-prizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
       .gw-prizes li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: .9rem; }
@@ -34,12 +36,20 @@
         <li><strong>Fill out the form below</strong> for 1 more entry. No Instagram? The form alone enters you.</li>
         <li><strong>Follow us on TikTok and YouTube</strong> (@myrunbud) and add your names to the form: 1 more entry each.</li>
       </ol>
+      <div class="gw-links" aria-label="Giveaway links">
+        <a class="btn" id="gw-ig-post" href="https://www.instagram.com/myrunbud" rel="noopener">Follow and comment on Instagram</a>
+        <a class="btn btn-quiet" href="https://www.tiktok.com/@myrunbud" rel="noopener">Follow on TikTok</a>
+        <a class="btn btn-quiet" href="https://www.youtube.com/@myrunbud" rel="noopener">Subscribe on YouTube</a>
+        <a class="btn btn-quiet" href="#gw-form-top">Fill out the form</a>
+      </div>
+      <p class="small" id="gw-ig-note" style="margin-top:.6rem">The giveaway post is pinned at the top of @myrunbud on Instagram.</p>
       <ul class="gw-prizes">
         <li><b>Winner 1</b>A year of RunBud Pro and a $25 running store gift card</li>
         <li><b>Winner 2</b>A year of RunBud Pro</li>
         <li><b>Winner 3</b>A year of RunBud Pro</li>
       </ul>
 
+      <div id="gw-form-top"></div>
       <div class="gw-note" id="gw-closed" hidden><p id="gw-closed-msg" style="margin:0"></p></div>
 
       <form class="gw-form" id="gw" novalidate>

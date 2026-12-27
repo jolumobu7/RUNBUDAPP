@@ -257,3 +257,9 @@ html .dash-note { max-width: none; margin-inline: 0; }
   .tool-week .wkd th { margin-bottom: 1.4rem; }
   .tool-week .wkd b { margin-bottom: .4rem; }
 }
+
+/* Giveaway banner on the home page (hides itself after the giveaway ends) */
+.gw-banner-bar { background: var(--surface); border-bottom: 1px solid var(--line); }
+.gw-banner { display: block; max-width: 1200px; margin: 0 auto; padding: .7rem 1.2rem; text-align: center; color: var(--ink); text-decoration: none; font-size: .98rem; line-height: 1.35; }
+.gw-banner strong { color: #FF9500; }
+.gw-banner:hover, .gw-banner:focus-visible { text-decoration: underline; }
