@@ -18,9 +18,9 @@ around it, so the CSS adds only size and a shadow. They are made outside this re
 `img/f/web-*.webp` are pictures of `coach.html`. Which picture goes with which feature, and its alt text, is in
 `pages_ex.py`. After new pictures, bump `V` in `chrome.py` and build.
 
-## 2027 PR Giveaway (Jan 4 to 10, 2027)
+## 2027 PR Giveaway (Dec 27, 2026 to Jan 3, 2027)
 
 `giveaway.html` is built from `pages/giveaway.body.html` and `pages/giveaway.script.html`: entry steps with buttons for
 Instagram, TikTok, YouTube and the form, the free entry form (saved to Firestore `giveawayEntries`, rule in the app
 repo's `firestore.rules`) and the official rules. Put the Instagram post's link in `POST_URL` in the script once it's up.
-The home page banner (`index.body.html`, `#gw-banner`) and the form both switch themselves off after Jan 10, 11:59 PM ET.
+The home page banner (`index.body.html`, `#gw-banner`) and the form both switch themselves off after Jan 3, 11:59 PM ET.
