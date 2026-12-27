@@ -2,8 +2,8 @@
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js';
 import { getFirestore, doc, setDoc, serverTimestamp } from 'https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js';
 
-// Entry window: Jan 4, 2027 12:00 AM ET to Jan 10, 2027 11:59 PM ET. The database rules check the same times.
-const OPENS = Date.UTC(2027, 0, 4, 5), CLOSES = Date.UTC(2027, 0, 11, 5);
+// Entry window: Dec 27, 2026 12:00 AM ET to Jan 3, 2027 11:59 PM ET. The database rules check the same times.
+const OPENS = Date.UTC(2026, 11, 27, 5), CLOSES = Date.UTC(2027, 0, 4, 5);
 const STATES = ['Alabama','Alaska','Arizona','Arkansas','California','Colorado','Connecticut','Delaware','District of Columbia','Florida','Georgia','Hawaii','Idaho','Illinois','Indiana','Iowa','Kansas','Kentucky','Louisiana','Maine','Maryland','Massachusetts','Michigan','Minnesota','Mississippi','Missouri','Montana','Nebraska','Nevada','New Hampshire','New Jersey','New Mexico','New York','North Carolina','North Dakota','Ohio','Oklahoma','Oregon','Pennsylvania','Rhode Island','South Carolina','South Dakota','Tennessee','Texas','Utah','Vermont','Virginia','Washington','West Virginia','Wisconsin','Wyoming'];
 
 const app = initializeApp({ apiKey: 'AIzaSyA5tnGMullOJazaZsh-1EL_Ws0S4M42R7A', authDomain: 'runbud-26fe3.firebaseapp.com', projectId: 'runbud-26fe3', appId: '1:141537625664:web:12fec0edc253c8211001a5' });
@@ -20,8 +20,8 @@ if (now < OPENS || now >= CLOSES) {
   form.hidden = true;
   $('gw-closed').hidden = false;
   $('gw-closed-msg').textContent = now < OPENS
-    ? 'Entries open January 4, 2027 at 12:00 AM Eastern. Come back then.'
-    : 'Entries closed January 10, 2027 at 11:59 PM Eastern. Thanks to everyone who entered.';
+    ? 'Entries open December 27, 2026 at 12:00 AM Eastern. Come back then.'
+    : 'Entries closed January 3, 2027 at 11:59 PM Eastern. Thanks to everyone who entered.';
 }
 
 const age = () => (form.querySelector('input[name=gw-age]:checked') || {}).value || '';
