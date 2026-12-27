@@ -22,5 +22,5 @@ around it, so the CSS adds only size and a shadow. They are made outside this re
 
 `giveaway.html` is built from `pages/giveaway.body.html` and `pages/giveaway.script.html`: entry steps with buttons for
 Instagram, TikTok, YouTube and the form, the free entry form (saved to Firestore `giveawayEntries`, rule in the app
-repo's `firestore.rules`) and the official rules. Put the Instagram post's link in `POST_URL` in the script once it's up.
+repo's `firestore.rules`) and the official rules. The Instagram post is up (Dec 27, not pinned): its link is in `POST_URL` in the script and in the Instagram button's href.
 The home page banner (`index.body.html`, `#gw-banner`) and the form both switch themselves off after Jan 3, 11:59 PM ET.
