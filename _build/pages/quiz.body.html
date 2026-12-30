@@ -4,7 +4,8 @@
       .q legend { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.05; padding: 0; margin-bottom: 1rem; }
       .q-count { color: var(--ink-2); font-weight: 600; margin: 1.8rem 0 0; }
       .q-count + .q { margin-top: .3rem; }
-      .opt { display: block; width: 100%; text-align: left; font: 500 1.08rem/1.4 var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem 1.1rem; margin-bottom: .6rem; min-height: 56px; cursor: pointer; }
+      .opt::before { content: none; }
+      .opt { display: block; white-space: normal; width: 100%; text-align: left; font: 500 1.08rem/1.4 var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem 1.1rem; margin-bottom: .6rem; min-height: 56px; cursor: pointer; }
       .opt:hover { border-color: var(--track); }
       .res { border-radius: var(--r-lg); padding: clamp(1.4rem, 4vw, 2.4rem); background: var(--c); color: #111; margin-top: 1.6rem; }
       .res h2 { font-size: clamp(2.8rem, 10vw, 5rem); line-height: .92; margin: 0 0 .7rem; }

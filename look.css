@@ -40,9 +40,9 @@ main > .intro {
 .intro::before {
   content: ""; position: absolute; inset: 0 0 0 34%; z-index: -1;
   background: url("img/looks/hero-sprint.webp") 50% 30% / cover no-repeat;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 48%); mask-image: linear-gradient(90deg, transparent, #000 48%);
+  -webkit-mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.050) 8.3%, rgba(0, 0, 0, 0.200) 16.6%, rgba(0, 0, 0, 0.500) 26%, rgba(0, 0, 0, 0.800) 35.4%, rgba(0, 0, 0, 0.950) 43.7%, rgba(0, 0, 0, 1) 52%); mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.050) 8.3%, rgba(0, 0, 0, 0.200) 16.6%, rgba(0, 0, 0, 0.500) 26%, rgba(0, 0, 0, 0.800) 35.4%, rgba(0, 0, 0, 0.950) 43.7%, rgba(0, 0, 0, 1) 52%);
 }
-.intro::after { content: ""; position: absolute; inset: auto 0 0; height: 34%; z-index: -1; background: linear-gradient(transparent, rgba(0, 0, 0, .7)); }
+.intro::after { content: ""; position: absolute; inset: auto 0 0; height: 40%; z-index: -1; background: linear-gradient(rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.035) 16%, rgba(0, 0, 0, 0.140) 32%, rgba(0, 0, 0, 0.350) 50%, rgba(0, 0, 0, 0.560) 68%, rgba(0, 0, 0, 0.665) 84%, rgba(0, 0, 0, 0.700) 100%); }
 .intro .intro-row { grid-template-columns: minmax(0, 40rem); gap: 1.4rem; }
 html .intro h1 { font-size: clamp(2.3rem, 5.6vw, 4.5rem); line-height: 1; letter-spacing: -0.03em; }
 .intro .lede { color: #d6d6da; font-size: 1.08rem; max-width: 46ch; }
@@ -53,7 +53,7 @@ html .intro h1 { font-size: clamp(2.3rem, 5.6vw, 4.5rem); line-height: 1; letter
 .intro .buddies, .intro .buddies strong, .intro .buddies span { color: #f5f5f7; }
 @media (max-width: 860px) {
   main > .intro { min-height: 0; padding-top: 19rem; }
-  .intro::before { inset: 0 0 auto 0; height: 27rem; background-position: 50% 22%; -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent); }
+  .intro::before { inset: 0 0 auto 0; height: 27rem; background-position: 50% 22%; -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0.950) 47.9%, rgba(0, 0, 0, 0.800) 57.8%, rgba(0, 0, 0, 0.500) 69%, rgba(0, 0, 0, 0.200) 80.2%, rgba(0, 0, 0, 0.050) 90.1%, rgba(0, 0, 0, 0) 100%); mask-image: linear-gradient(rgba(0, 0, 0, 1) 38%, rgba(0, 0, 0, 0.950) 47.9%, rgba(0, 0, 0, 0.800) 57.8%, rgba(0, 0, 0, 0.500) 69%, rgba(0, 0, 0, 0.200) 80.2%, rgba(0, 0, 0, 0.050) 90.1%, rgba(0, 0, 0, 0) 100%); }
   .intro::after { display: none; }
 }
 
@@ -131,7 +131,7 @@ html .pricing .trial .btn { background: #fff; color: #0b0b0f; }
 
 /* ---------- Home: the founder ----------
    Three equal marks, the wheel for everything else, one photo. No line or photo runs behind text. */
-.dash-card { background: linear-gradient(90deg, #071a38 0 52%, rgba(7, 26, 56, .35) 78%), var(--ph-track) 100% 30% / 62% auto no-repeat #071a38; margin-top: 5rem; }
+.dash-card { background: linear-gradient(90deg, rgba(7, 26, 56, 1) 50%, rgba(7, 26, 56, 0.968) 55.1%, rgba(7, 26, 56, 0.870) 60.2%, rgba(7, 26, 56, 0.675) 66%, rgba(7, 26, 56, 0.480) 71.8%, rgba(7, 26, 56, 0.383) 76.9%, rgba(7, 26, 56, 0.350) 82%), var(--ph-track) 100% 30% / 62% auto no-repeat #071a38; margin-top: 5rem; }
 html .dash-main { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, .82fr); gap: 1.5rem; padding: 2.5rem 2.5rem 0; min-height: 30rem; }
 html .dash-side { align-self: center; padding-bottom: 2.5rem; }
 .dash-kicker { font-weight: 500; color: #a9c4ea; margin-bottom: .6rem; }
@@ -169,7 +169,7 @@ html .dash-note { max-width: none; margin-inline: 0; }
   .dash-card { margin-top: 6.5rem; background: linear-gradient(rgba(7, 26, 56, .3), #071a38 18rem), var(--ph-track) 50% 0 / 100% auto no-repeat #071a38; }
   html .dash-main { grid-template-columns: 1fr; padding: 1.25rem 1.25rem 0; gap: 1.25rem; min-height: 0; }
   .dash-athlete { height: 15rem; }
-  html .dash-athlete img { height: calc(100% + 5rem); -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); }
+  html .dash-athlete img { height: calc(100% + 5rem); -webkit-mask-image: linear-gradient(rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0.950) 76.5%, rgba(0, 0, 0, 0.800) 81%, rgba(0, 0, 0, 0.500) 86%, rgba(0, 0, 0, 0.200) 91%, rgba(0, 0, 0, 0.050) 95.5%, rgba(0, 0, 0, 0) 100%); mask-image: linear-gradient(rgba(0, 0, 0, 1) 72%, rgba(0, 0, 0, 0.950) 76.5%, rgba(0, 0, 0, 0.800) 81%, rgba(0, 0, 0, 0.500) 86%, rgba(0, 0, 0, 0.200) 91%, rgba(0, 0, 0, 0.050) 95.5%, rgba(0, 0, 0, 0) 100%); }
   html .dash-side { padding-bottom: 0; }
   html .dash-radar { padding-bottom: 1rem; }
   .top-marks > div { padding: 0 .7rem; }
@@ -180,7 +180,7 @@ html .dash-note { max-width: none; margin-inline: 0; }
 .wk tr.now td:last-child { padding-right: 0; }
 .dash-athlete img { right: -2.5rem; }
 @media (min-width: 1081px) {
-  .dash-card { background-image: linear-gradient(90deg, #071a38 0 60%, rgba(7, 26, 56, .3) 82%), var(--ph-track); }
+  .dash-card { background-image: linear-gradient(90deg, rgba(7, 26, 56, 1) 56%, rgba(7, 26, 56, 0.965) 60.8%, rgba(7, 26, 56, 0.860) 65.6%, rgba(7, 26, 56, 0.650) 71%, rgba(7, 26, 56, 0.440) 76.4%, rgba(7, 26, 56, 0.335) 81.2%, rgba(7, 26, 56, 0.300) 86%), var(--ph-track); }
   html .dash-radar { transform: translateX(-1rem); }
 }
 @media (max-width: 480px) { .intro::before { background-image: url("img/looks/hero-sprint-phone.webp"); } }
@@ -263,3 +263,29 @@ html .dash-note { max-width: none; margin-inline: 0; }
 .gw-banner { display: block; max-width: 1200px; margin: 0 auto; padding: .7rem 1.2rem; text-align: center; color: var(--ink); text-decoration: none; font-size: .98rem; line-height: 1.35; }
 .gw-banner strong { color: #FF9500; }
 .gw-banner:hover, .gw-banner:focus-visible { text-decoration: underline; }
+
+/* ---------- Polish ---------- */
+/* One inside edge for every big card, so headings line up down the page. */
+:root { --card-pad: clamp(1.25rem, 3vw, 2.5rem); }
+html .way, html .panel-dark, html .finish-card, html .hero-card, html .ad-card, html .plans-home > * { padding-inline: var(--card-pad); }
+.beta::before { flex: none; }
+/* Button labels stay on one line, down to the smallest phones. */
+.btn { white-space: nowrap; }
+@media (max-width: 420px) {
+  html .btn { padding-inline: 1rem; font-size: .92rem; }
+  .btn-row { gap: .6rem; }
+}
+@media (max-width: 360px) {
+  .site-header .wrap { gap: .35rem; }
+  .site-header .brand img { height: 28px; }
+  .site-header .nav-end { gap: .2rem; }
+  html .site-header .nav-cta { padding-inline: .7rem; font-size: .84rem; }
+  .wk { font-size: .8rem; }
+  .wk th, .wk td, .wk tr.now td { padding-right: .45rem; }
+}
+@media (max-width: 360px) {
+  html .btn { padding-inline: .8rem; font-size: .86rem; }
+  html .bill-switch label, html .bill-switch a { padding-inline: .45rem; font-size: .84rem; gap: .35rem; }
+  .tabs [role="tab"] { padding-inline: .8rem; }
+}
+.tabs [role="tab"] { white-space: nowrap; }

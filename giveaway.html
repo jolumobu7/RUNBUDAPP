@@ -27,9 +27,9 @@
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
   <link rel="preload" href="fonts/rb-night.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261227g">
-  <link rel="stylesheet" href="look.css?v=20261227g">
-  <script src="site.js?v=20261227g" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261229a">
+  <link rel="stylesheet" href="look.css?v=20261229a">
+  <script src="site.js?v=20261229a" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "22840dc8ac9743a88f283e2435dbbda0"}'></script>
 </head>
 <body>
@@ -83,9 +83,10 @@
     </style>
 
     <style>
-      .gw-form { display: grid; gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.1rem, 3vw, 1.6rem); margin: 1.6rem 0; }
+      .gw-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.1rem, 3vw, 1.6rem); margin: 1.6rem 0; }
       .gw-form label, .gw-form legend { display: block; font-weight: 600; margin-bottom: .4rem; }
-      .gw-form .opt { font-weight: 400; color: var(--ink-2); }
+      .gw-form .opt::before { content: none; }
+      .gw-form .opt { display: inline; white-space: normal; font-weight: 400; color: var(--ink-2); }
       .gw-form input[type=text], .gw-form input[type=email], .gw-form select { width: 100%; min-height: 52px; padding: .6rem .8rem; font: 500 1.1rem/1.2 var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-sm); }
       .gw-form fieldset { border: 0; padding: 0; margin: 0; }
       .gw-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
@@ -104,7 +105,7 @@
       .gw-prizes b { display: block; font-family: var(--font-display); font-size: 1.4rem; }
       .gw-rules ol { padding-left: 1.2rem; }
       .gw-rules li { margin-bottom: .8rem; }
-      @media (max-width: 560px) { .gw-two, .gw-prizes { grid-template-columns: 1fr; } }
+      @media (max-width: 560px) { .gw-two, .gw-prizes { grid-template-columns: minmax(0, 1fr); } }
     </style>
   <main id="main" class="tool tool-giveaway">
     <div class="wrap">
@@ -202,7 +203,7 @@
         <p>Plan and log every session for free. RunBud Pro adds RunBud Coach, race predictions and goal checks.</p>
         <div class="btn-row">
           <a class="btn" href="https://apps.apple.com/us/app/runbudapp/id6748336230?ct=site-giveaway&amp;mt=8">Get RunBud free on iPhone</a>
-          <a class="btn btn-ghost-lane" href="app/">On Android? Open myrunbud.com/app</a>
+          <a class="btn btn-ghost-lane" href="app/">On Android? myrunbud.com/app</a>
         </div>
       </aside>
 
