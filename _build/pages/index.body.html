@@ -28,6 +28,23 @@
       </div>
     </section>
 
+    <section class="section" id="what" aria-labelledby="what-title">
+      <div class="wrap media-row what-row">
+        <div>
+          <h2 id="what-title">Know what to run, when to rest and if it's working.</h2>
+          <p class="what-p">RunBud is your training partner for track. Open it and your day is ready.</p>
+          <ul class="ticks what-list">
+            <li><b>Today's workout.</b> Your coach's, or one built for you</li>
+            <li><b>Your body.</b> A quick check-in tells you when to push and when to back off</li>
+            <li><b>Your progress.</b> Every rep, lift and PR saved</li>
+            <li><b>Your next race.</b> See what you could run right now</li>
+          </ul>
+          <a class="btn" href="app/?try=1">See it for yourself</a>
+        </div>
+        <div class="phone"><img src="img/app-today.webp" width="800" height="1658" loading="lazy" alt="The Today screen in RunBud, with the day's workout and a Start workout button."></div>
+      </div>
+    </section>
+
     <section class="wrap" aria-labelledby="profile-name">
       <div class="dash-card">
         <div class="dash-main">
@@ -85,15 +102,37 @@
     </section>
 
     <section class="section" id="science" aria-labelledby="science-title">
-      <div class="wrap">
-        <div class="section-head">
+      <div class="wrap bot-row">
+        <div>
           <h2 id="science-title">No AI slop. Real science, fitted to you.</h2>
-          <p>This isn't random AI training. Your training, sleep, water and recovery are built on real science and real coaching.</p>
+          <p class="what-p">This isn't random AI training. Your training, sleep, water and recovery are built on real science and real coaching.</p>
+          <ul class="chips-row">
+            <li>Training plan</li><li>Race predictions</li><li>Sleep</li><li>Hydration</li><li>Daily readiness</li><li>Lifting</li><li>Injury guides</li><li>Fuel</li>
+          </ul>
+          <p style="margin-top:1.2rem"><a href="athletes.html#science">See our sources</a></p>
         </div>
-        <ul class="chips-row">
-          <li>Training plan</li><li>Race predictions</li><li>Sleep</li><li>Hydration</li><li>Daily readiness</li><li>Lifting</li><li>Injury guides</li><li>Fuel</li>
-        </ul>
-        <p style="margin-top:1.2rem"><a href="athletes.html#science">See our sources</a></p>
+        <div class="bot-race" role="img" aria-label="A race: a real athlete with a green RunBud check is out in front, and a robot behind is crossed out in red and disqualified.">
+          <img class="br-runner" src="img/runner-cutout.webp" alt="" loading="lazy">
+          <span class="br-tag br-ok"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#22a95b"/><path d="M6.6 12.6l3.6 3.6 7.2-8" fill="none" stroke="#fff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>RunBud</span>
+          <span class="br-say">Do 40 &times; 400 m today. Trust me.</span>
+          <svg class="br-bot" viewBox="0 0 200 260" aria-hidden="true">
+            <g class="br-body" stroke="#4a4e57" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M100 34V14" fill="none"/><circle cx="100" cy="11" r="7" fill="#ff9500"/>
+              <path d="M44 150L20 176l12 18M156 150l26-20-4-24" fill="none" stroke-width="10"/>
+              <path d="M80 206l-14 28 -22 4M120 206l22 20 24-8" fill="none" stroke-width="11"/>
+              <rect x="44" y="34" width="112" height="82" rx="20" fill="#c9ced8"/>
+              <rect x="58" y="52" width="84" height="38" rx="12" fill="#17191e" stroke="none"/>
+              <path d="M72 64l12 12M84 64L72 76M116 64l12 12M128 64l-12 12" stroke="#7fd0ff" stroke-width="5" fill="none"/>
+              <path d="M82 104h36" stroke-width="5"/>
+              <rect x="50" y="124" width="100" height="82" rx="16" fill="#aab1be"/>
+              <rect x="70" y="140" width="60" height="44" rx="6" fill="#fff"/>
+            </g>
+            <text x="100" y="172" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="28" fill="#17191e">AI</text>
+            <path class="br-x" pathLength="1" d="M26 40L176 222" /><path class="br-x br-x2" pathLength="1" d="M176 40L26 222" />
+          </svg>
+          <span class="br-tag br-no">DQ</span>
+        </div>
+        <script>(function(){var r=document.querySelector('.bot-race');if(!r||!('IntersectionObserver' in window))return;var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){r.classList.add('go');o.disconnect();}},{threshold:.5});o.observe(r);})();</script>
       </div>
     </section>
 
