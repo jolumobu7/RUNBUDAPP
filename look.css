@@ -290,41 +290,36 @@ html .way, html .panel-dark, html .finish-card, html .hero-card, html .ad-card, 
 }
 .tabs [role="tab"] { white-space: nowrap; }
 
-/* One-month timeline on the homepage, left to right. Phones swipe it. Works without scripts. */
-.mo-set { display: grid; grid-template-columns: repeat(3, minmax(0, 12rem)); gap: .4rem 1rem; }
-.mo-set .field { margin: 0; }
-.mo-set select { width: 100%; min-height: 3rem; padding: .6rem .8rem; font: inherit; color: var(--ink); background: var(--paper); border: 1.5px solid var(--ink-2); border-radius: 12px; }
-.mo-set .form-error { grid-column: 1 / -1; margin: 0; }
-.mo-line { list-style: none; margin: .5rem 0 0; padding: 4px 4px 1rem; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(10.5rem, 1fr); overflow-x: auto; scroll-snap-type: x proximity; }
-.mo-line > li { position: relative; margin: 0; padding: 0 .75rem 0 0; display: flex; flex-direction: column; scroll-snap-align: start; }
-.mo-line > li:last-child { padding-right: 0; }
-.mo-when { margin: 0 0 2.4rem; font-weight: 700; color: var(--ink); }
-.mo-line > li::before { content: ""; position: absolute; left: 0; right: 0; top: 2.45rem; height: 4px; background: #0a84ff; }
-.mo-line > li:last-child::before { right: auto; width: .75rem; }
-.mo-line > li::after { content: ""; position: absolute; left: 0; top: 1.95rem; width: 1.25rem; height: 1.25rem; border-radius: 50%; border: 4px solid #0a84ff; background: #fff; }
-.mo-card { flex: 1; display: flex; flex-direction: column; padding: 1.1rem; border-radius: 20px; border: 1px solid var(--line); background: var(--surface); }
-.mo-card h3 { font-size: 1.2rem; }
-.mo-card p { margin: .5rem 0 0; font-size: 1rem; color: var(--ink-2); }
-.mo-card .mo-study { font-size: .92rem; padding-top: .7rem; border-top: 1px solid var(--line); margin-bottom: 1rem; }
-.mo-study span { display: block; font-weight: 600; }
-.mo-study b { display: block; font-size: 1.15rem; color: var(--ink); }
-.mo-card .mo-foot { margin-top: auto; display: flex; align-items: baseline; justify-content: space-between; gap: .5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.mo-foot b { font: 800 1.45rem/1 var(--font-display); color: var(--ink); }
-.mo-run { min-height: 20rem; border: 0; background: linear-gradient(rgba(0, 0, 0, .25), rgba(0, 0, 0, .1) 40%, rgba(0, 0, 0, .85)), var(--ph-drop) 60% 30% / cover; }
-.mo-first { filter: grayscale(1); }
-.mo-card.mo-run p, .mo-run .mo-foot b { color: #fff; }
-.mo-run > p:first-child { font-weight: 700; font-size: 1.1rem; margin: auto 0 0; }
-.mo-card.mo-run .mo-foot { margin-top: .5rem; }
-.mo-run em { font-style: normal; }
-.mo-nav { display: flex; gap: .75rem; margin: .5rem 0 0; }
-.mo-nav button:disabled { opacity: .45; }
-.mo.fits .mo-nav { display: none; }
-.mo-note { max-width: 46rem; margin-top: 1rem; }
-.mo-src { max-width: 46rem; margin-top: .75rem; }
-.mo-src summary { cursor: pointer; font-weight: 600; padding: .6rem 0; }
-.mo-src li { margin-top: .5rem; }
-@media (max-width: 1023px) { .mo-line { grid-auto-columns: min(74vw, 17rem); } }
-@media (max-width: 560px) { .mo-set { grid-template-columns: 1fr 1fr; } .mo-set .field:first-child { grid-column: 1 / -1; } }
+/* Time-drop timeline: homepage and create account. Without scripts every step is simply shown. */
+.drop { position: relative; max-width: 46rem; }
+.drop-set { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem 1rem; }
+.drop-set .field { margin: 0; }
+.drop-set .form-error { grid-column: 1 / -1; margin: 0; }
+.drop-clock { position: sticky; top: 5rem; z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 1rem 0 1.75rem; padding: .7rem 1.2rem; border-radius: 18px; background: #0b0b0f; border: 1px solid rgba(255, 255, 255, .16); color: #fff; }
+.drop-clock span { font: 800 clamp(2.2rem, 8vw, 3.4rem)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.drop-clock small { font-size: 1rem; font-weight: 600; text-align: right; color: #c9c9d0; }
+.drop-steps { list-style: none; margin: 0; padding: 0; }
+.drop-steps li { position: relative; margin: 0; padding: 0 0 2.4rem 2.6rem; }
+.drop-steps li::before { content: ""; position: absolute; left: .62rem; top: .5rem; bottom: -.5rem; width: 4px; background: var(--line); }
+.drop-steps li:last-child { padding-bottom: 0; }
+.drop-steps li:last-child::before { display: none; }
+.drop-steps li::after { content: ""; position: absolute; left: 0; top: .3rem; width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 4px solid var(--line); background: var(--paper); }
+.drop-steps li.on::before { background: #0a84ff; }
+.drop-steps li.on::after { border-color: #0a84ff; background: #fff; }
+.drop-steps h3 { font-size: 1.35rem; }
+.drop-steps p { margin: .4rem 0 0; color: var(--ink-2); }
+.drop-runner { display: flex; flex-direction: column; justify-content: flex-end; min-height: 11rem; padding: 1.2rem; border-radius: 22px; color: #fff; background: linear-gradient(rgba(0, 0, 0, .1), rgba(0, 0, 0, .82)), var(--ph-drop) 60% 30% / cover; }
+.drop-runner b { font: 800 clamp(2.4rem, 9vw, 3.6rem)/1 var(--font-display); }
+.drop-runner span { margin-top: .35rem; font-weight: 600; }
+.drop-runner em { font-style: normal; }
+.drop-start .drop-runner { min-height: 8rem; filter: grayscale(1); }
+.drop-finish .drop-runner { min-height: 17rem; }
+.drop-note { margin-top: 1.5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .drop-steps li::before, .drop-steps li::after { transition: background .3s, border-color .3s; }
+  .live .drop-steps li:not(.on) { opacity: .5; }
+  .drop-steps li { transition: opacity .3s; }
+}
 
 /* Keeps the sign-up form close to the top on phones */
 @media (max-width: 820px) { .does li { padding-top: .45rem; padding-bottom: .45rem; font-size: 1rem; } }
