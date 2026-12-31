@@ -27,9 +27,9 @@
   <link rel="apple-touch-icon" href="RunBudAppLogo.png">
   <link rel="preload" href="fonts/rb-night.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=20261224r">
-  <link rel="stylesheet" href="look.css?v=20261224r">
-  <script src="site.js?v=20261224r" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261229a">
+  <link rel="stylesheet" href="look.css?v=20261229a">
+  <script src="site.js?v=20261229a" defer></script>
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "22840dc8ac9743a88f283e2435dbbda0"}'></script>
 </head>
 <body>
@@ -87,7 +87,8 @@
       .q legend { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.05; padding: 0; margin-bottom: 1rem; }
       .q-count { color: var(--ink-2); font-weight: 600; margin: 1.8rem 0 0; }
       .q-count + .q { margin-top: .3rem; }
-      .opt { display: block; width: 100%; text-align: left; font: 500 1.08rem/1.4 var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem 1.1rem; margin-bottom: .6rem; min-height: 56px; cursor: pointer; }
+      .opt::before { content: none; }
+      .opt { display: block; white-space: normal; width: 100%; text-align: left; font: 500 1.08rem/1.4 var(--font-body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 1rem 1.1rem; margin-bottom: .6rem; min-height: 56px; cursor: pointer; }
       .opt:hover { border-color: var(--track); }
       .res { border-radius: var(--r-lg); padding: clamp(1.4rem, 4vw, 2.4rem); background: var(--c); color: #111; margin-top: 1.6rem; }
       .res h2 { font-size: clamp(2.8rem, 10vw, 5rem); line-height: .92; margin: 0 0 .7rem; }
@@ -129,7 +130,7 @@
         <p>Log your 400s in RunBud and see your PRs, progress and predicted times in one place. Free for athletes.</p>
         <div class="btn-row">
           <a class="btn" href="https://apps.apple.com/us/app/runbudapp/id6748336230?ct=site-quiz400&amp;mt=8">Get RunBud free on iPhone</a>
-          <a class="btn btn-ghost-lane" href="app/">On Android? Open myrunbud.com/app</a>
+          <a class="btn btn-ghost-lane" href="app/">On Android? myrunbud.com/app</a>
         </div>
       </aside>
 

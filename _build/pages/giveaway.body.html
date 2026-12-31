@@ -1,0 +1,120 @@
+{TOOL_CSS}
+    <style>
+      .gw-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: clamp(1.1rem, 3vw, 1.6rem); margin: 1.6rem 0; }
+      .gw-form label, .gw-form legend { display: block; font-weight: 600; margin-bottom: .4rem; }
+      .gw-form .opt::before { content: none; }
+      .gw-form .opt { display: inline; white-space: normal; font-weight: 400; color: var(--ink-2); }
+      .gw-form input[type=text], .gw-form input[type=email], .gw-form select { width: 100%; min-height: 52px; padding: .6rem .8rem; font: 500 1.1rem/1.2 var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-sm); }
+      .gw-form fieldset { border: 0; padding: 0; margin: 0; }
+      .gw-two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
+      .gw-check { display: flex; gap: .7rem; align-items: flex-start; font-weight: 400 !important; }
+      .gw-check input { width: 1.3rem; height: 1.3rem; margin-top: .15rem; flex: none; }
+      .gw-radio { display: flex; flex-wrap: wrap; gap: .6rem; }
+      .gw-radio label { display: flex; gap: .5rem; align-items: center; font-weight: 500; background: var(--paper); border: 1px solid var(--line); border-radius: var(--r-sm); padding: .7rem .9rem; margin: 0; }
+      .gw-parent { display: grid; gap: 1rem; border-left: 3px solid var(--line); padding-left: 1rem; }
+      .gw-err { color: var(--danger); font-weight: 600; margin: 0; }
+      .gw-note { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 1.2rem; margin: 1.6rem 0; }
+      .gw-links { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1rem; }
+      .gw-links .btn { flex: 1 1 14rem; text-align: center; }
+      .gw-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+      .gw-prizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem; margin: 1.2rem 0 0; padding: 0; list-style: none; }
+      .gw-prizes li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: .9rem; }
+      .gw-prizes b { display: block; font-family: var(--font-display); font-size: 1.4rem; }
+      .gw-rules ol { padding-left: 1.2rem; }
+      .gw-rules li { margin-bottom: .8rem; }
+      @media (max-width: 560px) { .gw-two, .gw-prizes { grid-template-columns: minmax(0, 1fr); } }
+    </style>
+  <main id="main" class="tool tool-giveaway">
+    <div class="wrap">
+      <div class="tool-in">
+      <h1>What’s your 2027 PR?</h1>
+      <p class="lede">We passed 100 followers on Instagram, so we’re giving back. Enter free from now until Jan 3, 2027. We draw 3 winners on Jan 4.</p>
+      <h2>How to enter</h2>
+      <ol>
+        <li><strong>Follow @myrunbud</strong> on Instagram.</li>
+        <li><strong>Comment your 2027 PR goal</strong> on our giveaway post, like “400m: 52.5”. That’s 1 entry.</li>
+        <li><strong>Tag your training partners</strong> in the comments. Each one is 1 more entry, up to 5.</li>
+        <li><strong>Fill out the form below</strong> for 1 more entry. No Instagram? The form alone enters you.</li>
+        <li><strong>Follow us on TikTok and YouTube</strong> (@myrunbud) and add your names to the form: 1 more entry each.</li>
+      </ol>
+      <div class="gw-links" aria-label="Giveaway links">
+        <a class="btn" id="gw-ig-post" href="https://www.instagram.com/p/DhdPwZjlCqa/" rel="noopener">Follow and comment on Instagram</a>
+        <a class="btn btn-quiet" href="https://www.tiktok.com/@myrunbud" rel="noopener">Follow on TikTok</a>
+        <a class="btn btn-quiet" href="https://www.youtube.com/@myrunbud" rel="noopener">Subscribe on YouTube</a>
+        <a class="btn btn-quiet" href="#gw-form-top">Fill out the form</a>
+      </div>
+      <p class="small" id="gw-ig-note" style="margin-top:.6rem">The Instagram button opens our giveaway post, so you can follow and comment in one place.</p>
+      <ul class="gw-prizes">
+        <li><b>Winner 1</b>A year of RunBud Pro and a $25 running store gift card</li>
+        <li><b>Winner 2</b>A year of RunBud Pro</li>
+        <li><b>Winner 3</b>A year of RunBud Pro</li>
+      </ul>
+
+      <div id="gw-form-top"></div>
+      <div class="gw-note" id="gw-closed" hidden><p id="gw-closed-msg" style="margin:0"></p></div>
+
+      <form class="gw-form" id="gw" novalidate>
+        <div class="gw-two">
+          <div><label for="gw-name">First name</label><input id="gw-name" type="text" autocomplete="given-name" maxlength="40" required></div>
+          <div><label for="gw-email">Email</label><input id="gw-email" type="email" autocomplete="email" maxlength="120" required></div>
+        </div>
+        <div class="gw-two">
+          <div><label for="gw-state">State</label><select id="gw-state" required><option value="">Choose your state</option></select></div>
+          <div><label for="gw-ig">Instagram <span class="opt">(optional, so we can match your comments and message you if you win)</span></label><input id="gw-ig" type="text" autocomplete="off" maxlength="31" placeholder="@yourname"></div>
+        </div>
+        <div class="gw-two">
+          <div><label for="gw-tt">TikTok <span class="opt">(optional: follow @myrunbud for 1 more entry)</span></label><input id="gw-tt" type="text" autocomplete="off" maxlength="25" placeholder="@yourname"></div>
+          <div><label for="gw-yt">YouTube <span class="opt">(optional: subscribe to @myrunbud for 1 more entry)</span></label><input id="gw-yt" type="text" autocomplete="off" maxlength="31" placeholder="@yourchannel"></div>
+        </div>
+        <fieldset>
+          <legend>How old are you?</legend>
+          <div class="gw-radio">
+            <label><input type="radio" name="gw-age" value="18+"> 18 or older</label>
+            <label><input type="radio" name="gw-age" value="13-17"> 13 to 17</label>
+            <label><input type="radio" name="gw-age" value="under13"> Under 13</label>
+          </div>
+        </fieldset>
+        <p class="gw-err" id="gw-young" hidden>Sorry, you need to be 13 or older to enter. Nothing you typed was saved.</p>
+        <div class="gw-parent" id="gw-parent" hidden>
+          <div class="gw-two">
+            <div><label for="gw-pname">Parent or guardian’s name</label><input id="gw-pname" type="text" maxlength="80"></div>
+            <div><label for="gw-pemail">Parent or guardian’s email</label><input id="gw-pemail" type="email" maxlength="120"></div>
+          </div>
+          <label class="gw-check"><input id="gw-pok" type="checkbox"> My parent or guardian gave me permission to enter.</label>
+        </div>
+        <div><label for="gw-goal">Your 2027 PR goal <span class="opt">(optional, e.g. 400m: 52.5)</span></label><input id="gw-goal" type="text" maxlength="60" autocomplete="off"></div>
+        <div class="gw-hp" aria-hidden="true"><label for="gw-site">Leave this empty</label><input id="gw-site" type="text" tabindex="-1" autocomplete="off"></div>
+        <label class="gw-check"><input id="gw-rules" type="checkbox"> I’m a US resident and I’ve read and agree to the <a href="#rules">official rules</a>.</label>
+        <label class="gw-check" id="gw-news-row" hidden><input id="gw-news" type="checkbox"> Email me RunBud news and offers. <span class="opt">(Optional. It doesn’t affect your entry.)</span></label>
+        <p class="gw-err" id="gw-err" role="alert" hidden></p>
+        <div><button class="btn" id="gw-go" type="submit">Enter the giveaway</button></div>
+        <p class="small" style="margin:0">Free to enter. No purchase necessary. One form entry per person.</p>
+      </form>
+
+      <div class="gw-note" id="gw-done" hidden>
+        <h2 style="margin-top:0">You’re in.</h2>
+        <p>We draw winners on Jan 4, 2027 and contact them from support@myrunbud.com or @myrunbud only. We’ll never ask for a payment or a password.</p>
+      </div>
+      </div>
+
+      <section class="gw-rules" id="rules">
+        <h2>Official rules</h2>
+        <p><strong>RunBud 2027 PR Giveaway. NO PURCHASE NECESSARY TO ENTER OR WIN. A purchase or payment of any kind will not increase your chances of winning. Void where prohibited.</strong></p>
+        <ol>
+          <li><strong>Sponsor.</strong> RunBud (myrunbud.com). Contact: support@myrunbud.com.</li>
+          <li><strong>Who can enter.</strong> Legal residents of the 50 United States and the District of Columbia who are 13 or older when they enter. Entrants under 18 need permission from a parent or legal guardian, and a parent or guardian may have to accept the prize for them. The Sponsor’s owner and the members of the owner’s immediate family and household can’t enter.</li>
+          <li><strong>Entry period.</strong> The giveaway starts December 27, 2026 at 12:00 AM Eastern Time and ends January 3, 2027 at 11:59 PM Eastern Time. Comments, tags and forms outside that period don’t count.</li>
+          <li><strong>How to enter.</strong> There are two free ways to enter, and you can use either or both. <em>On Instagram:</em> follow @myrunbud and comment your 2027 PR goal on the @myrunbud giveaway post. <em>On the web:</em> fill out the free entry form at myrunbud.com/giveaway. You don’t need an Instagram account to enter: the form alone is a full entry.</li>
+          <li><strong>How entries are counted.</strong> A comment with your 2027 PR goal on the giveaway post is 1 entry per Instagram account, however many times you comment. Each different real person you tag in your comments is 1 bonus entry, up to 5 per account. Tagging someone doesn’t enter them; they enter on their own. The entry form is 1 entry per person and per email address. Following @myrunbud on TikTok and subscribing to @myrunbud on YouTube are 1 bonus entry each, if you list your TikTok and YouTube names on the form. Each person can have at most 9 entries. Instagram, TikTok and YouTube entries count only if you still follow or subscribe when winners are drawn; we check this only for winners, who may be asked for a screenshot. If a winner listed a follow or subscription they don’t have, they lose the prize and we draw again. Downloading the RunBud app or buying anything does not earn entries or improve your odds. Entries made with false information, fake or brand accounts, more than one email address or Instagram account, or automated means are void.</li>
+          <li><strong>Prizes.</strong> Three winners. Each winner gets 12 months of RunBud Pro, added to their RunBud account (approximate retail value $59.99). If a winner already has Pro, it is extended by 12 months. The first winner drawn also gets a $25 digital gift card to a US running store of their choice that sells digital gift cards (approximate retail value $25). Total approximate retail value of all prizes: $204.97. Prizes can’t be transferred or exchanged for cash. The Sponsor may substitute a prize of equal or greater value.</li>
+          <li><strong>Drawing and odds.</strong> On January 4, 2027, the Sponsor will choose the winners at random from all eligible entries received, with each entry counted as set out above. A person can win only one prize. The odds of winning depend on the number of eligible entries. Winners must confirm that they meet the rules (including US residency and age) before getting a prize.</li>
+          <li><strong>Telling the winners.</strong> We contact winners by email and, if they gave one, by Instagram message from @myrunbud. Winners have 72 hours to reply. If a winner doesn’t reply, can’t be reached or isn’t eligible, we draw an alternate. We will only contact you from support@myrunbud.com or @myrunbud, and we will never ask for a payment, a password or bank details.</li>
+          <li><strong>Winners list.</strong> For the names of the winners, email support@myrunbud.com by February 4, 2027.</li>
+          <li><strong>Your information.</strong> We use what you enter, and the public comments and tags on our giveaway post, only to run this giveaway, to contact winners and, if you choose, to send RunBud news. We don’t sell it. We delete entries by March 31, 2027, except what we need to deliver prizes. See our <a href="privacy.html">privacy policy</a>.</li>
+          <li><strong>Instagram.</strong> This giveaway is not sponsored, endorsed or administered by, or associated with, Instagram. By entering, you release Instagram from any liability. Send questions about the giveaway to the Sponsor, not to Instagram.</li>
+          <li><strong>General.</strong> By entering, you agree to these rules and to the Sponsor’s decisions, which are final. To the extent the law allows, you release the Sponsor from liability for injury, loss or damage connected with the giveaway or a prize. The Sponsor may disqualify anyone who tampers with the giveaway or breaks these rules, and may cancel or change the giveaway if fraud, technical failure or anything else beyond its control affects it. Winners are responsible for any taxes on their prize. These rules are governed by the laws of Pennsylvania.</li>
+        </ol>
+      </section>
+{CTA}
+    </div>
+  </main>

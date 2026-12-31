@@ -1,4 +1,4 @@
-"""Help pages for version 2.2: help.html and one page per topic.
+"""Help pages, checked against version 2.3: help.html and one page per topic.
 
 Each topic is (file, title, one-line summary, [(anchor, heading, html), ...]).
 Wording follows the labels in the app, so check the screens when they change.
@@ -105,7 +105,7 @@ TOPICS = [
         <li>Pick how long each visit is, from 10 to 60 minutes.</li>
         <li>Add where to find you, a video link or a note, then tap <b>Save</b>.</li>
       </ol>
-      <p>Choose your visit length and start times before people book. If you change them later, look through your bookings for any that overlap.</p>'''),
+      <p>You can change your visit length or start times later. Times that overlap a booking are no longer offered. Everyone needs version 2.3 or newer for that, so ask your team to update.</p>'''),
         ('book', 'Book a time', f'''
       <ol>
         <li>{TEAM}, then <b>Hours</b>, and tap the person you want to see.</li>
@@ -146,7 +146,7 @@ TOPICS = [
       </ol>
       <p>For the Lock Screen, touch and hold it, tap <b>Customize</b>, then tap the area by the clock.</p>'''),
         ('android', 'Add one on Android', '''
-      <p>Touch and hold an empty part of your Home screen, tap <b>Widgets</b>, find RunBud and drag one out. The steps can differ a little between phones. Widgets come with the Android app, not the web app.</p>'''),
+      <p>The Android app is still in testing. If you have it, touch and hold an empty part of your Home screen, tap <b>Widgets</b>, find RunBud and drag one out. The steps can differ a little between phones. The web app at myrunbud.com/app works on any Android phone, but it doesn't have widgets.</p>'''),
         ('list', 'Which widgets there are', '''
       <div class="help-table"><table>
         <thead><tr><th scope="col">Widget</th><th scope="col">What it shows</th></tr></thead>
@@ -210,7 +210,7 @@ def topic_body(topic):
 def hub_body():
     items = ''.join(f'<li><a href="{f}"><b>{t}</b>{lead}</a></li>' for f, t, lead, _ in TOPICS)
     return _wrap(f'''      <h1>Help</h1>
-      <p class="lede">How to use the team tools and widgets in RunBud 2.2. Don't see something? Update the app first.</p>
+      <p class="lede">How to use the team tools and widgets in RunBud. Don't see something? Update the app first.</p>
       <p>Need a person? <a href="support.html">Contact support</a>.</p>
       <h2 id="topics">Pick a topic</h2>
       <ul class="help-list">{items}</ul>''')

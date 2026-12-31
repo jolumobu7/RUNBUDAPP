@@ -2,7 +2,9 @@
 
 Usage: followers.py MAIN_JSON LIVE_JSON OUT_JSON
 Starts from whichever file is newer, so a hand-made update on main always wins.
-LinkedIn and X can't be read without signing in, and Instagram often refuses GitHub's servers.
+Instagram's number comes from its official API, through our own server (which holds the key).
+If that's missing or old, its public page is tried, though Instagram often refuses GitHub's servers.
+LinkedIn and X can't be read without signing in.
 Those keep their last number, and "checked" says when each one was last really read.
 """
 import datetime, json, re, sys, urllib.request
@@ -13,6 +15,26 @@ PAGES = {
     "facebook": ("https://www.facebook.com/people/Run-Bud/61597832638063/", r'og:description" content="Run Bud\. ([\d,.]+[KM]?) followers?'),
     "threads": ("https://www.threads.com/@myrunbud", r'og:description" content="([\d,.]+[KM]?) Followers?'),
 }
+OFFICIAL = "https://us-central1-runbud-26fe3.cloudfunctions.net/runBuddies"
+FRESH_HOURS = 6
+
+
+def official(get):
+    """Counts read from a platform's own API: {"instagram": (count, when)}. Old ones are left out."""
+    try:
+        found = json.loads(get(OFFICIAL)).get("followers") or {}
+    except Exception as e:
+        print(f"official counts: not read ({type(e).__name__})")
+        return {}
+    now, out = datetime.datetime.now(datetime.timezone.utc), {}
+    for net, v in found.items():
+        try:
+            count, at = v["count"], datetime.datetime.fromtimestamp(v["at"] / 1000, datetime.timezone.utc)
+        except (KeyError, TypeError, ValueError, OverflowError, OSError):
+            continue
+        if net in PAGES and type(count) is int and count >= 0 and now - at < datetime.timedelta(hours=FRESH_HOURS):
+            out[net] = (count, min(at, now).strftime("%Y-%m-%dT%H:%M:%SZ"))
+    return out
 
 
 def number(text):
@@ -48,7 +70,13 @@ def main(main_path, live_path, out_path, get=fetch):
     counts, read = dict(base["counts"]), 0
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     checked = {n: base.get("checked", {}).get(n, base["updated"]) for n in counts}
+    known = official(get)
     for net, (url, pattern) in PAGES.items():
+        if net in known:
+            counts[net], checked[net] = known[net]
+            print(f"{net}: {counts[net]} (official)")
+            read += 1
+            continue
         try:
             found = re.search(pattern, get(url))
         except Exception as e:
