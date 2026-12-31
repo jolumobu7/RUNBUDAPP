@@ -95,6 +95,35 @@
       </div>
     </section>
 
+    <section class="section" id="what-it-does" aria-labelledby="drop-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="drop-title">Same practice. Chase a faster time.</h2>
+          <p>A lot of what makes you faster happens outside practice. Put in your times, then scroll to see what each part of RunBud does for you.</p>
+        </div>
+        <div class="drop" id="drop-line">
+  <form class="drop-set" id="drop-set" novalidate>
+    <div class="field"><label for="drop-now">Your time now</label><input id="drop-now" type="text" inputmode="decimal" autocomplete="off" value="50.80" aria-describedby="drop-err"></div>
+    <div class="field"><label for="drop-goal">Your goal</label><input id="drop-goal" type="text" inputmode="decimal" autocomplete="off" value="49.60" aria-describedby="drop-err"></div>
+    <p class="form-error" id="drop-err" role="alert"></p>
+  </form>
+  <div class="drop-clock" aria-hidden="true"><span id="drop-time">50.80</span><small id="drop-step">Today</small></div>
+  <ol class="drop-steps">
+    <li class="drop-end drop-start"><div class="drop-runner"><b data-now>50.80</b><span>You today. Same practice as everyone else.</span></div></li>
+    <li data-name="Hips and core"><h3>Hips and core</h3><p>Hip flexors lift your knee on every stride. RunBud gives you a short routine to build them, about 8 minutes, and leaves out anything that hurts.</p></li>
+    <li data-name="Sleep"><h3>Sleep</h3><p>It's when your body recovers from the hard days. Log it in 30 seconds and RunBud tells you when to ease off.</p></li>
+    <li data-name="Water and food"><h3>Water and food</h3><p>A daily water goal from your weight, training and the weather, plus easy meals for practice and race day.</p></li>
+    <li data-name="Lifting"><h3>Lifting</h3><p>Log every lift and see your progress. Pro has a plan for your event.</p></li>
+    <li data-name="Every workout, logged"><h3>Every workout, logged</h3><p>Splits, effort and how you felt, whether your coach writes the plan or RunBud Coach does. You see what's working and when you're doing too much.</p></li>
+    <li class="drop-end drop-finish"><div class="drop-runner"><b data-goal>49.60</b><span>Your goal. <em data-gap>1.20 s</em> faster.</span></div></li>
+  </ol>
+  <p class="small drop-note">The clock counts down to the goal you typed. It isn't a promise, and nobody can say how much each part is worth. That's different for everyone.</p>
+</div>
+
+        <p style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:.75rem"><a class="btn" href="account.html?new=1">Create a free account</a><a class="btn btn-quiet" href="app/?try=1">Look around first</a></p>
+      </div>
+    </section>
+
     <section class="wrap" aria-labelledby="profile-name">
       <div class="dash-card">
         <div class="dash-main">
@@ -595,5 +624,67 @@
 })();
 </script>
   <script src="race.js?v=20261229a" defer></script>
+<script>
+(function () {
+  var box = document.getElementById("drop-line");
+  if (!box) return;
+  var a = document.getElementById("drop-now"), b = document.getElementById("drop-goal"), err = document.getElementById("drop-err");
+  var clock = document.getElementById("drop-time"), label = document.getElementById("drop-step");
+  var steps = [].slice.call(box.querySelectorAll(".drop-steps > li")), last = steps.length - 1;
+  var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var now = 50.8, goal = 49.6, shown = now, at = 0, frame = 0;
+  function read(s) {
+    var m = /^\s*(?:(\d{1,2}):)?(\d{1,2})(?:\.(\d{1,2}))?\s*$/.exec(s);
+    if (!m || (m[1] && +m[2] > 59)) return null;
+    var v = (+(m[1] || 0)) * 60 + +m[2] + +("0." + (m[3] || 0));
+    return v > 0 ? v : null;
+  }
+  function text(v) {
+    var c = Math.round(v * 100), m = Math.floor(c / 6000), s = ((c % 6000) / 100).toFixed(2);
+    return m ? m + ":" + (s.length < 5 ? "0" + s : s) : s;
+  }
+  function all(sel, t) { [].forEach.call(box.querySelectorAll(sel), function (x) { x.textContent = t; }); }
+  function run() {
+    var to = now + (goal - now) * at / last, from = shown, t0 = performance.now();
+    cancelAnimationFrame(frame);
+    if (still) { shown = to; clock.textContent = text(to); return; }
+    (function tick(t) {
+      var p = Math.min(1, Math.max(0, (t - t0) / 450));
+      shown = from + (to - from) * p;
+      clock.textContent = text(shown);
+      if (p < 1) frame = requestAnimationFrame(tick);
+    })(t0);
+  }
+  function place() {
+    var line = window.innerHeight * 0.62, n = 0;
+    steps.forEach(function (li, i) { if (li.getBoundingClientRect().top < line) n = i; });
+    steps.forEach(function (li, i) { li.classList.toggle("on", i <= n); });
+    if (n === at) return;
+    at = n;
+    label.textContent = n === 0 ? "Today" : n === last ? "Your goal" : steps[n].getAttribute("data-name");
+    run();
+  }
+  function typed() {
+    var x = read(a.value), y = read(b.value);
+    var bad = x === null || y === null ? "Type a time like 50.80 or 2:04.5." : y >= x ? "Make your goal faster than your time now." : "";
+    err.textContent = bad;
+    a.setAttribute("aria-invalid", bad ? "true" : "false");
+    b.setAttribute("aria-invalid", bad ? "true" : "false");
+    if (bad) return;
+    now = x; goal = y;
+    all("[data-now]", text(now)); all("[data-goal]", text(goal)); all("[data-gap]", text(now - goal) + " s");
+    run();
+  }
+  var wait;
+  [a, b].forEach(function (i) { i.addEventListener("input", function () { clearTimeout(wait); wait = setTimeout(typed, 500); }); });
+  document.getElementById("drop-set").addEventListener("submit", function (e) { e.preventDefault(); typed(); });
+  var due = false;
+  window.addEventListener("scroll", function () { if (due) return; due = true; requestAnimationFrame(function () { due = false; place(); }); }, { passive: true });
+  window.addEventListener("resize", place);
+  box.classList.add("live");
+  steps[0].classList.add("on");
+  place();
+})();
+</script>
 </body>
 </html>
