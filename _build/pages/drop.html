@@ -1,18 +1,27 @@
-<div class="drop" id="drop-line">
-  <form class="drop-set" id="drop-set" novalidate>
-    <div class="field"><label for="drop-now">Your time now</label><input id="drop-now" type="text" inputmode="decimal" autocomplete="off" value="50.80" aria-describedby="drop-err"></div>
-    <div class="field"><label for="drop-goal">Your goal</label><input id="drop-goal" type="text" inputmode="decimal" autocomplete="off" value="49.60" aria-describedby="drop-err"></div>
-    <p class="form-error" id="drop-err" role="alert"></p>
+<div class="mo" id="month">
+  <form class="mo-set" id="mo-set" novalidate>
+    <div class="field"><label for="mo-time">Your time</label><input id="mo-time" type="text" inputmode="decimal" autocomplete="off" value="50.80" aria-describedby="mo-err"></div>
+    <div class="field"><label for="mo-event">Event</label><select id="mo-event"><option value="0.1">100 or 200</option><option value="0.13" selected>400</option><option value="0.15">800</option><option value="0.18">Mile and up</option></select></div>
+    <div class="field"><label for="mo-level">Level</label><select id="mo-level"><option value="1" selected>College</option><option value="1.5">High school</option></select></div>
+    <p class="form-error" id="mo-err" role="alert"></p>
   </form>
-  <div class="drop-clock" aria-hidden="true"><span id="drop-time">50.80</span><small id="drop-step">Today</small></div>
-  <ol class="drop-steps">
-    <li class="drop-end drop-start"><div class="drop-runner"><b data-now>50.80</b><span>You today. Same practice as everyone else.</span></div></li>
-    <li data-name="Hips and core"><h3>Hips and core</h3><p>Hip flexors lift your knee on every stride. RunBud gives you a short routine to build them, about 8 minutes, and leaves out anything that hurts.</p></li>
-    <li data-name="Sleep"><h3>Sleep</h3><p>It's when your body recovers from the hard days. Log it in 30 seconds and RunBud tells you when to ease off.</p></li>
-    <li data-name="Water and food"><h3>Water and food</h3><p>A daily water goal from your weight, training and the weather, plus easy meals for practice and race day.</p></li>
-    <li data-name="Lifting"><h3>Lifting</h3><p>Log every lift and see your progress. Pro has a plan for your event.</p></li>
-    <li data-name="Every workout, logged"><h3>Every workout, logged</h3><p>Splits, effort and how you felt, whether your coach writes the plan or RunBud Coach does. You see what's working and when you're doing too much.</p></li>
-    <li class="drop-end drop-finish"><div class="drop-runner"><b data-goal>49.60</b><span>Your goal. <em data-gap>1.20 s</em> faster.</span></div></li>
+  <ol class="mo-line" id="mo-line" tabindex="0" aria-label="One month, left to right">
+    <li><p class="mo-when">Day 1</p><div class="mo-card mo-run mo-first"><p>You today</p><p class="mo-foot"><span>Start</span><b data-start>50.80</b></p></div></li>
+    <li><p class="mo-when">Week 1</p><div class="mo-card"><h3>Hips and core</h3><p>A short routine to build your hip flexors and core. It leaves out anything that hurts.</p><p class="mo-study"><span>In a study</span><b>&minus;3.8%</b> 40-yard sprint after 8 weeks of hip flexor work. The people in this study weren't trained sprinters.</p><p class="mo-foot"><span data-pct>&minus;0.13%</span><b data-time>50.73</b></p></div></li>
+    <li><p class="mo-when">Week 2</p><div class="mo-card"><h3>Sleep</h3><p>Log it in 30 seconds. RunBud tells you when to ease off.</p><p class="mo-study"><span>In a study</span><b>&minus;4.3%</b> Sprint time after 5 to 7 weeks of longer sleep, in 11 college basketball players.</p><p class="mo-foot"><span data-pct>&minus;0.26%</span><b data-time>50.67</b></p></div></li>
+    <li><p class="mo-when">Week 3</p><div class="mo-card"><h3>Water and food</h3><p>A water goal that fits you, and easy meals for practice and race day.</p><p class="mo-study"><span>In a study</span><b>+1:19</b> Slower 5K when runners were low on water. Short sprints didn't change.</p><p class="mo-foot"><span data-pct>&minus;0.39%</span><b data-time>50.60</b></p></div></li>
+    <li><p class="mo-when">Week 4</p><div class="mo-card"><h3>Lifting and logging</h3><p>Log every lift and workout, so you can see what's working.</p><p class="mo-study"><span>In a study</span><b>&minus;3.1%</b> Average sprint gain from strength training, across 15 studies.</p><p class="mo-foot"><span data-pct>&minus;0.52%</span><b data-time>50.54</b></p></div></li>
+    <li><p class="mo-when">Day 30</p><div class="mo-card mo-run"><p>You, <em data-gap>0.26 s</em> faster</p><p class="mo-foot"><span data-total>&minus;0.52%</span><b data-end>50.54</b></p></div></li>
   </ol>
-  <p class="small drop-note">The clock counts down to the goal you typed. It isn't a promise, and nobody can say how much each part is worth. That's different for everyone.</p>
+  <p class="mo-nav"><button class="btn btn-quiet" type="button" id="mo-back">Back</button><button class="btn btn-quiet" type="button" id="mo-next">Next week</button></p>
+  <p class="small mo-note">The time on each card is an example of all your training together, not that one habit. It uses RunBud's own estimate of a typical month. Your month could be better, worse or flat. The study results can't be added up.</p>
+  <details class="mo-src"><summary>Where the numbers come from</summary>
+    <ul>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/16095411/">Hip flexor training, 2005</a>: 24 people trained and 24 didn't. The trained group ran the 40-yard dash 3.8% faster.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/21731144/">Longer sleep, Stanford, 2011</a>: sprint drill went from 16.2 to 15.5 seconds. There was no comparison group, so some of it could be from practice.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/4033401/">Low on water, 1985</a>: 8 men ran the 5K 1.31 minutes slower. A <a href="https://ro.ecu.edu.au/ecuworks/5330">2005 study</a> of 50, 200 and 400 m races found no real change.</li>
+      <li><a href="https://pubmed.ncbi.nlm.nih.gov/25059334/">Strength and sprinting, 2014</a>: 15 studies and 510 people, 3.11% faster on average.</li>
+      <li><b>The monthly estimate:</b> 0.10% to 0.18% a week for college athletes, by event, and one and a half times that in high school. It's the same estimate RunBud's goal check uses. It's ours, not from a study.</li>
+    </ul>
+  </details>
 </div>
