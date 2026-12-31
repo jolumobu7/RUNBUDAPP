@@ -136,7 +136,7 @@ def athletes_body(src):
         'today': 'app-today', 'ways': 'join', 'runbud-coach': 'app-coach', 'log': 'session', 'recovery': 'checkin',
         'progress': 'app-insights', 'sharing': 'join', 'more': 'guide', 'privacy': 'watch',
     }, {
-        'today': 'Your day', 'ways': 'With or without a coach', 'runbud-coach': 'RunBud Coach', 'log': 'Logging',
+        'today': 'Your day', 'ways': 'With or without a coach', 'runbud-coach': 'RunBud Coach', 'science': 'The science', 'log': 'Logging',
         'recovery': 'Recovery', 'progress': 'Progress', 'sharing': 'Teams and sharing', 'more': 'Learn and recruiting', 'privacy': 'Privacy',
     })
 

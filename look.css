@@ -292,3 +292,5 @@ html .way, html .panel-dark, html .finish-card, html .hero-card, html .ad-card, 
 
 /* Keeps the sign-up form close to the top on phones */
 @media (max-width: 820px) { .does li { padding-top: .45rem; padding-bottom: .45rem; font-size: 1rem; } }
+
+.dash-own { margin: 0 0 1rem; color: #c9d8ee; font-size: .98rem; }
