@@ -28,7 +28,7 @@ CSS = '''    <style>
 '''
 MORE = [('get-faster.html', 'How to get faster'), ('get-faster-100m.html', '100m'), ('get-faster-200m.html', '200m'), ('get-faster-400m.html', '400m'),
         ('winter-sprint-week.html', 'Free sprint week'), ('pace-calculator.html', 'Pace calculator'), ('best-track-apps.html', 'Best track apps')]
-SAFE = '<p>Pain that changes how you run means stop, and tell a coach, athletic trainer or doctor. If you have a coach, their plan comes first.</p>'
+SAFE = '<h2>Before you start</h2>\n      <p><b>On a team?</b> Use this to understand your training. Don\'t add these sessions on top of practice.</p>\n      <p><b>New to sprinting?</b> Start with one or two short sprint days, warm up well, and build up over a few weeks.</p>\n      <p>This is general advice, not a plan made for you. Pain that changes how you run means stop, and tell a coach, athletic trainer or doctor. If you have a coach, their plan comes first.</p>'
 
 
 def build(name, h1, answer, body, src=()):
@@ -51,12 +51,12 @@ def build(name, h1, answer, body, src=()):
 
 GENERAL = '''      <h2>What to do each week</h2>
       <ol>
-        <li><b>Sprint fast, 2 or 3 days a week.</b> Short sprints at 95% or faster teach your body to run fast. Running at 75% all week mostly makes you tired.</li>
-        <li><b>Rest all the way between reps.</b> Coaches often use 1 to 2 minutes for every second you sprint. A 4-second sprint gets 4 to 8 minutes.</li>
-        <li><b>Leave about 48 hours between hard sprint days.</b> That's why Monday, Wednesday and Friday, or Monday, Thursday and Saturday, work well.</li>
-        <li><b>Lift and jump.</b> Strength work, jumps and pulling a light sled all helped athletes sprint faster in a review of many studies. No single one was best.</li>
-        <li><b>Look after your hamstrings.</b> Programs that included Nordic curls had about half the hamstring injuries.</li>
-        <li><b>Sleep 8 to 10 hours if you're 13 to 18.</b> In one small study, college basketball players ran a timed sprint faster after 5 to 7 weeks of sleeping more.</li>
+        <li><b>Sprint fast, 2 or 3 days a week.</b> That suits many trained sprinters. If you're new, start with 1 or 2. Keep fast days truly fast, around 95% or more, and easy days easy.</li>
+        <li><b>Rest all the way between reps.</b> Many sprint coaches use a rule of thumb: 1 to 2 minutes for every second of all-out sprinting. So a 4-second sprint gets 4 to 8 minutes.</li>
+        <li><b>Leave about 48 hours between hard sprint days.</b> Hard lifting, jumping and meets count too, so look at your whole week.</li>
+        <li><b>Lift and jump.</b> Strength work, jumps and pulling a light sled all helped athletes sprint faster in a review of many studies. No single one was best. Most of those athletes played football, soccer or rugby.</li>
+        <li><b>Look after your hamstrings.</b> In a review across many sports, programs that included Nordic curls had about half the hamstring injuries. Start with a few and build up slowly.</li>
+        <li><b>Sleep 8 to 10 hours if you're 13 to 18.</b> Sleep may help speed too. In a small study of 11 college basketball players, sprint times improved after weeks of extra sleep.</li>
       </ol>
       <h2>What slows people down</h2>
       <ul>
@@ -74,8 +74,9 @@ G100 = '''      <h2>The three parts of a faster 100m</h2>
       <h3>2. Raise your top speed</h3>
       <p>Flying sprints: build up for 20 to 30 meters, then run 10 to 20 meters as fast as you can while staying loose.</p>
       <h3>3. Hold it to the line</h3>
-      <p>Everyone slows down near the end of a 100. The goal is to slow down less. Runs of 7 to 15 seconds, close to full speed with full rest, train that.</p>
-      <h2>A simple week</h2>
+      <p>Everyone slows down near the end of a 100. The goal is to slow down less. Coaches train that with a few longer sprints of 7 to 15 seconds, close to full speed, with full rest. Learn to run the short ones well first.</p>
+      <h2>An example week</h2>
+      <p>This is for someone who already trains and doesn't have a coach's plan.</p>
       <ul>
         <li><b>Day 1:</b> short starts, then lift</li>
         <li><b>Day 2:</b> flying sprints, then lift</li>
@@ -88,9 +89,9 @@ G200 = '''      <h2>What makes a faster 200m</h2>
       <h3>1. More top speed</h3>
       <p>The faster your 100, the easier a fast 200 gets. Keep short starts and flying sprints in your week.</p>
       <h3>2. A better curve</h3>
-      <p>Half the race is a turn. Do some starts and sprints on the curve. Lean with your whole body, not only your head, and stay close to the inside line.</p>
+      <p>Half the race is a turn. Do some starts and sprints on the curve. Let your whole body lean a little into the turn, stay relaxed, and run smoothly in your own lane.</p>
       <h3>3. Speed that lasts</h3>
-      <p>Run 120 to 180 meters fast and relaxed, with 8 minutes or more between. Stop when your times start to fall off.</p>
+      <p>As an example, a trained sprinter might run 2 to 4 times 120 to 150 meters, fast and relaxed, with 8 minutes or more between. Stop when you can't hold your time or your form.</p>
       <h2>How to run the race</h2>
       <ol>
         <li>Drive hard out of the blocks</li>
@@ -101,35 +102,36 @@ G200 = '''      <h2>What makes a faster 200m</h2>
       <p>Put your 200 time in the <a href="pace-calculator.html">sprint pace calculator</a> to get practice times.</p>
 '''
 G400 = '''      <h2>Why the 400m is different</h2>
-      <p>In one study of trained 400 runners, about 41% of the energy for men and 45% for women came from the aerobic system, the one you use on easy runs. So you need real speed and some fitness under it.</p>
+      <p>In one study of trained 400 runners, about 41% of the energy for men and 45% for women came from the aerobic system, which uses oxygen. The rest came from the systems you use in all-out sprints. So you need real speed and some fitness under it.</p>
       <h2>What to work on</h2>
       <h3>1. Speed first</h3>
       <p>A faster 200 makes your first half of the 400 feel easier. Keep one short, fast day every week.</p>
       <h3>2. Speed that lasts</h3>
-      <p>A few fast runs of 150 to 300 meters with long rest. These should be hard, so once a week is plenty for most people.</p>
+      <p>A few fast runs of 150 to 300 meters, often with 8 minutes or more of rest. This is hard training for athletes who've built up to it, so once a week is plenty for most people. If you're new, stay at 150 and do fewer.</p>
       <h3>3. Easy running</h3>
-      <p>Relaxed tempo on grass builds fitness without wearing you out. You should be able to talk.</p>
-      <h2>How to run the race</h2>
+      <p>Relaxed tempo on grass is one way to build fitness without wearing you out. You should be able to talk.</p>
+      <h2>One way to run the race</h2>
+      <p>Everyone's best 400 is a little different. Practice this, then adjust it with your coach.</p>
       <ol>
         <li><b>First 50:</b> get out hard</li>
         <li><b>Backstretch:</b> settle and float. Fast, but loose</li>
-        <li><b>Second curve:</b> start pushing before you feel ready</li>
+        <li><b>Second curve:</b> pick your effort back up. This is where most people slow down</li>
         <li><b>Last 100:</b> stay tall, and keep your arms going</li>
       </ol>
       <p>Not sure how you should race it? Take the <a href="400-runner-quiz.html">400m runner quiz</a>, then get practice times from the <a href="pace-calculator.html">pace calculator</a>.</p>
 '''
-APPS = '''      <p>We make RunBud, so read this with that in mind. We compared what each app says on its App Store page on January 1, 2027. We haven't trained with every one. Most are free to download and charge for plans, so check the price before you start a trial.</p>
+APPS = '''      <p>We make RunBud, so read this with that in mind. We compared what each app says on its App Store page on January 1, 2027. We haven't tested them, so this is what they say they do. Apps and prices change. Most are free to download and charge for plans, so check the price before you start a trial.</p>
       <h2>Pick by what you need</h2>
       <div class="scroll"><table>
         <thead><tr><th scope="col">You want</th><th scope="col">Look at</th><th scope="col">Why</th></tr></thead>
         <tbody>
           <tr><td>One app for every track event, your log, your meets and your team</td><td><b>RunBud</b></td><td>Sprints, hurdles, jumps, throws and distance. Logging and team tools are free. Plans built for you are in RunBud Pro</td></tr>
-          <tr><td>A program made mostly for sprinters</td><td><b>Sprint U</b></td><td>Made with a professional sprinter. Plans change with your schedule and how recovered you are</td></tr>
-          <tr><td>To start sprinting for fitness</td><td><b>3AK Sprinting</b></td><td>Made for beginners, with thousands of ratings. Most features need a subscription</td></tr>
-          <tr><td>To time a sprint with your camera</td><td><b>SprintLab</b> or <b>Metric Sprint</b></td><td>Both time you from video. RunBud doesn't do this</td></tr>
-          <tr><td>To turn a photo of a workout into a log</td><td><b>StrideBuddy</b></td><td>Uses AI to read workouts you type, say or photograph</td></tr>
-          <tr><td>A simple track log</td><td><b>TrackNote</b> or <b>Sprint Companion</b></td><td>Both focus on logging sprint sessions</td></tr>
-          <tr><td>Distance plans and GPS watches</td><td><b>V.O2</b> or <b>Final Surge</b></td><td>Strong watch connections and made with distance runners in mind</td></tr>
+          <tr><td>A program made mostly for sprinters</td><td><b><a href="https://apps.apple.com/us/app/sprint-u-speed-mastery/id6773935990">Sprint U</a></b></td><td>Made with a professional sprinter. Plans change with your schedule and how recovered you are</td></tr>
+          <tr><td>To start sprinting for fitness</td><td><b><a href="https://apps.apple.com/us/app/3ak-sprinting/id6756290066">3AK Sprinting</a></b></td><td>Builds you a plan, checks your technique with AI and has thousands of ratings. Most features need a subscription</td></tr>
+          <tr><td>To time a sprint with your camera</td><td><b><a href="https://apps.apple.com/us/app/metric-sprint-speed-testing/id6789405870">Metric Sprint</a></b>, <b><a href="https://apps.apple.com/us/app/sprintlab-sprint-training/id6795292333">SprintLab</a></b> or <b>RunBud</b></td><td>Metric Sprint times you automatically. In SprintLab and RunBud, you film a sprint and mark the start and finish. RunBud's Sprint film also gives your speed, steps and ground contact</td></tr>
+          <tr><td>To turn a photo of a workout into a log</td><td><b><a href="https://apps.apple.com/us/app/stridebuddy-track-field/id6760190939">StrideBuddy</a></b></td><td>Uses AI to read workouts you type, say or photograph. Rated 18+ on the App Store</td></tr>
+          <tr><td>A simple track log</td><td><b><a href="https://apps.apple.com/us/app/tracknote-track-field-log/id6754860468">TrackNote</a></b> or <b><a href="https://apps.apple.com/us/app/sprint-companion/id6825773301">Sprint Companion</a></b></td><td>TrackNote also logs meets and form videos. Sprint Companion logs reps and PRs, and is rated 18+</td></tr>
+          <tr><td>Distance plans and GPS watches</td><td><b><a href="https://apps.apple.com/us/app/v-o2-running-coach/id977666802">V.O2</a></b> or <b><a href="https://apps.apple.com/us/app/final-surge/id929796646">Final Surge</a></b></td><td>Strong watch connections and made with distance runners in mind</td></tr>
         </tbody>
       </table></div>
       <h2>Where RunBud is a good fit</h2>
@@ -138,10 +140,11 @@ APPS = '''      <p>We make RunBud, so read this with that in mind. We compared w
         <li>You want your training, meets, PRs and team in one place</li>
         <li>You want a plan that isn't written by AI</li>
         <li>You want to log for free</li>
+        <li>You want to time a sprint from a slow-motion video</li>
       </ul>
       <h2>Where another app may fit better</h2>
       <ul>
-        <li>You want the app to time or study your form from video</li>
+        <li>You want automatic timing, or AI to study your form from video. In RunBud you mark the video yourself</li>
         <li>You want an Apple Watch app today. Ours is still coming</li>
         <li>You want an app with years of reviews. RunBud is new, with a small number of ratings</li>
         <li>You want an Android app today. RunBud is on the web at <a href="app/">myrunbud.com/app</a> while the Android app is in testing</li>
@@ -174,6 +177,8 @@ TEAM = '''      <h2>What you can run from one place</h2>
         <li>Look at check-ins before practice and change what you need to</li>
       </ol>
       <h2>Questions coaches ask</h2>
+      <h3>Can I use it now?</h3>
+      <p>Yes. Any coach can make an account, create a team and invite athletes today.</p>
       <h3>Does it cost anything?</h3>
       <p>Team tools are free for coaches and athletes. RunBud Pro for the whole team is optional. See <a href="pricing.html">plans and pricing</a>.</p>
       <h3>Does RunBud replace my training?</h3>
@@ -195,13 +200,13 @@ PAGES = {
    'How to get faster in the 100m', 'A faster 100m comes from three things: building speed longer out of the blocks, a higher top speed, and slowing down less at the end. Train each one fresh, with full rest.',
    G100 + '      ' + SAFE, ('sprint', 'strength'), 'site-100m', 'Get a 100m plan that fits your week', 'Log your starts and flying sprints for free. RunBud Coach, part of RunBud Pro, builds the plan around your goal meet.'),
  'get-faster-200m.html': ('How to get faster in the 200m | RunBud', 'How to drop your 200m time: top speed, running the curve and speed that lasts. Simple workouts and a race plan, with sources.',
-   'How to get faster in the 200m', 'To run a faster 200m, raise your top speed, practice sprinting on the curve, and do a few fast runs of 120 to 180 meters with long rest.',
+   'How to get faster in the 200m', 'To run a faster 200m, raise your top speed, practice sprinting on the curve, and do a few fast, longer sprints with plenty of rest.',
    G200 + '      ' + SAFE, ('sprint', 'strength'), 'site-200m', 'Get a 200m plan that fits your week', 'Log every rep for free and watch your times. RunBud Coach, part of RunBud Pro, builds the plan around your goal meet.'),
  'get-faster-400m.html': ('How to get faster in the 400m | RunBud', 'How to drop your 400m time: speed first, then speed that lasts, plus easy running. Includes a simple race plan, with sources.',
-   'How to get faster in the 400m', 'To run a faster 400m, get faster over 200 first, add one hard day of 150 to 300 meter runs each week, and keep some easy running so you can hold on at the end.',
+   'How to get faster in the 400m', 'To run a faster 400m, get faster over 200 first, build up to one hard day of longer sprints each week, and keep some easy running so you can hold on at the end.',
    G400 + '      ' + SAFE, ('e400', 'sprint'), 'site-400m', 'Get a 400m plan that fits your week', 'Log your 400 work for free. RunBud Coach, part of RunBud Pro, builds the plan around your goal meet.'),
  'best-track-apps.html': ('Best apps for sprinters and track athletes, compared (2027) | RunBud', 'Which app should a sprinter or track athlete use? RunBud, Sprint U, 3AK, SprintLab, StrideBuddy and more, compared by what you need.',
-   'Best apps for sprinters and track athletes', 'For one app that covers every track event, your log and your team, try RunBud. For plans made mostly for sprinters, look at Sprint U. To time sprints with your camera, look at SprintLab or Metric Sprint.',
+   'Best apps for sprinters and track athletes', 'For one app that covers every track event, your log and your team, try RunBud. For plans made mostly for sprinters, look at Sprint U. To have your camera time you automatically, look at Metric Sprint.',
    APPS, (), 'site-apps', 'See if RunBud fits you', 'Look around first with no account, or start logging for free.'),
  'track-team-app.html': ('Track and field team management app for coaches | RunBud', 'Manage a high school, college or club track team in one app: roster, event groups, workouts, attendance, messages and meets. Team tools are free.',
    'Track and field team management app', 'RunBud is a track and field team app for high school, college and club coaches. It keeps your roster, workouts, attendance, messages and meets in one place, and the team tools are free.',
