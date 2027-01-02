@@ -5,6 +5,7 @@ from chrome import page, APP_STORE, V, ANALYTICS
 from explorer import SCRIPT as EX_SCRIPT
 import help_pages
 import found_pages
+import topic_pages
 import pages_ex
 
 SITE = pathlib.Path(__file__).resolve().parent.parent
@@ -71,6 +72,11 @@ pages['winter-sprint-week.html'] = page('Winter training week for sprinters | Ru
 for n, (title, desc, h1, answer, body, src, ct, cta_title, cta_body) in found_pages.PAGES.items():
     cta = r('cta.html').replace('{CTA_TITLE}', cta_title).replace('{CTA_BODY}', cta_body).replace('{CT}', ct)
     pages[n] = page(title, desc, found_pages.build(n, h1, answer, body, src).replace('{TOOL_CSS}', r('tool.css.html')).replace('{CTA}', cta))
+
+# ---------- one page per thing to work on; videos link here by DM ----------
+for n, (title, desc, body, ct, cta_title, cta_body, js) in topic_pages.pages().items():
+    cta = r('cta.html').replace('{CTA_TITLE}', cta_title).replace('{CTA_BODY}', cta_body).replace('{CT}', ct)
+    pages[n] = page(title, desc, body.replace('{TOOL_CSS}', r('tool.css.html')).replace('{CTA}', cta), scripts=js)
 
 # ---------- help for the 2.2 team tools ----------
 pages['help.html'] = page('Help | RunBud', 'How to use staff roles, meetings, office hours, to-dos and widgets in RunBud.', help_pages.hub_body(), 'support')

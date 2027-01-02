@@ -26,7 +26,7 @@ CSS = '''    <style>
       .found .more { display: flex; flex-wrap: wrap; gap: .4rem 1.4rem; margin-top: 1.6rem; }
     </style>
 '''
-MORE = [('get-faster.html', 'How to get faster'), ('get-faster-100m.html', '100m'), ('get-faster-200m.html', '200m'), ('get-faster-400m.html', '400m'),
+MORE = [('get-faster.html', 'How to get faster'), ('training.html', 'What to work on'), ('get-faster-100m.html', '100m'), ('get-faster-200m.html', '200m'), ('get-faster-400m.html', '400m'),
         ('winter-sprint-week.html', 'Free sprint week'), ('pace-calculator.html', 'Pace calculator'), ('best-track-apps.html', 'Best track apps')]
 SAFE = '<h2>Before you start</h2>\n      <p><b>On a team?</b> Use this to understand your training. Don\'t add these sessions on top of practice.</p>\n      <p><b>New to sprinting?</b> Start with one or two short sprint days, warm up well, and build up over a few weeks.</p>\n      <p>This is general advice, not a plan made for you. Pain that changes how you run means stop, and tell a coach, athletic trainer or doctor. If you have a coach, their plan comes first.</p>'
 
